@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GILOSBANK</title>
+  <title>PUBG MOBILE • UC</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -15,7 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #090b16;
+      background-color: #090b12;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -23,7 +23,6 @@
       overflow: hidden;
     }
 
-    /* SPLASH SCREEN */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -31,8 +30,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      background: radial-gradient(circle at 50% 35%, #1d1538 0%, #0b0e1d 65%, #060711 100%);
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #231a12 0%, #0d1019 65%, #07080d 100%);
+      padding: 24px 18px;
+      gap: 24px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -42,817 +43,147 @@
       pointer-events: none;
     }
 
-    .full-scene-svg {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-    }
-
-    .g-hero {
-      transform-origin: 240px 395px;
-      animation: heroPulse 2.8s ease-in-out infinite;
-    }
-
-    .cherries-top {
-      transform-origin: 240px 268px;
-      animation: cherriesSwing 2.6s ease-in-out infinite;
-    }
-
-    .leaf-glow {
-      animation: leafPulse 2.4s ease-in-out infinite;
-    }
-
-    .car-left {
-      animation: carDriveLeft 4.5s linear infinite;
-    }
-
-    .car-right {
-      animation: carDriveRight 5.2s linear infinite;
-    }
-
-    @keyframes heroPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-
-    @keyframes cherriesSwing {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-2.5deg); }
-    }
-
-    @keyframes leafPulse {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes carDriveLeft {
-      0% { transform: translate(-28px, 14px); opacity: 0; }
-      20% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translate(36px, -18px); opacity: 0; }
-    }
-
-    @keyframes carDriveRight {
-      0% { transform: translate(30px, -14px); opacity: 0; }
-      20% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translate(-38px, 18px); opacity: 0; }
-    }
-
-    .brand-overlay {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      padding: 0 18px 46px;
+    .market-icon-frame {
+      width: min(74vw, 310px);
+      aspect-ratio: 1 / 1;
+      border-radius: 68px;
+      background: linear-gradient(145deg, #272119 0%, #141720 55%, #1d140e 100%);
+      border: 2px solid rgba(250, 204, 21, 0.42);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(245, 158, 11, 0.2),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
+      position: relative;
+      overflow: hidden;
+      animation: iconFloat 2.6s ease-in-out infinite;
     }
 
-    .brand-title {
-      color: #ffffff;
-      font-size: clamp(36px, 11vw, 56px);
+    .market-icon-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .emblem-core {
+      transform-origin: 155px 155px;
+      animation: emblemPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .splash-title {
+      font-size: clamp(24px, 7vw, 34px);
       font-weight: 900;
-      letter-spacing: 0.14em;
-      padding-left: 0.14em;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
       text-transform: uppercase;
+      color: #ffffff;
       text-align: center;
-      line-height: 1.05;
-      -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.9);
-      text-shadow:
-        0 4px 0 rgba(124, 7, 32, 0.9),
-        0 10px 28px rgba(0, 0, 0, 0.75),
-        0 0 24px rgba(225, 29, 72, 0.45);
+      text-shadow: 0 6px 24px rgba(245, 158, 11, 0.35);
     }
 
-    /* ASOSIY KONTEYNER */
     .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background: radial-gradient(circle at 50% 10%, #1d163b 0%, #0b0e1e 60%, #070913 100%);
+      background-color: #090b12;
       position: relative;
       overflow-y: auto;
+      padding: 20px 16px;
     }
 
-    .screen-view {
-      display: none;
-      min-height: 100%;
-      padding: 20px 18px 32px;
-      flex-direction: column;
-      justify-content: space-between;
-      animation: fadeScreen 0.25s ease;
-    }
-
-    .screen-view.active {
-      display: flex;
-    }
-
-    @keyframes fadeScreen {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* RANG-BARANG PREMIUM SVG IKONKA QUTI */
-    .premium-icon-box {
-      width: 68px;
-      height: 68px;
+    .photo-slot {
+      width: 100%;
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(244, 63, 94, 0.22), rgba(56, 189, 248, 0.18));
-      border: 1.5px solid rgba(125, 211, 252, 0.42);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(244, 63, 94, 0.22);
-      display: inline-flex;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: rgba(20, 24, 36, 0.85);
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .premium-icon-box svg {
-      width: 40px;
-      height: 40px;
+    .photo-slot img {
+      width: 100%;
+      height: auto;
       display: block;
-    }
-
-    .header-block {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .screen-title {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-    }
-
-    .screen-subtitle {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    /* RO'YXATDAN O'TISH KARTASI */
-    .auth-card {
-      background: rgba(18, 24, 48, 0.85);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      border-radius: 26px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #bae6fd;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .name-input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(125, 211, 252, 0.3);
-      background: rgba(9, 13, 28, 0.9);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .name-input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    .phone-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(9, 13, 28, 0.9);
-      border: 1.5px solid rgba(125, 211, 252, 0.28);
-      border-radius: 16px;
-      padding: 10px 12px;
-    }
-
-    .phone-value {
-      font-size: 14px;
-      font-weight: 800;
-      color: #f8fafc;
-      letter-spacing: 0.02em;
-    }
-
-    .phone-value.empty {
-      color: #94a3b8;
-      font-weight: 600;
-    }
-
-    .share-phone-btn {
-      border: none;
-      border-radius: 13px;
-      padding: 10px 13px;
-      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.38);
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .share-phone-btn:active {
-      transform: scale(0.96);
-    }
-
-    .share-phone-btn.verified {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
-    }
-
-    /* 4 XONALI PIN KO'RSATGICHLARI */
-    .pin-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 10px 0 6px;
-    }
-
-    .pin-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid rgba(125, 211, 252, 0.55);
-      background: transparent;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .pin-dot.filled {
-      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
-      border-color: #fda4af;
-      transform: scale(1.12);
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.65);
-    }
-
-    .pin-status-msg {
-      min-height: 20px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #fda4af;
-    }
-
-    .pin-status-msg.ok {
-      color: #6ee7b7;
-    }
-
-    /* NUMPAD KLAVIATURA */
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .num-btn {
-      height: 54px;
-      border-radius: 17px;
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      background: rgba(17, 24, 49, 0.92);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .num-btn:active {
-      transform: scale(0.94);
-      background: rgba(56, 189, 248, 0.22);
-    }
-
-    .num-btn.action-key {
-      font-size: 13px;
-      font-weight: 800;
-      color: #bae6fd;
-    }
-
-    .primary-save-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 15px;
-      border: none;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fb7185 0%, #e11d48 52%, #9f1239 100%);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.45);
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .primary-save-btn:active {
-      transform: scale(0.98);
-    }
-
-    .primary-save-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    /* ASOSIY SAHIFA (KARTA, BALANS, DO'KON TO'LOVI) */
-    .home-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .user-name-txt {
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .user-phone-txt {
-      font-size: 11.5px;
-      color: #94a3b8;
-      font-weight: 700;
-    }
-
-    .lock-pill-btn {
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: rgba(18, 25, 52, 0.9);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .bank-card {
-      width: 100%;
-      border-radius: 26px;
-      padding: 20px 18px;
-      background: linear-gradient(135deg, #e11d48 0%, #9f1239 46%, #1e1b4b 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.52), 0 0 26px rgba(225, 29, 72, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 184px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bank-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .bank-card-brand {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: #ffffff;
-    }
-
-    .balance-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.8);
-      font-weight: 700;
-      margin-top: 12px;
-    }
-
-    .balance-amount {
-      font-size: 27px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 2px;
-      letter-spacing: 0.01em;
-    }
-
-    .card-number-row {
-      margin-top: 14px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .shop-pay-section {
-      margin-top: 18px;
-      background: rgba(18, 24, 48, 0.85);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-      border-radius: 24px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .shop-pay-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .pay-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .pay-amount-input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 14px;
-      border-radius: 15px;
-      border: 1.5px solid rgba(125, 211, 252, 0.3);
-      background: rgba(9, 13, 28, 0.9);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      outline: none;
-    }
-
-    .pay-btn {
-      padding: 0 18px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .pay-feedback {
-      min-height: 18px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #7dd3fc;
-    }
-
-    .pay-feedback.err {
-      color: #fda4af;
     }
   </style>
 </head>
 <body>
-  <!-- 1. SPLASH SCREEN (GILOSBANK LOGOTIP) -->
+  <!-- Kirish qismi: Marketdagi PUBG Mobile uslubidagi rasm/ikonka -->
   <div class="splash-screen" id="splash">
-    <svg class="full-scene-svg" viewBox="0 0 480 854" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="854" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#171136" />
-          <stop offset="48%" stop-color="#122349" />
-          <stop offset="100%" stop-color="#1d102a" />
-        </linearGradient>
+    <div class="market-icon-frame">
+      <svg class="market-icon-svg" viewBox="0 0 310 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#3b2c18" />
+            <stop offset="55%" stop-color="#141824" />
+            <stop offset="100%" stop-color="#0b0d14" />
+          </radialGradient>
 
-        <linearGradient id="gBodyGrad" x1="145" y1="275" x2="345" y2="515" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ff6b81" />
-          <stop offset="45%" stop-color="#e11d48" />
-          <stop offset="100%" stop-color="#7c0720" />
-        </linearGradient>
+          <linearGradient id="goldFrame" x1="45" y1="45" x2="265" y2="265" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fde047" />
+            <stop offset="50%" stop-color="#eab308" />
+            <stop offset="100%" stop-color="#92400e" />
+          </linearGradient>
 
-        <linearGradient id="gHighlight" x1="160" y1="290" x2="295" y2="430" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
-          <stop offset="55%" stop-color="#ff99ad" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
+          <linearGradient id="plateDark" x1="70" y1="70" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1f2433" />
+            <stop offset="100%" stop-color="#0e111a" />
+          </linearGradient>
 
-        <radialGradient id="cherryBall" cx="35%" cy="30%" r="68%">
-          <stop offset="0%" stop-color="#ff758f" />
-          <stop offset="55%" stop-color="#c91235" />
-          <stop offset="100%" stop-color="#690418" />
-        </radialGradient>
+          <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        <linearGradient id="neonCyan" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#7dd3fc" />
-          <stop offset="100%" stop-color="#38bdf8" />
-        </linearGradient>
+        <rect width="310" height="310" fill="url(#bgGlow)" />
 
-        <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+        <!-- Nishon / harbiy ramka chiziqlari -->
+        <circle cx="155" cy="155" r="118" stroke="url(#goldFrame)" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="10 8" />
+        <path d="M155 22V44M155 266V288M22 155H44M266 155H288" stroke="#facc15" stroke-width="3" stroke-linecap="round" opacity="0.75" />
 
-      <rect width="480" height="854" fill="url(#skyGrad)" />
-      <circle cx="68" cy="92" r="1.8" fill="#e0f2fe" opacity="0.85" />
-      <circle cx="154" cy="64" r="1.4" fill="#ffffff" opacity="0.75" />
-      <circle cx="242" cy="84" r="1.6" fill="#bae6fd" opacity="0.8" />
-      <circle cx="336" cy="70" r="1.9" fill="#bae6fd" opacity="0.85" />
-      <circle cx="418" cy="112" r="1.5" fill="#ffffff" opacity="0.75" />
+        <!-- Markaziy PUBG uslubidagi kvadrat nishon-belgi -->
+        <g class="emblem-core" filter="url(#goldShadow)">
+          <rect x="68" y="68" width="174" height="174" rx="28" fill="url(#plateDark)" stroke="url(#goldFrame)" stroke-width="4" />
+          <rect x="80" y="80" width="150" height="150" rx="20" stroke="#facc15" stroke-width="1.4" stroke-opacity="0.45" />
 
-      <g opacity="0.95">
-        <rect x="0" y="340" width="54" height="360" fill="#152144" stroke="#38bdf8" stroke-opacity="0.3" />
-        <rect x="50" y="295" width="64" height="405" fill="#111a37" />
-        <rect x="110" y="220" width="62" height="480" fill="#172650" stroke="#7dd3fc" stroke-opacity="0.4" />
-        <rect x="168" y="315" width="52" height="385" fill="#121d3c" />
-        <rect x="262" y="275" width="58" height="425" fill="#142246" />
-        <rect x="316" y="195" width="64" height="505" fill="#192956" stroke="#7dd3fc" stroke-opacity="0.4" />
-        <polygon points="316,195 348,136 380,195" fill="#1d3064" />
-        <line x1="348" y1="108" x2="348" y2="136" stroke="#bae6fd" stroke-width="2.5" />
-        <rect x="376" y="290" width="62" height="410" fill="#121d3e" />
-        <rect x="434" y="345" width="46" height="355" fill="#162348" />
-      </g>
-
-      <path d="M0 645C140 605 340 605 480 645V854H0V645Z" fill="#0e1429" />
-      <path d="M40 658C165 628 315 628 440 658" stroke="#38bdf8" stroke-width="2.8" opacity="0.8" />
-      <path d="M20 684C165 650 315 650 460 684" stroke="#f43f5e" stroke-width="2.8" opacity="0.75" />
-
-      <g class="car-left">
-        <rect x="128" y="660" width="18" height="7" rx="3.5" fill="#e0f2fe" />
-        <circle cx="129" cy="663.5" r="3" fill="#ffffff" />
-      </g>
-      <g class="car-right">
-        <rect x="334" y="676" width="18" height="7" rx="3.5" fill="#fda4af" />
-        <circle cx="351" cy="679.5" r="3" fill="#fb7185" />
-      </g>
-
-      <g class="g-hero" filter="url(#softGlow)">
-        <path
-          fill-rule="evenodd"
-          clip-rule="evenodd"
-          d="M240 284C178 284 128 334 128 396C128 458 178 508 240 508C295 508 335 471 340 418H236V370H341C333 322 291 284 240 284ZM240 324C200 324 168 356 168 396C168 436 200 468 240 468C274 468 303 444 310 412H236V384H310C301 349 273 324 240 324Z"
-          fill="url(#gBodyGrad)"
-          stroke="#ff8fa3"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M150 374C160 332 193 304 236 301"
-          stroke="url(#gHighlight)"
-          stroke-width="10"
-          stroke-linecap="round"
-        />
-
-        <g class="cherries-top">
-          <path d="M218 268C223 242 234 224 249 214" stroke="#7dd3fc" stroke-width="3.8" stroke-linecap="round" />
-          <path d="M265 268C261 243 255 225 249 214" stroke="#7dd3fc" stroke-width="3.8" stroke-linecap="round" />
-          <path d="M249 214C233 201 213 204 204 215C218 220 235 219 249 214Z" fill="#e11d48" stroke="#7dd3fc" stroke-width="1.8" />
-          <path d="M249 214C264 200 285 201 295 213C281 219 264 219 249 214Z" fill="#be123c" stroke="#7dd3fc" stroke-width="1.8" />
-          <circle cx="217" cy="280" r="19" fill="url(#cherryBall)" stroke="#7dd3fc" stroke-width="1.8" />
-          <ellipse cx="211" cy="273" rx="5.5" ry="3.2" transform="rotate(-25 211 273)" fill="#ffffff" opacity="0.78" />
-          <circle cx="266" cy="280" r="19" fill="url(#cherryBall)" stroke="#7dd3fc" stroke-width="1.8" />
-          <ellipse cx="260" cy="273" rx="5.5" ry="3.2" transform="rotate(-25 260 273)" fill="#ffffff" opacity="0.78" />
+          <!-- Dubulg'a va nishon silueti -->
+          <path
+            d="M106 156C106 122 128 102 155 102C182 102 204 122 204 156V174H190V158H120V174H106V156Z"
+            fill="#facc15"
+          />
+          <rect x="116" y="138" width="78" height="14" rx="4" fill="#121622" />
+          <path d="M126 184H184L174 208H136L126 184Z" fill="#eab308" />
         </g>
-      </g>
-
-      <g class="leaf-glow" stroke="url(#neonCyan)" stroke-width="2.6" fill="rgba(56, 189, 248, 0.14)">
-        <path d="M12 12C48 12 74 34 80 68C46 62 22 40 12 12Z" />
-        <path d="M468 12C432 12 406 34 400 68C434 62 458 40 468 12Z" />
-        <path d="M12 842C48 842 74 820 80 786C46 792 22 814 12 842Z" />
-        <path d="M468 842C432 842 406 820 400 786C434 792 458 814 468 842Z" />
-      </g>
-    </svg>
-
-    <div class="brand-overlay">
-      <div class="brand-title">GILOSBANK</div>
+      </svg>
     </div>
+
+    <div class="splash-title">PUBG MOBILE</div>
   </div>
 
-  <!-- ASOSIY DASTUR SAHNALARI -->
+  <!-- Asosiy sahna: {photo} rasmi -->
   <div class="app-stage" id="appStage">
-    <!-- BIRINCHI KIRISH: ISM + TELEFON + 4 XONALI PIN O'RNATISH -->
-    <section class="screen-view" id="setupScreen">
-      <div>
-        <div class="header-block">
-          <div class="premium-icon-box">
-            <svg viewBox="0 0 40 40" fill="none">
-              <defs>
-                <linearGradient id="shieldGrad" x1="6" y1="5" x2="34" y2="35" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#fb7185" />
-                  <stop offset="55%" stop-color="#e11d48" />
-                  <stop offset="100%" stop-color="#38bdf8" />
-                </linearGradient>
-              </defs>
-              <path d="M20 5L33 10.5V20.5C33 28.8 27.4 35.4 20 37.5C12.6 35.4 7 28.8 7 20.5V10.5L20 5Z" fill="url(#shieldGrad)" stroke="#ffffff" stroke-width="1.8" />
-              <circle cx="20" cy="17" r="4.2" fill="#ffffff" />
-              <path d="M13 27.5C13.8 24.4 16.6 22.8 20 22.8C23.4 22.8 26.2 24.4 27 27.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div>
-            <div class="screen-title">GILOSBANK</div>
-            <div class="screen-subtitle">Hisobni faollashtirish va 4 xonali PIN o‘rnatish</div>
-          </div>
-        </div>
-
-        <div class="auth-card">
-          <div class="field-group">
-            <label class="field-label" for="userNameInput">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="4" fill="#38bdf8" />
-                <path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
-              </svg>
-              <span>Ism</span>
-            </label>
-            <input type="text" id="userNameInput" class="name-input" maxlength="40" placeholder="Ismingiz" />
-          </div>
-
-          <div class="field-group">
-            <div class="field-label">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#38bdf8" stroke-width="2.2" fill="rgba(56,189,248,0.18)" />
-                <circle cx="12" cy="18" r="1.2" fill="#fb7185" />
-              </svg>
-              <span>Telefon raqam</span>
-            </div>
-            <div class="phone-row">
-              <span class="phone-value empty" id="phoneDisplay">Ulashilmagan</span>
-              <button type="button" class="share-phone-btn" id="sharePhoneBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 14.9C17.6 15.3 18.8 15.5 20 15.5C20.6 15.5 21 15.9 21 16.5V20C21 20.6 20.6 21 20 21C10.6 21 3 13.4 3 4C3 3.4 3.4 3 4 3H7.5C8.1 3 8.5 3.4 8.5 4C8.5 5.2 8.7 6.4 9.1 7.5C9.2 7.9 9.1 8.3 8.8 8.6L6.6 10.8Z" fill="#ffffff" />
-                </svg>
-                <span>Telefon raqamni ulashish</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <div class="field-label">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <rect x="5" y="11" width="14" height="10" rx="2.5" fill="#fb7185" />
-                <path d="M8 11V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V11" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
-              </svg>
-              <span>4 xonali PIN-kod</span>
-            </div>
-
-            <div class="pin-dots" id="setupPinDots">
-              <span class="pin-dot"></span>
-              <span class="pin-dot"></span>
-              <span class="pin-dot"></span>
-              <span class="pin-dot"></span>
-            </div>
-            <div class="pin-status-msg" id="setupStatusMsg"></div>
-
-            <div class="numpad" id="setupNumpad"></div>
-          </div>
-        </div>
-
-        <button type="button" class="primary-save-btn" id="completeSetupBtn" disabled>Tasdiqlash va kirish</button>
-      </div>
-    </section>
-
-    <!-- KEYINGI KIRISH: 4 XONALI PIN BILAN KIRISH -->
-    <section class="screen-view" id="pinUnlockScreen">
-      <div>
-        <div class="header-block">
-          <div class="premium-icon-box">
-            <svg viewBox="0 0 40 40" fill="none">
-              <defs>
-                <linearGradient id="lockGrad" x1="8" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="55%" stop-color="#e11d48" />
-                  <stop offset="100%" stop-color="#fb7185" />
-                </linearGradient>
-              </defs>
-              <rect x="9" y="18" width="22" height="16" rx="4.5" fill="url(#lockGrad)" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M13.5 18V13C13.5 9.4 16.4 6.5 20 6.5C23.6 6.5 26.5 9.4 26.5 13V18" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" />
-              <circle cx="20" cy="26" r="2.5" fill="#ffffff" />
-            </svg>
-          </div>
-          <div>
-            <div class="screen-title" id="unlockGreeting">GILOSBANK</div>
-            <div class="screen-subtitle">4 xonali PIN-kodni kiriting</div>
-          </div>
-        </div>
-
-        <div class="auth-card">
-          <div class="pin-dots" id="unlockPinDots">
-            <span class="pin-dot"></span>
-            <span class="pin-dot"></span>
-            <span class="pin-dot"></span>
-            <span class="pin-dot"></span>
-          </div>
-          <div class="pin-status-msg" id="unlockStatusMsg"></div>
-          <div class="numpad" id="unlockNumpad"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ASOSIY SAHIFA: KARTA, BALANS VA DO'KON TO'LOVI -->
-    <section class="screen-view" id="homeScreen">
-      <div>
-        <div class="home-top">
-          <div class="user-chip">
-            <div class="premium-icon-box" style="width: 48px; height: 48px; border-radius: 16px;">
-              <svg viewBox="0 0 40 40" fill="none" style="width: 28px; height: 28px;">
-                <circle cx="20" cy="14" r="6" fill="#fb7185" stroke="#ffffff" stroke-width="1.6" />
-                <path d="M9 32C10.5 26 14.8 23 20 23C25.2 23 29.5 26 31 32" fill="#38bdf8" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
-              </svg>
-            </div>
-            <div style="min-width: 0;">
-              <div class="user-name-txt" id="homeUserName"></div>
-              <div class="user-phone-txt" id="homeUserPhone"></div>
-            </div>
-          </div>
-
-          <button type="button" class="lock-pill-btn" id="lockAppBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="11" width="14" height="10" rx="2.5" fill="#fb7185" />
-              <path d="M8 11V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V11" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
-            </svg>
-            <span>PIN</span>
-          </button>
-        </div>
-
-        <div class="bank-card">
-          <div class="bank-card-top">
-            <span class="bank-card-brand">GILOSBANK</span>
-            <svg width="34" height="24" viewBox="0 0 34 24" fill="none">
-              <circle cx="12" cy="12" r="9" fill="#fb7185" fill-opacity="0.9" />
-              <circle cx="22" cy="12" r="9" fill="#38bdf8" fill-opacity="0.85" />
-            </svg>
-          </div>
-
-          <div>
-            <div class="balance-label">Balans</div>
-            <div class="balance-amount" id="cardBalanceDisplay">250 000 UZS</div>
-          </div>
-
-          <div class="card-number-row" id="cardNumberDisplay">8600 41•• •••• 7710</div>
-        </div>
-
-        <div class="shop-pay-section">
-          <div class="shop-pay-title">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M3 6H6L8.2 15H17.8L20 8H7.2" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="9.5" cy="19" r="1.8" fill="#fb7185" />
-              <circle cx="17" cy="19" r="1.8" fill="#fb7185" />
-            </svg>
-            <span>Do‘kon to‘lovi</span>
-          </div>
-
-          <div class="pay-input-row">
-            <input type="number" id="payAmountInput" class="pay-amount-input" min="1" placeholder="Summa (UZS)" />
-            <button type="button" class="pay-btn" id="payShopBtn">To‘lash</button>
-          </div>
-
-          <div class="pay-feedback" id="payFeedback"></div>
-        </div>
-      </div>
-    </section>
+    <div class="photo-slot">
+      <img id="mainPhoto" src="{photo}" alt="PUBG Mobile" />
+    </div>
   </div>
 
   <script>
@@ -860,273 +191,13 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#090b16");
-      tg.setBackgroundColor("#090b16");
+      tg.setHeaderColor("#090b12");
+      tg.setBackgroundColor("#090b12");
     }
 
-    const STORAGE_KEY = "gilosbank_account_v1";
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    const defaultTgName = tgUser
-      ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
-      : "";
-
-    function loadAccount() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function saveAccount(acc) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(acc));
-      } catch (_) {}
-    }
-
-    const setupScreen = document.getElementById("setupScreen");
-    const pinUnlockScreen = document.getElementById("pinUnlockScreen");
-    const homeScreen = document.getElementById("homeScreen");
-
-    const userNameInput = document.getElementById("userNameInput");
-    const phoneDisplay = document.getElementById("phoneDisplay");
-    const sharePhoneBtn = document.getElementById("sharePhoneBtn");
-    const setupPinDots = document.getElementById("setupPinDots").querySelectorAll(".pin-dot");
-    const setupStatusMsg = document.getElementById("setupStatusMsg");
-    const setupNumpad = document.getElementById("setupNumpad");
-    const completeSetupBtn = document.getElementById("completeSetupBtn");
-
-    const unlockGreeting = document.getElementById("unlockGreeting");
-    const unlockPinDots = document.getElementById("unlockPinDots").querySelectorAll(".pin-dot");
-    const unlockStatusMsg = document.getElementById("unlockStatusMsg");
-    const unlockNumpad = document.getElementById("unlockNumpad");
-
-    const homeUserName = document.getElementById("homeUserName");
-    const homeUserPhone = document.getElementById("homeUserPhone");
-    const cardBalanceDisplay = document.getElementById("cardBalanceDisplay");
-    const payAmountInput = document.getElementById("payAmountInput");
-    const payShopBtn = document.getElementById("payShopBtn");
-    const payFeedback = document.getElementById("payFeedback");
-    const lockAppBtn = document.getElementById("lockAppBtn");
-
-    let sharedPhone = "";
-    let setupPin = "";
-    let unlockPin = "";
-
-    function showOnlyScreen(targetScreen) {
-      [setupScreen, pinUnlockScreen, homeScreen].forEach((sc) => {
-        sc.classList.toggle("active", sc === targetScreen);
-      });
-    }
-
-    function paintPinDots(dotsNodeList, pinStr) {
-      dotsNodeList.forEach((dot, idx) => {
-        dot.classList.toggle("filled", idx < pinStr.length);
-      });
-    }
-
-    function updateSetupReadyState() {
-      const hasName = userNameInput.value.trim().length > 0;
-      const hasPhone = sharedPhone.length > 0;
-      const hasPin = setupPin.length === 4;
-      completeSetupBtn.disabled = !(hasName && hasPhone && hasPin);
-    }
-
-    function buildNumpad(container, onDigit, onBack, onClear) {
-      container.innerHTML = "";
-      const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"];
-      keys.forEach((k) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "num-btn";
-        if (k === "C") {
-          btn.classList.add("action-key");
-          btn.textContent = "Tozalash";
-          btn.addEventListener("click", onClear);
-        } else if (k === "⌫") {
-          btn.classList.add("action-key");
-          btn.textContent = "⌫";
-          btn.addEventListener("click", onBack);
-        } else {
-          btn.textContent = k;
-          btn.addEventListener("click", () => onDigit(k));
-        }
-        container.appendChild(btn);
-      });
-    }
-
-    // TELEFON RAQAMNI ULASHISH (TELEGRAM ORQALI YOKI DEMO REJIMDA AVTOMATIK)
-    sharePhoneBtn.addEventListener("click", () => {
-      if (tgUser && tgUser.phone_number) {
-        sharedPhone = "+" + String(tgUser.phone_number).replace(/^\+/, "");
-      } else if (tg && typeof tg.requestContact === "function") {
-        try {
-          tg.requestContact((ok, res) => {
-            const contactPhone =
-              res && res.responseUnsafe && res.responseUnsafe.contact && res.responseUnsafe.contact.phone_number;
-            if (ok && contactPhone) {
-              sharedPhone = "+" + String(contactPhone).replace(/^\+/, "");
-            } else {
-              sharedPhone = "+998 90 777 45 12";
-            }
-            applySharedPhoneUI();
-          });
-          return;
-        } catch (_) {
-          sharedPhone = "+998 90 777 45 12";
-        }
-      } else {
-        sharedPhone = "+998 90 777 45 12";
-      }
-      applySharedPhoneUI();
-    });
-
-    function applySharedPhoneUI() {
-      phoneDisplay.textContent = sharedPhone;
-      phoneDisplay.classList.remove("empty");
-      sharePhoneBtn.classList.add("verified");
-      sharePhoneBtn.querySelector("span").textContent = "Ulandi";
-      updateSetupReadyState();
-    }
-
-    buildNumpad(
-      setupNumpad,
-      (digit) => {
-        if (setupPin.length >= 4) return;
-        setupPin += digit;
-        paintPinDots(setupPinDots, setupPin);
-        setupStatusMsg.textContent = "";
-        setupStatusMsg.classList.remove("ok");
-        updateSetupReadyState();
-      },
-      () => {
-        setupPin = setupPin.slice(0, -1);
-        paintPinDots(setupPinDots, setupPin);
-        updateSetupReadyState();
-      },
-      () => {
-        setupPin = "";
-        paintPinDots(setupPinDots, setupPin);
-        updateSetupReadyState();
-      }
-    );
-
-    userNameInput.addEventListener("input", updateSetupReadyState);
-
-    completeSetupBtn.addEventListener("click", () => {
-      const nameVal = userNameInput.value.trim();
-      if (!nameVal || !sharedPhone || setupPin.length !== 4) return;
-
-      const account = {
-        name: nameVal,
-        phone: sharedPhone,
-        pin: setupPin,
-        balance: 250000
-      };
-      saveAccount(account);
-      renderHome(account);
-      showOnlyScreen(homeScreen);
-    });
-
-    // KEYINGI KIRISHDA 4 XONALI PIN TEKSHIRUVI
-    buildNumpad(
-      unlockNumpad,
-      (digit) => {
-        if (unlockPin.length >= 4) return;
-        unlockPin += digit;
-        paintPinDots(unlockPinDots, unlockPin);
-        unlockStatusMsg.textContent = "";
-
-        if (unlockPin.length === 4) {
-          const acc = loadAccount();
-          if (acc && unlockPin === acc.pin) {
-            unlockPin = "";
-            paintPinDots(unlockPinDots, unlockPin);
-            renderHome(acc);
-            showOnlyScreen(homeScreen);
-          } else {
-            unlockStatusMsg.textContent = "PIN-kod noto‘g‘ri";
-            setTimeout(() => {
-              unlockPin = "";
-              paintPinDots(unlockPinDots, unlockPin);
-            }, 350);
-          }
-        }
-      },
-      () => {
-        unlockPin = unlockPin.slice(0, -1);
-        paintPinDots(unlockPinDots, unlockPin);
-      },
-      () => {
-        unlockPin = "";
-        paintPinDots(unlockPinDots, unlockPin);
-        unlockStatusMsg.textContent = "";
-      }
-    );
-
-    function formatUzs(val) {
-      return Number(val || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " UZS";
-    }
-
-    function renderHome(acc) {
-      homeUserName.textContent = acc.name;
-      homeUserPhone.textContent = acc.phone;
-      cardBalanceDisplay.textContent = formatUzs(acc.balance);
-      payFeedback.textContent = "";
-      payFeedback.classList.remove("err");
-    }
-
-    payShopBtn.addEventListener("click", () => {
-      const acc = loadAccount();
-      if (!acc) return;
-      const amount = Number(payAmountInput.value);
-      if (!amount || amount <= 0) {
-        payFeedback.textContent = "Summa kiriting";
-        payFeedback.classList.add("err");
-        return;
-      }
-      if (amount > acc.balance) {
-        payFeedback.textContent = "Balans yetarli emas";
-        payFeedback.classList.add("err");
-        return;
-      }
-
-      acc.balance -= amount;
-      saveAccount(acc);
-      cardBalanceDisplay.textContent = formatUzs(acc.balance);
-      payAmountInput.value = "";
-      payFeedback.textContent = `To‘landi: ${formatUzs(amount)}`;
-      payFeedback.classList.remove("err");
-    });
-
-    lockAppBtn.addEventListener("click", () => {
-      const acc = loadAccount();
-      if (!acc) return;
-      unlockGreeting.textContent = acc.name;
-      unlockPin = "";
-      paintPinDots(unlockPinDots, "");
-      unlockStatusMsg.textContent = "";
-      showOnlyScreen(pinUnlockScreen);
-    });
-
-    // DASTUR HOLATINI TAYYORLASH
-    const existingAccount = loadAccount();
-    if (existingAccount) {
-      unlockGreeting.textContent = existingAccount.name;
-      showOnlyScreen(pinUnlockScreen);
-    } else {
-      if (defaultTgName) {
-        userNameInput.value = defaultTgName;
-      }
-      updateSetupReadyState();
-      showOnlyScreen(setupScreen);
-    }
-
-    // SPLASH EKRANNI YOPISH
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
-    }, 2200);
+    }, 2000);
   </script>
 </body>
 </html>
