@@ -79,7 +79,7 @@
       display: block;
     }
 
-    /* TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TMAYDI, +0.00001 UC BERADI) */
+    /* TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM + TEPADA RASM IKONKA */
     #view-tonuc.active {
       display: flex;
       flex-direction: column;
@@ -94,20 +94,33 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 18px;
     }
 
     .tonuc-uc-counter {
-      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.03em;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
     }
 
+    .tonuc-top-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .tonuc-circle-btn {
-      width: 184px;
-      height: 184px;
+      width: 188px;
+      height: 188px;
       border-radius: 50%;
       border: 3px solid #ffffff;
       background: #141418;
@@ -142,17 +155,6 @@
       overflow: hidden;
       clip: rect(0 0 0 0);
       white-space: nowrap;
-    }
-
-    .tonuc-gain-pill {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #15151a;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-variant-numeric: tabular-nums;
     }
 
     /* PREMIUM HARAKATLANUVCHI OQ SVG GALOCHKA VA SVG STIKERLAR */
@@ -866,10 +868,13 @@
 
   <!-- Asosiy sahna -->
   <div class="app-stage" id="appStage">
-    <!-- TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM (LICHKAGA OLIB O'TMAYDI, +0.00001 UC BERADI) -->
+    <!-- TONUC BO'LIMI -->
     <section class="page-view active" id="view-tonuc" data-target-username="darenkrosa">
       <div class="tonuc-stage">
-        <div class="tonuc-uc-counter" id="tonucUcCounter">0.00000 UC</div>
+        <div class="tonuc-uc-counter" id="tonucUcCounter">
+          <span id="tonucUcValue">0.00000</span>
+          <img class="tonuc-top-thumb" id="tonucTopThumb" src="{photo}" alt="{name}" />
+        </div>
         <button
           type="button"
           class="tonuc-circle-btn"
@@ -879,7 +884,6 @@
           <img class="tonuc-circle-img" id="tonucCirclePhoto" src="{photo}" alt="{name}" />
           <span class="tonuc-circle-name-hidden" id="tonucCircleName">{name}</span>
         </button>
-        <div class="tonuc-gain-pill" id="tonucGainPill">+0,00001 UC</div>
       </div>
     </section>
 
@@ -1079,8 +1083,8 @@
     const tonucDarenCircleBtn = document.getElementById("tonucDarenCircleBtn");
     const tonucCirclePhotoEl = document.getElementById("tonucCirclePhoto");
     const tonucCircleNameEl = document.getElementById("tonucCircleName");
-    const tonucUcCounterEl = document.getElementById("tonucUcCounter");
-    const tonucGainPillEl = document.getElementById("tonucGainPill");
+    const tonucUcValueEl = document.getElementById("tonucUcValue");
+    const tonucTopThumbEl = document.getElementById("tonucTopThumb");
 
     const premiumGateNotice = document.getElementById("premiumGateNotice");
     const premiumGateText = document.getElementById("premiumGateText");
@@ -1114,15 +1118,15 @@
       } catch (_) {}
     }
 
-    function formatUcFromMicro(units) {
+    function formatUcNumberFromMicro(units) {
       const safeUnits = Math.max(0, Math.floor(Number(units) || 0));
       const whole = Math.floor(safeUnits / 100000);
       const frac = String(safeUnits % 100000).padStart(5, "0");
-      return `${whole}.${frac} UC`;
+      return `${whole}.${frac}`;
     }
 
     let currentUcMicro = loadUcMicroUnits();
-    tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
+    tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
 
     // OQ RANGDAGI QIMIRLOVCHI SVG PREMIUM GALOCHKA
     function createPremiumBadgeSvg() {
@@ -1269,6 +1273,11 @@
         tonucCirclePhotoEl.src = resolvedPhoto;
       }
 
+      tonucTopThumbEl.alt = resolvedName;
+      if (tonucTopThumbEl.getAttribute("src") !== resolvedPhoto) {
+        tonucTopThumbEl.src = resolvedPhoto;
+      }
+
       profileBadgeSlot.innerHTML = "";
       profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
@@ -1280,8 +1289,7 @@
 
       currentUcMicro += UC_STEP_MICRO;
       saveUcMicroUnits(currentUcMicro);
-      tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
-      tonucGainPillEl.textContent = "+0,00001 UC";
+      tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
 
       tonucDarenCircleBtn.classList.remove("tap-pulse");
       void tonucDarenCircleBtn.offsetWidth;
@@ -1333,15 +1341,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v8";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v8";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v9";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v9";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v8")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v9")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -2072,7 +2080,7 @@
         renderMessages();
       } else if (e.key === TONUC_UC_STORAGE_KEY) {
         currentUcMicro = loadUcMicroUnits();
-        tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
+        tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
       }
     });
 
