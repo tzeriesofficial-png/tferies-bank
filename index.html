@@ -15,8 +15,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #09090b;
-      color: #ffffff;
+      background-color: #b2a4f5;
+      color: #2a1868;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -59,48 +59,19 @@
       }
     }
 
-    /* ASOSIY O'YIN QISMI */
+    /* ASOSIY SAHNA: ORQA FON XUDDI KIRISH QISMIDEK (#b2a4f5) */
     .app {
       width: 100%;
       height: 100dvh;
       max-width: 460px;
       margin: 0 auto;
+      background-color: #b2a4f5;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px 14px 14px;
+      padding: 18px 14px 14px;
       gap: 12px;
-    }
-
-    .top-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-card {
-      background: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .stat-value {
-      font-size: 20px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: #ffffff;
+      position: relative;
     }
 
     .tab-panel {
@@ -114,157 +85,107 @@
       display: flex;
     }
 
-    .game-zone {
+    /* TAPCAT BO'LIMI: BALANS VA KATTA TAP TUGMASI */
+    .tapcat-stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .board {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #121217;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      border-radius: 24px;
-      padding: 10px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .cell {
-      background: #1a1a22;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      justify-content: space-between;
+      padding: 12px 0 22px;
       position: relative;
     }
 
-    .cell:active {
-      transform: scale(0.95);
+    .coin-counter-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.35);
+      border: 3px solid #2a1868;
+      border-radius: 24px;
+      padding: 10px 22px;
+      box-shadow: 0 8px 0 #2a1868;
     }
 
-    .cell.has-unit {
-      background: #ffffff;
-      color: #09090b;
-      border-color: #ffffff;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14);
+    .coin-badge-svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: block;
     }
 
-    .cell.selected {
-      outline: 3px solid #ffffff;
-      outline-offset: 2px;
-      transform: scale(1.04);
-    }
-
-    .unit-lv {
-      font-size: 18px;
+    .coin-balance-text {
+      font-size: 32px;
       font-weight: 900;
+      color: #2a1868;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
       line-height: 1;
     }
 
-    .unit-tag {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-top: 4px;
-      opacity: 0.78;
-    }
-
-    .controls-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .action-btn {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #16161d;
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 13px 12px;
-      font-size: 13px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .action-btn.primary {
-      background: #ffffff;
-      color: #09090b;
-      border-color: #ffffff;
-    }
-
-    .action-btn:active {
-      transform: scale(0.97);
-    }
-
-    .hint-text {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.65);
-      text-align: center;
-      min-height: 16px;
-    }
-
-    .boost-stage {
+    .tap-arena {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .boost-card {
-      background: #141419;
-      border: 1.5px solid rgba(178, 164, 245, 0.35);
-      border-radius: 22px;
-      padding: 16px;
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      position: relative;
     }
 
-    .boost-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .boost-sub {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.72);
-      margin-top: 3px;
-    }
-
-    .boost-buy-btn {
-      border: none;
-      background: #f79c38;
-      color: #2a1868;
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 12px;
-      font-weight: 900;
+    .tap-cat-btn {
+      width: min(64vw, 250px);
+      height: min(64vw, 250px);
+      border-radius: 50%;
+      border: 6px solid #2a1868;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dcd3ff 58%, #9b89eb 100%);
+      box-shadow: 0 12px 0 #2a1868, 0 20px 34px rgba(42, 24, 104, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      white-space: nowrap;
+      padding: 18px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      position: relative;
+      touch-action: manipulation;
     }
 
-    .boost-buy-btn:active {
-      transform: scale(0.96);
+    .tap-cat-btn:active,
+    .tap-cat-btn.is-tapped {
+      transform: translateY(6px) scale(0.95);
+      box-shadow: 0 5px 0 #2a1868, 0 10px 18px rgba(42, 24, 104, 0.24);
+    }
+
+    .tap-cat-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* BOSGANDA +1 TANGA UCHIB CHIQISH ANIMATSIYASI */
+    .floating-plus {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffd166;
+      -webkit-text-stroke: 2px #2a1868;
+      text-shadow: 0 4px 0 #2a1868;
+      transform: translate(-50%, -50%);
+      animation: floatUpCoin 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUpCoin {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.85);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -145%) scale(1.2);
+      }
     }
 
     /* PASTKI PANEL: FAQAT 2 TA RANGLI IKONKA (tapcat va boost) */
@@ -273,10 +194,10 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       background: #14141c;
-      border: 1.5px solid rgba(178, 164, 245, 0.42);
+      border: 2.5px solid #2a1868;
       border-radius: 24px;
       padding: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 0 #2a1868;
     }
 
     .dock-item {
@@ -449,44 +370,119 @@
 
   <!-- Asosiy sahna -->
   <div class="app" id="appStage">
-    <div class="top-bar">
-      <div class="stat-card">
-        <span class="stat-label">Balans</span>
-        <span class="stat-value" id="balanceEl">0</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Sekundiga</span>
-        <span class="stat-value" id="incomeEl">+0/s</span>
-      </div>
-    </div>
-
-    <!-- TAPCAT BO'LIMI -->
+    <!-- TAPCAT BO'LIMI: TANGA VA TAP-TAP TUGMASI -->
     <section class="tab-panel active" id="panel-tapcat">
-      <div class="game-zone">
-        <div class="board" id="board"></div>
-
-        <div class="controls-row">
-          <button type="button" class="action-btn primary" id="spawnBtn">+ Yangi Blok (10)</button>
-          <button type="button" class="action-btn" id="autoMergeBtn">Auto Birlashtirish</button>
+      <div class="tapcat-stage">
+        <div class="coin-counter-box">
+          <svg class="coin-badge-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="27" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
+            <circle cx="32" cy="32" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="3.5" />
+            <path d="M23 26 L26 19 L32 23 L38 19 L41 26 V36 C41 41 37 44 32 44 C27 44 23 41 23 36 Z" fill="#ffffff" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="29" cy="32" r="2" fill="#2a1868" />
+            <circle cx="35" cy="32" r="2" fill="#2a1868" />
+          </svg>
+          <span class="coin-balance-text" id="coinBalanceEl">0</span>
         </div>
 
-        <div class="hint-text" id="hintEl">Bir xil raqamli ikkita blokni ketma-ket bosing</div>
+        <div class="tap-arena">
+          <button type="button" class="tap-cat-btn" id="tapCatBtn" aria-label="TapCat">
+            <svg class="tap-cat-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="padClipTapBtn">
+                  <path d="M88 86
+                           C74 62 78 32 94 26
+                           C108 21 124 44 134 68
+                           C152 62 208 62 226 68
+                           C236 44 252 21 266 26
+                           C282 32 286 62 272 86
+                           C304 102 320 142 316 188
+                           C312 228 286 244 260 236
+                           C238 228 224 202 204 198
+                           L156 198
+                           C136 202 122 228 100 236
+                           C74 244 48 228 44 188
+                           C40 142 56 102 88 86 Z" />
+                </clipPath>
+              </defs>
+
+              <path d="M168 192
+                       C162 228 164 262 184 278
+                       C204 294 236 286 246 264
+                       L234 256
+                       C226 270 206 274 192 262
+                       C180 250 180 222 185 194 Z"
+                    fill="#f79c38" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
+              <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
+                    fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
+
+              <g clip-path="url(#padClipTapBtn)">
+                <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
+                <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
+                      fill="#ffffff" />
+                <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
+                      fill="#e37c1e" />
+              </g>
+
+              <path d="M88 86
+                       C74 62 78 32 94 26
+                       C108 21 124 44 134 68
+                       C152 62 208 62 226 68
+                       C236 44 252 21 266 26
+                       C282 32 286 62 272 86
+                       C304 102 320 142 316 188
+                       C312 228 286 244 260 236
+                       C238 228 224 202 204 198
+                       L156 198
+                       C136 202 122 228 100 236
+                       C74 244 48 228 44 188
+                       C40 142 56 102 88 86 Z"
+                    fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
+
+              <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
+                    fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+              <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
+                    fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+
+              <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
+              <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
+
+              <ellipse cx="144" cy="112" rx="13" ry="16" fill="#2a1868" />
+              <circle cx="148" cy="105" r="4.5" fill="#ffffff" />
+
+              <ellipse cx="216" cy="112" rx="13" ry="16" fill="#2a1868" />
+              <circle cx="220" cy="105" r="4.5" fill="#ffffff" />
+
+              <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
+              <path d="M180 127 V133
+                       M164 132 C164 139 175 140 180 133
+                       C185 140 196 139 196 132"
+                    stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
+                    fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
+              <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
+
+              <g>
+                <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
+                <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
+              </g>
+              <g>
+                <circle cx="216" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
+                <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
+              </g>
+
+              <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
+              <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
+              <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
+              <circle cx="256" cy="155" r="11.5" fill="#52b788" stroke="#2a1868" stroke-width="6" />
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- BOOST BO'LIMI -->
-    <section class="tab-panel" id="panel-boost">
-      <div class="boost-stage">
-        <div class="boost-card">
-          <div>
-            <div class="boost-title">Turbo Tezlik (x<span id="boostMultLabel">1</span>)</div>
-            <div class="boost-sub">Sekundiga tushadigan daromadni oshiradi</div>
-          </div>
-          <button type="button" class="boost-buy-btn" id="boostBuyBtn">100</button>
-        </div>
-        <div class="hint-text" id="boostHintEl">Tezlikni oshirish uchun balansni yigʻing</div>
-      </div>
-    </section>
+    <section class="tab-panel" id="panel-boost"></section>
 
     <!-- PASTKI 2 TA IKONKA: tapcat va boost -->
     <nav class="bottom-dock">
@@ -607,178 +603,82 @@
       tg.ready();
       tg.expand();
       tg.setHeaderColor("#b2a4f5");
-      tg.setBackgroundColor("#09090b");
+      tg.setBackgroundColor("#b2a4f5");
     }
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
       if (tg) {
-        tg.setHeaderColor("#09090b");
+        tg.setHeaderColor("#b2a4f5");
+        tg.setBackgroundColor("#b2a4f5");
       }
     }, 1800);
 
-    const STORAGE_KEY = "tapcat_core_v1_state";
-    const GRID_SIZE = 16;
+    const COINS_STORAGE_KEY = "tapcat_coins_balance_v1";
+    const coinBalanceEl = document.getElementById("coinBalanceEl");
+    const tapCatBtn = document.getElementById("tapCatBtn");
 
-    let state = {
-      balance: 50,
-      grid: Array(GRID_SIZE).fill(null),
-      boostMult: 1,
-      spawnCost: 10
-    };
-
-    let selectedIndex = null;
-
-    function loadState() {
+    function loadCoins() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE) {
-            state = { ...state, ...parsed };
-          }
-        }
-      } catch (_) {}
-      if (!state.grid.some(Boolean)) {
-        state.grid[0] = { lv: 1 };
-        state.grid[1] = { lv: 1 };
+        const raw = localStorage.getItem(COINS_STORAGE_KEY);
+        const num = parseInt(raw || "0", 10);
+        return Number.isFinite(num) && num >= 0 ? num : 0;
+      } catch (_) {
+        return 0;
       }
     }
 
-    function saveState() {
+    function saveCoins(val) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(COINS_STORAGE_KEY, String(Math.max(0, Math.floor(val))));
       } catch (_) {}
     }
 
-    function calcIncomePerSec() {
-      let sum = 0;
-      for (const item of state.grid) {
-        if (item && item.lv) {
-          sum += Math.pow(2, item.lv - 1);
-        }
-      }
-      return sum * state.boostMult;
+    let coins = loadCoins();
+
+    function renderCoins() {
+      coinBalanceEl.textContent = coins.toLocaleString("en-US");
     }
 
-    function spawnUnit() {
-      if (state.balance < state.spawnCost) {
-        document.getElementById("hintEl").textContent = `Yetarli balans yoʻq (${state.spawnCost} kerak)`;
-        return;
-      }
-      const emptyIndices = [];
-      for (let i = 0; i < GRID_SIZE; i++) {
-        if (!state.grid[i]) emptyIndices.push(i);
-      }
-      if (!emptyIndices.length) {
-        document.getElementById("hintEl").textContent = "Maydon toʻla — bloklarni birlashtiring";
-        return;
-      }
-      state.balance -= state.spawnCost;
-      const randIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-      state.grid[randIdx] = { lv: 1 };
-      document.getElementById("hintEl").textContent = "Yangi L1 blok qoʻshildi";
-      saveState();
-      render();
+    function spawnFloatingPlus(clientX, clientY, amount) {
+      const el = document.createElement("div");
+      el.className = "floating-plus";
+      el.textContent = `+${amount}`;
+      el.style.left = `${clientX}px`;
+      el.style.top = `${clientY}px`;
+      document.body.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 720);
     }
 
-    function handleCellClick(idx) {
-      const clicked = state.grid[idx];
+    function handleTap(clientX, clientY) {
+      const gain = 1;
+      coins += gain;
+      saveCoins(coins);
+      renderCoins();
 
-      if (selectedIndex === null) {
-        if (!clicked) return;
-        selectedIndex = idx;
-        render();
-        return;
-      }
+      tapCatBtn.classList.remove("is-tapped");
+      void tapCatBtn.offsetWidth;
+      tapCatBtn.classList.add("is-tapped");
+      setTimeout(() => {
+        tapCatBtn.classList.remove("is-tapped");
+      }, 100);
 
-      if (selectedIndex === idx) {
-        selectedIndex = null;
-        render();
-        return;
-      }
+      spawnFloatingPlus(clientX, clientY, gain);
 
-      const source = state.grid[selectedIndex];
-      if (!source) {
-        selectedIndex = null;
-        render();
-        return;
-      }
-
-      if (!clicked) {
-        state.grid[idx] = source;
-        state.grid[selectedIndex] = null;
-        selectedIndex = null;
-        document.getElementById("hintEl").textContent = "Blok koʻchirildi";
-        saveState();
-        render();
-        return;
-      }
-
-      if (clicked.lv === source.lv) {
-        const nextLv = source.lv + 1;
-        state.grid[idx] = { lv: nextLv };
-        state.grid[selectedIndex] = null;
-        selectedIndex = null;
-        const bonus = nextLv * 15;
-        state.balance += bonus;
-        document.getElementById("hintEl").textContent = `Merge! L${nextLv} ochildi (+${bonus} bonus)`;
-        saveState();
-        render();
-        return;
-      }
-
-      selectedIndex = idx;
-      render();
-    }
-
-    function autoMergeOnce() {
-      const byLv = new Map();
-      for (let i = 0; i < GRID_SIZE; i++) {
-        const unit = state.grid[i];
-        if (!unit) continue;
-        if (byLv.has(unit.lv)) {
-          const firstIdx = byLv.get(unit.lv);
-          const nextLv = unit.lv + 1;
-          state.grid[firstIdx] = { lv: nextLv };
-          state.grid[i] = null;
-          selectedIndex = null;
-          state.balance += nextLv * 10;
-          document.getElementById("hintEl").textContent = `Auto-merge: L${nextLv} yaratildi`;
-          saveState();
-          render();
-          return;
-        }
-        byLv.set(unit.lv, i);
-      }
-      document.getElementById("hintEl").textContent = "Qoʻshiladigan bir xil blok topilmadi";
-    }
-
-    function render() {
-      document.getElementById("balanceEl").textContent = Math.floor(state.balance).toLocaleString("en-US");
-      document.getElementById("incomeEl").textContent = `+${calcIncomePerSec()}/s`;
-      document.getElementById("spawnBtn").textContent = `+ Yangi Blok (${state.spawnCost})`;
-      document.getElementById("boostMultLabel").textContent = String(state.boostMult);
-      document.getElementById("boostBuyBtn").textContent = String(state.boostMult * 100);
-
-      const boardEl = document.getElementById("board");
-      boardEl.innerHTML = "";
-
-      for (let i = 0; i < GRID_SIZE; i++) {
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        if (state.grid[i]) {
-          cell.classList.add("has-unit");
-          if (selectedIndex === i) cell.classList.add("selected");
-          cell.innerHTML = `
-            <span class="unit-lv">L${state.grid[i].lv}</span>
-            <span class="unit-tag">CAT</span>
-          `;
-        }
-        cell.addEventListener("click", () => handleCellClick(i));
-        boardEl.appendChild(cell);
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
+        tg.HapticFeedback.impactOccurred("light");
       }
     }
+
+    tapCatBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const rect = tapCatBtn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      handleTap(x, y);
+    });
 
     document.querySelectorAll(".dock-item").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -791,29 +691,7 @@
       });
     });
 
-    document.getElementById("spawnBtn").addEventListener("click", spawnUnit);
-    document.getElementById("autoMergeBtn").addEventListener("click", autoMergeOnce);
-    document.getElementById("boostBuyBtn").addEventListener("click", () => {
-      const cost = state.boostMult * 100;
-      if (state.balance >= cost) {
-        state.balance -= cost;
-        state.boostMult += 1;
-        document.getElementById("boostHintEl").textContent = `Tezlik oshdi: x${state.boostMult}`;
-        saveState();
-        render();
-      } else {
-        document.getElementById("boostHintEl").textContent = `Kerakli balans: ${cost}`;
-      }
-    });
-
-    setInterval(() => {
-      state.balance += calcIncomePerSec();
-      saveState();
-      document.getElementById("balanceEl").textContent = Math.floor(state.balance).toLocaleString("en-US");
-    }, 1000);
-
-    loadState();
-    render();
+    renderCoins();
   </script>
 </body>
 </html>
