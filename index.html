@@ -92,7 +92,52 @@
       background-color: #090b12;
       position: relative;
       overflow-y: auto;
-      padding: 20px 16px;
+      padding: 18px 16px;
+    }
+
+    .channel-header-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: rgba(20, 24, 38, 0.9);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .channel-header-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #eab308;
+      background: #141824;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .channel-header-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .channel-header-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-header-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #facc15;
     }
   </style>
 </head>
@@ -100,13 +145,21 @@
   <!-- Kirish qismi: Kanal rasmi ({photo}) va nomi ({name}) -->
   <div class="splash-screen" id="splash">
     <div class="channel-photo-frame">
-      <img id="channelPhoto" src="{photo}" alt="{name}" />
+      <img id="splashChannelPhoto" src="{photo}" alt="{name}" />
     </div>
-    <div class="channel-name-title" id="channelName">{name}</div>
+    <div class="channel-name-title" id="splashChannelName">{name}</div>
   </div>
 
-  <!-- Asosiy sahna -->
-  <div class="app-stage" id="appStage"></div>
+  <!-- Asosiy sahna: faqat kanal {photo} rasmi, {name} va havolasi -->
+  <div class="app-stage" id="appStage">
+    <a class="channel-header-bar" id="channelLinkBar" href="https://t.me/pubg_mobile" target="_blank" rel="noopener noreferrer">
+      <img class="channel-header-avatar" id="stageChannelPhoto" src="{photo}" alt="{name}" />
+      <div class="channel-header-meta">
+        <span class="channel-header-name" id="stageChannelName">{name}</span>
+        <span class="channel-header-link">t.me/pubg_mobile</span>
+      </div>
+    </a>
+  </div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -117,32 +170,48 @@
       tg.setBackgroundColor("#090b12");
     }
 
+    const CHANNEL_URL = "https://t.me/pubg_mobile";
     const urlParams = new URLSearchParams(window.location.search);
-    const channelNameEl = document.getElementById("channelName");
-    const channelPhotoEl = document.getElementById("channelPhoto");
+
+    const splashNameEl = document.getElementById("splashChannelName");
+    const splashPhotoEl = document.getElementById("splashChannelPhoto");
+    const stageNameEl = document.getElementById("stageChannelName");
+    const stagePhotoEl = document.getElementById("stageChannelPhoto");
+    const channelLinkBar = document.getElementById("channelLinkBar");
+
+    channelLinkBar.href = CHANNEL_URL;
 
     const paramName = urlParams.get("name");
     const paramPhoto = urlParams.get("photo");
 
-    if (paramName && paramName.trim()) {
-      channelNameEl.textContent = paramName.trim();
-    } else if (channelNameEl.textContent.trim() === "{name}" || !channelNameEl.textContent.trim()) {
-      channelNameEl.textContent = "PUBG MOBILE";
-    }
+    const fallbackPhoto =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+          <rect width="300" height="300" fill="#141824"/>
+          <circle cx="150" cy="150" r="115" fill="none" stroke="#eab308" stroke-width="5"/>
+          <text x="150" y="166" text-anchor="middle" fill="#facc15" font-family="Arial, sans-serif" font-size="54" font-weight="900">PUBG</text>
+        </svg>`
+      );
 
-    if (paramPhoto && paramPhoto.trim()) {
-      channelPhotoEl.src = paramPhoto.trim();
-    } else if (channelPhotoEl.getAttribute("src") === "{photo}" || !channelPhotoEl.getAttribute("src")) {
-      channelPhotoEl.src =
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
-            <rect width="300" height="300" fill="#141824"/>
-            <circle cx="150" cy="150" r="115" fill="none" stroke="#eab308" stroke-width="5"/>
-            <text x="150" y="166" text-anchor="middle" fill="#facc15" font-family="Arial, sans-serif" font-size="54" font-weight="900">PUBG</text>
-          </svg>`
-        );
-    }
+    const finalName =
+      paramName && paramName.trim()
+        ? paramName.trim()
+        : splashNameEl.textContent.trim() && splashNameEl.textContent.trim() !== "{name}"
+        ? splashNameEl.textContent.trim()
+        : "PUBG MOBILE";
+
+    const finalPhoto =
+      paramPhoto && paramPhoto.trim()
+        ? paramPhoto.trim()
+        : splashPhotoEl.getAttribute("src") && splashPhotoEl.getAttribute("src") !== "{photo}"
+        ? splashPhotoEl.getAttribute("src")
+        : fallbackPhoto;
+
+    splashNameEl.textContent = finalName;
+    stageNameEl.textContent = finalName;
+    splashPhotoEl.src = finalPhoto;
+    stagePhotoEl.src = finalPhoto;
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
