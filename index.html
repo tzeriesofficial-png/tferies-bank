@@ -188,11 +188,11 @@
       }
     }
 
-    /* PASTKI PANEL: FAQAT 2 TA RANGLI IKONKA (tapcat va boost) */
+    /* PASTKI PANEL: 3 TA RANGLI IKONKA (tapcat, boost va support) */
     .bottom-dock {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       background: #14141c;
       border: 2.5px solid #2a1868;
       border-radius: 24px;
@@ -205,7 +205,7 @@
       background: #1b1b26;
       color: #ffffff;
       border-radius: 18px;
-      padding: 8px 10px;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -249,7 +249,7 @@
     }
 
     .dock-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: lowercase;
@@ -262,6 +262,10 @@
 
     .dock-item[data-tab="boost"] .dock-label {
       color: #ffd166;
+    }
+
+    .dock-item[data-tab="support"] .dock-label {
+      color: #4ea8de;
     }
   </style>
 </head>
@@ -484,7 +488,10 @@
     <!-- BOOST BO'LIMI -->
     <section class="tab-panel" id="panel-boost"></section>
 
-    <!-- PASTKI 2 TA IKONKA: tapcat va boost -->
+    <!-- SUPPORT BO'LIMI -->
+    <section class="tab-panel" id="panel-support"></section>
+
+    <!-- PASTKI 3 TA IKONKA: tapcat, boost va support -->
     <nav class="bottom-dock">
       <button type="button" class="dock-item active" data-tab="tapcat">
         <span class="dock-icon-wrap">
@@ -593,6 +600,31 @@
           </svg>
         </span>
         <span class="dock-label">boost</span>
+      </button>
+
+      <button type="button" class="dock-item" data-tab="support">
+        <span class="dock-icon-wrap">
+          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="52" fill="#4ea8de" stroke="#2a1868" stroke-width="8" />
+            <!-- Mushuk quloqli o'yin quloqchinlari (headset) -->
+            <path d="M31 44 L36 22 L50 35 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
+            <path d="M89 44 L84 22 L70 35 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
+            <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
+                  stroke="#2a1868" stroke-width="9" stroke-linecap="round" />
+            <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
+                  stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+            <!-- Chap va o'ng quloqchin yostiqchalari -->
+            <rect x="21" y="55" width="17" height="28" rx="8.5" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
+            <rect x="82" y="55" width="17" height="28" rx="8.5" fill="#ffd166" stroke="#2a1868" stroke-width="6.5" />
+            <!-- Mikrofon tayoqchasi va uchi -->
+            <path d="M88 80 C86 92 76 97 64 97" stroke="#2a1868" stroke-width="6.5" stroke-linecap="round" />
+            <rect x="52" y="91" width="15" height="11" rx="5.5" fill="#ef476f" stroke="#2a1868" stroke-width="5.5" />
+            <!-- Markaziy kichik yurak/yordam belgisi -->
+            <path d="M60 72 C55 67 48 62 48 56 C48 52 51 49 55 49 C57.5 49 59.2 50.3 60 52 C60.8 50.3 62.5 49 65 49 C69 49 72 52 72 56 C72 62 65 67 60 72 Z"
+                  fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="dock-label">support</span>
       </button>
     </nav>
   </div>
