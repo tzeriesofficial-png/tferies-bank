@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A C A Z E S</title>
+  <title>GILOSBANK</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -15,7 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #d60d06;
+      background-color: #090b16;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -28,9 +28,12 @@
       inset: 0;
       z-index: 100;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #d60d06;
+      background: radial-gradient(circle at 50% 35%, #1d1538 0%, #0b0e1d 62%, #060711 100%);
+      padding: 24px 18px;
+      gap: 22px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -40,1775 +43,302 @@
       pointer-events: none;
     }
 
-    .moving-brand {
+    .splash-scene {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 1 / 1;
+      border-radius: 34px;
+      background: linear-gradient(175deg, #1b163b 0%, #141f46 52%, #1d1434 100%);
+      border: 1.5px solid rgba(110, 231, 255, 0.35);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sceneFloat 2.8s ease-in-out infinite;
+    }
+
+    .splash-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .g-hero {
+      transform-origin: 165px 175px;
+      animation: heroPulse 2.8s ease-in-out infinite;
+    }
+
+    .cherries-top {
+      transform-origin: 165px 86px;
+      animation: cherriesSwing 2.6s ease-in-out infinite;
+    }
+
+    .leaf-glow {
+      animation: leafPulse 2.4s ease-in-out infinite;
+    }
+
+    .car-left {
+      animation: carDriveLeft 4.5s linear infinite;
+    }
+
+    .car-right {
+      animation: carDriveRight 5.2s linear infinite;
+    }
+
+    @keyframes sceneFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes heroPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    @keyframes cherriesSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-2.5deg); }
+    }
+
+    @keyframes leafPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes carDriveLeft {
+      0% { transform: translate(-24px, 14px); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(32px, -18px); opacity: 0; }
+    }
+
+    @keyframes carDriveRight {
+      0% { transform: translate(26px, -14px); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(-34px, 18px); opacity: 0; }
+    }
+
+    .brand-title {
       color: #ffffff;
-      font-size: clamp(28px, 8vw, 44px);
+      font-size: clamp(26px, 7.5vw, 38px);
       font-weight: 900;
-      letter-spacing: 0.28em;
-      padding-left: 0.28em;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
       text-transform: uppercase;
-      animation: pulseFloat 2.2s ease-in-out infinite;
+      text-align: center;
+      text-shadow: 0 4px 20px rgba(225, 29, 72, 0.35), 0 0 18px rgba(56, 189, 248, 0.2);
     }
 
-    @keyframes pulseFloat {
-      0% { transform: translateY(0px) scale(1); letter-spacing: 0.28em; }
-      50% { transform: translateY(-7px) scale(1.04); letter-spacing: 0.33em; }
-      100% { transform: translateY(0px) scale(1); letter-spacing: 0.28em; }
-    }
-
-    .main-layout {
+    .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background-color: #d60d06;
-      position: relative;
-    }
-
-    .page-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 14px 106px;
-      display: none;
-    }
-
-    .page-content.active {
-      display: block;
-    }
-
-    .hona-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .create-house-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(125, 4, 2, 0.72);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-
-    .create-house-btn:active {
-      transform: scale(0.95);
-    }
-
-    .create-house-svg {
-      width: 26px;
-      height: 26px;
-    }
-
-    .rooms-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .room-card {
-      background: rgba(125, 4, 2, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-    }
-
-    .room-card:active {
-      transform: scale(0.97);
-    }
-
-    .room-img-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: rgba(90, 2, 0, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .room-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .room-alias {
-      padding: 9px 10px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      text-align: center;
-      min-height: 36px;
-      word-break: break-word;
-    }
-
-    .room-stage {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      height: calc(100dvh - 122px);
-    }
-
-    .room-stage.active {
-      display: flex;
-    }
-
-    .stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(125, 4, 2, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 20px;
-      padding: 9px 12px;
-      flex-shrink: 0;
-    }
-
-    .stage-room-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .stage-room-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(85, 2, 0, 0.8);
-      flex-shrink: 0;
-    }
-
-    .stage-room-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stage-right-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .live-count-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 13px;
-      background: rgba(85, 2, 0, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 13px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .live-count-svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .leave-room-btn {
-      padding: 8px 11px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(85, 2, 0, 0.78);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .join-banner {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(95, 2, 0, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .join-banner.show {
-      display: flex;
-    }
-
-    .seats-panel {
-      background: rgba(120, 4, 2, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 22px;
-      padding: 12px 10px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .host-seat-row {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .seats-grid-six {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: 100%;
-    }
-
-    .seat-slot {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      padding: 2px;
-    }
-
-    .seat-visual {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1.5px solid rgba(255, 255, 255, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .host-seat-row .seat-visual {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      border-color: rgba(255, 255, 255, 0.55);
-    }
-
-    .seat-slot.occupied .seat-visual {
-      background: #ffffff;
-      border-color: #ffffff;
-    }
-
-    .seat-svg {
-      width: 32px;
-      height: 32px;
-    }
-
-    .seat-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .seat-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 84px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-height: 14px;
-    }
-
-    .room-chat-box {
-      flex: 1;
-      min-height: 84px;
-      background: rgba(110, 3, 1, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 18px;
-      padding: 8px 10px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .chat-msg-item {
-      background: rgba(85, 2, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 6px 9px;
-      font-size: 12px;
-      line-height: 1.35;
-      color: #ffffff;
-      word-break: break-word;
-    }
-
-    .chat-msg-author {
-      font-weight: 900;
-      margin-right: 5px;
-      color: #ffd5d3;
-    }
-
-    .stage-bottom-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .room-chat-form {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(105, 3, 1, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 16px;
-      padding: 4px 6px 4px 11px;
-    }
-
-    .room-chat-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .room-chat-input::placeholder {
-      color: rgba(255, 255, 255, 0.55);
-    }
-
-    .room-chat-send {
-      width: 32px;
-      height: 32px;
-      border-radius: 11px;
-      border: none;
-      background: #ffffff;
-      color: #d60d06;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .mic-mini-btn {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      background: rgba(110, 3, 1, 0.88);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .mic-mini-btn.visible {
-      display: inline-flex;
-    }
-
-    .mic-mini-svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .mic-slash {
-      opacity: 1;
-    }
-
-    .mic-mini-btn.mic-on .mic-slash {
-      opacity: 0;
-    }
-
-    .gift-open-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      background: rgba(110, 3, 1, 0.88);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .gift-open-svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* SOVG'A USTIGA BOSGANDA CHIQADIGAN CHIROYLI XABAR OYNASI */
-    .gift-notice-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 96;
-      background: rgba(0, 0, 0, 0.56);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .gift-notice-backdrop.open {
-      display: flex;
-      animation: fadeTab 0.2s ease;
-    }
-
-    .gift-notice-card {
-      width: 100%;
-      max-width: 350px;
-      background: linear-gradient(160deg, #c80b05 0%, #8f0502 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.36);
-      border-radius: 26px;
-      padding: 24px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
-    }
-
-    .gift-notice-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gift-notice-text {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.55;
-      color: #ffffff;
-      letter-spacing: 0.01em;
-    }
-
-    .gift-notice-close-btn {
-      margin-top: 2px;
-      padding: 10px 26px;
-      border: none;
-      border-radius: 14px;
-      background: #ffffff;
-      color: #d60d06;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .seat-action-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .seat-action-backdrop.open {
-      display: flex;
-    }
-
-    .seat-action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-      max-width: 240px;
-    }
-
-    .premium-action-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 20px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: #b80a04;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
-      animation: actionStickerFloat 1.9s ease-in-out infinite;
-    }
-
-    .premium-action-btn:nth-child(2) {
-      animation-delay: 0.25s;
-    }
-
-    .action-svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    @keyframes actionStickerFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-3px) scale(1.04); }
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: #b80a04;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 24px;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(90, 2, 0, 0.65);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pick-photo-label {
-      width: 100%;
-      height: 140px;
-      border-radius: 18px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.45);
-      background: rgba(95, 2, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .pick-photo-label.error {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
-    }
-
-    .pick-photo-label img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .pick-photo-label.has-img img {
-      display: block;
-    }
-
-    .pick-photo-label.has-img .pick-hint {
-      display: none;
-    }
-
-    .pick-hint {
-      font-size: 12px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .alias-input-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .alias-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(90, 2, 0, 0.72);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .alias-input.error {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
-    }
-
-    .alias-input::placeholder {
-      color: rgba(255, 255, 255, 0.55);
-      font-weight: 500;
-    }
-
-    .char-counter {
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.85);
-      text-align: right;
-    }
-
-    .save-room-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 15px;
-      background: #ffffff;
-      color: #d60d06;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .save-room-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .profile-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 28px 16px;
-      background: rgba(135, 6, 2, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 24px;
-    }
-
-    .avatar-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.35) 100%);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-      margin-bottom: 14px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #9e0803;
-      display: block;
-    }
-
-    .profile-name-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .profile-name {
-      font-size: 21px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.01em;
-    }
-
-    .verified-badge-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      animation: badgeFloatPulse 2s ease-in-out infinite;
-    }
-
-    .verified-svg {
-      width: 24px;
-      height: 24px;
-      overflow: visible;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
-    }
-
-    @keyframes badgeFloatPulse {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-      50% { transform: translateY(-3px) rotate(6deg) scale(1.1); }
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      padding: 10px 14px 16px;
-      background: #d60d06;
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-      z-index: 50;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      background: rgba(125, 4, 2, 0.78);
-      padding: 7px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.85);
-      border-radius: 16px;
-      padding: 8px 4px;
-      min-height: 58px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38);
-    }
-
-    .premium-sticker {
-      width: 28px;
-      height: 28px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      animation: stickerMove 2s ease-in-out infinite;
-    }
-
-    .nav-item.active .premium-sticker {
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
-    }
-
-    .premium-svg {
-      width: 18px;
-      height: 18px;
-      overflow: visible;
-    }
-
-    .svg-stroke-white { stroke: #ffffff; }
-    .nav-item.active .svg-stroke-white { stroke: #d60d06; }
-    .svg-fill-white { fill: #ffffff; }
-    .nav-item.active .svg-fill-white { fill: #d60d06; }
-
-    @keyframes stickerMove {
-      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-      50% { transform: translateY(-3px) rotate(-3.5deg) scale(1.07); }
-    }
-
-    .nav-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
+      background-color: #090b16;
     }
   </style>
 </head>
 <body>
   <div class="splash-screen" id="splash">
-    <div class="moving-brand">A C A Z E S</div>
-  </div>
+    <div class="splash-scene">
+      <svg class="splash-svg" viewBox="0 0 330 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#191339" />
+            <stop offset="48%" stop-color="#13254c" />
+            <stop offset="100%" stop-color="#22122e" />
+          </linearGradient>
 
-  <div class="main-layout">
-    <section class="page-content active" id="page-hona">
-      <div id="honaLobbyView">
-        <div class="hona-top-bar">
-          <button type="button" class="create-house-btn" id="openRoomModalBtn" aria-label="Hona ochish">
-            <svg class="create-house-svg" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3.2 11.2L12 3.8L20.8 11.2"
-                stroke="#ffffff"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M6.2 9.4V18.8C6.2 19.4 6.6 19.8 7.2 19.8H16.8C17.4 19.8 17.8 19.4 17.8 18.8V9.4"
-                stroke="#ffffff"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <rect x="10.2" y="13.5" width="3.6" height="6.3" rx="1" fill="#ffffff" />
-            </svg>
-          </button>
-        </div>
+          <linearGradient id="gBodyGrad" x1="82" y1="78" x2="245" y2="255" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff5c77" />
+            <stop offset="42%" stop-color="#d81b43" />
+            <stop offset="100%" stop-color="#7c0720" />
+          </linearGradient>
 
-        <div class="rooms-grid" id="roomsGrid"></div>
-      </div>
+          <linearGradient id="gHighlight" x1="95" y1="88" x2="215" y2="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+            <stop offset="55%" stop-color="#ff99ad" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
 
-      <div class="room-stage" id="roomStageView">
-        <div class="stage-header">
-          <div class="stage-room-info">
-            <img class="stage-room-thumb" id="stageRoomPhoto" src="" alt="" />
-            <div class="stage-room-title" id="stageRoomTitle"></div>
-          </div>
+          <radialGradient id="cherryBall" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ff6b81" />
+            <stop offset="55%" stop-color="#c91235" />
+            <stop offset="100%" stop-color="#690418" />
+          </radialGradient>
 
-          <div class="stage-right-controls">
-            <div class="live-count-pill">
-              <svg class="live-count-svg" viewBox="0 0 24 24" fill="none">
-                <circle cx="9" cy="8.5" r="2.8" stroke="#ffffff" stroke-width="1.9"/>
-                <path d="M4.2 18.5C4.2 15.8 6.4 14 9 14C11.6 14 13.8 15.8 13.8 18.5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
-                <circle cx="16.5" cy="9.5" r="2.2" stroke="#ffffff" stroke-width="1.8"/>
-                <path d="M15.2 14.5C17.4 14.7 19.8 16 19.8 18.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span id="livePeopleCount">1</span>
-            </div>
-            <button type="button" class="leave-room-btn" id="leaveRoomBtn">Chiqish</button>
-          </div>
-        </div>
+          <linearGradient id="neonCyan" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7dd3fc" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
 
-        <div class="join-banner" id="joinBanner"></div>
+          <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        <div class="seats-panel">
-          <div class="host-seat-row" id="hostSeatRow"></div>
-          <div class="seats-grid-six" id="seatsSixGrid"></div>
-        </div>
+        <!-- Tungi shahar osmoni -->
+        <rect width="330" height="330" fill="url(#skyGrad)" />
 
-        <div class="room-chat-box" id="roomChatBox"></div>
+        <!-- Yulduzchalar -->
+        <circle cx="52" cy="44" r="1.4" fill="#e0f2fe" opacity="0.8" />
+        <circle cx="118" cy="28" r="1.1" fill="#ffffff" opacity="0.7" />
+        <circle cx="222" cy="34" r="1.5" fill="#bae6fd" opacity="0.85" />
+        <circle cx="278" cy="56" r="1.2" fill="#ffffff" opacity="0.75" />
+        <circle cx="165" cy="20" r="1.2" fill="#e0f2fe" opacity="0.65" />
 
-        <div class="stage-bottom-bar">
-          <form class="room-chat-form" id="roomChatForm" autocomplete="off">
-            <input
-              type="text"
-              class="room-chat-input"
-              id="roomChatInput"
-              maxlength="60"
-              placeholder="Yozing..."
-            />
-            <button type="submit" class="room-chat-send" aria-label="Yuborish">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M4 12L20 4L13 20L11 13L4 12Z" fill="#d60d06"/>
-              </svg>
-            </button>
-          </form>
+        <!-- Orqa fondagi shahar binolari -->
+        <g opacity="0.9">
+          <rect x="14" y="138" width="32" height="130" rx="3" fill="#172347" stroke="#38bdf8" stroke-opacity="0.35" />
+          <rect x="48" y="112" width="36" height="156" rx="3" fill="#121c3b" />
+          <rect x="88" y="76" width="34" height="192" rx="3" fill="#182752" stroke="#7dd3fc" stroke-opacity="0.45" />
+          <rect x="126" y="128" width="28" height="140" rx="3" fill="#131e3d" />
+          <rect x="184" y="102" width="32" height="166" rx="3" fill="#152348" />
+          <rect x="220" y="64" width="34" height="204" rx="3" fill="#1a2a57" stroke="#7dd3fc" stroke-opacity="0.45" />
+          <polygon points="220,64 237,32 254,64" fill="#1e3166" />
+          <line x1="237" y1="16" x2="237" y2="32" stroke="#bae6fd" stroke-width="2" />
+          <rect x="258" y="116" width="34" height="152" rx="3" fill="#131e3f" />
+          <rect x="295" y="142" width="24" height="126" rx="3" fill="#17244a" />
 
-          <button type="button" class="mic-mini-btn" id="micMiniBtn" aria-label="Mic">
-            <svg class="mic-mini-svg" viewBox="0 0 28 28" fill="none">
-              <rect x="10.2" y="4.2" width="7.6" height="12.2" rx="3.8" fill="#ffffff"/>
-              <path d="M7.2 13.2C7.2 16.95 10.25 20 14 20C17.75 20 20.8 16.95 20.8 13.2" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
-              <path d="M14 20V23.8M10.5 23.8H17.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
-              <line class="mic-slash" x1="5" y1="5" x2="23" y2="23" stroke="#ff1e16" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </button>
+          <!-- Deraza chiroqlari -->
+          <rect x="94" y="88" width="4" height="5" fill="#7dd3fc" opacity="0.8" />
+          <rect x="103" y="88" width="4" height="5" fill="#fde68a" opacity="0.8" />
+          <rect x="94" y="102" width="4" height="5" fill="#fde68a" opacity="0.7" />
+          <rect x="112" y="102" width="4" height="5" fill="#7dd3fc" opacity="0.75" />
+          <rect x="226" y="78" width="4" height="5" fill="#fde68a" opacity="0.85" />
+          <rect x="235" y="78" width="4" height="5" fill="#7dd3fc" opacity="0.85" />
+          <rect x="244" y="92" width="4" height="5" fill="#fde68a" opacity="0.75" />
+          <rect x="266" y="130" width="4" height="5" fill="#fde68a" opacity="0.75" />
+          <rect x="275" y="144" width="4" height="5" fill="#7dd3fc" opacity="0.7" />
+        </g>
 
-          <button type="button" class="gift-open-btn" id="openGiftModalBtn" aria-label="Sovg'a">
-            <svg class="gift-open-svg" viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="10" width="16" height="10" rx="2.5" stroke="#ffffff" stroke-width="2"/>
-              <rect x="3" y="7" width="18" height="3.5" rx="1.5" stroke="#ffffff" stroke-width="1.9"/>
-              <path d="M12 7V20" stroke="#ffffff" stroke-width="2"/>
-              <path d="M12 7C12 7 8.5 7 8 4.8C7.6 3.2 9.4 2.5 10.6 3.7L12 5.2L13.4 3.7C14.6 2.5 16.4 3.2 16 4.8C15.5 7 12 7 12 7Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
+        <!-- Yo'l va yorug'lik chiziqlari -->
+        <path d="M12 276C95 256 235 256 318 276L330 330H0L12 276Z" fill="#121830" />
+        <path d="M40 282C115 266 215 266 290 282" stroke="#38bdf8" stroke-width="2" opacity="0.75" />
+        <path d="M25 298C115 280 215 280 305 298" stroke="#f43f5e" stroke-width="2" opacity="0.7" />
 
-    <section class="page-content" id="page-chats"></section>
-    <section class="page-content" id="page-family"></section>
+        <!-- Harakatlanuvchi mashina chiroqlari -->
+        <g class="car-left">
+          <rect x="92" y="275" width="12" height="5" rx="2.5" fill="#e0f2fe" />
+          <circle cx="93" cy="277.5" r="2" fill="#ffffff" />
+        </g>
+        <g class="car-right">
+          <rect x="218" y="288" width="12" height="5" rx="2.5" fill="#fda4af" />
+          <circle cx="229" cy="290.5" r="2" fill="#fb7185" />
+        </g>
 
-    <section class="page-content" id="page-profile">
-      <div class="profile-header">
-        <div class="avatar-ring">
-          <img
-            id="tgPhoto"
-            class="avatar-img"
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23990703'/><circle cx='60' cy='46' r='20' fill='%23ffffff' fill-opacity='0.9'/><path d='M24 102C24 81 40 68 60 68C80 68 96 81 96 102' fill='%23ffffff' fill-opacity='0.9'/></svg>"
-            alt=""
+        <!-- Markaziy hajmli G harfi + ustidagi giloslar -->
+        <g class="g-hero" filter="url(#softGlow)">
+          <!-- G harfi asosiy shakli -->
+          <path
+            d="M235 128C221 104 195 90 165 90C119 90 83 126 83 172C83 218 119 254 165 254C208 254 240 225 245 184H168V154H247V172C247 228 211 266 165 266C112 266 71 225 71 172C71 119 112 78 165 78C202 78 233 97 248 125L235 128Z"
+            fill="url(#gBodyGrad)"
+            stroke="#ff8fa3"
+            stroke-width="2.5"
+            stroke-linejoin="round"
           />
-        </div>
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M165 86C117.8 86 79 124.8 79 172C79 219.2 117.8 258 165 258C207.8 258 238.5 229 242.5 188H164V150H243.5C237.5 113 204.8 86 165 86ZM165 116C134 116 109 141 109 172C109 203 134 228 165 228C191.5 228 213.6 209.6 219.5 184.5H164V162H219C212.2 135.4 191 116 165 116Z"
+            fill="url(#gBodyGrad)"
+            stroke="#38bdf8"
+            stroke-width="1.6"
+            stroke-opacity="0.75"
+          />
 
-        <div class="profile-name-row">
-          <span class="profile-name" id="tgName"></span>
-          <span class="verified-badge-wrap">
-            <svg class="verified-svg" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 2.2L14.4 4.1L17.4 3.8L18.4 6.7L21.1 8.2L20.3 11.1L21.8 13.8L19.6 15.9L19.5 19L16.5 19.6L14.8 22.1L12 21L9.2 22.1L7.5 19.6L4.5 19L4.4 15.9L2.2 13.8L3.7 11.1L2.9 8.2L5.6 6.7L6.6 3.8L9.6 4.1L12 2.2Z"
-                fill="#ffffff"
-              />
-              <path
-                d="M8.3 12.2L10.8 14.7L15.9 9.5"
-                stroke="#d60d06"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-        </div>
-      </div>
-    </section>
+          <!-- G harfi ustidagi yaltiroq ko'zgu -->
+          <path
+            d="M96 154C103 122 129 100 162 98"
+            stroke="url(#gHighlight)"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M122 228C136 239 152 243 170 242"
+            stroke="#ff9ebb"
+            stroke-width="4"
+            stroke-linecap="round"
+            opacity="0.65"
+          />
 
-    <!-- SOVG'A USTIGA BOSGANDA CHIQADIGAN CHIROYLI XABAR -->
-    <div class="gift-notice-backdrop" id="giftNoticeBackdrop">
-      <div class="gift-notice-card">
-        <div class="gift-notice-badge">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="10" width="16" height="10" rx="2.5" stroke="#ffffff" stroke-width="2"/>
-            <rect x="3" y="7" width="18" height="3.5" rx="1.5" stroke="#ffffff" stroke-width="1.9"/>
-            <path d="M12 7V20" stroke="#ffffff" stroke-width="2"/>
-            <path d="M12 7C12 7 8.5 7 8 4.8C7.6 3.2 9.4 2.5 10.6 3.7L12 5.2L13.4 3.7C14.6 2.5 16.4 3.2 16 4.8C15.5 7 12 7 12 7Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="gift-notice-text">
-          Ushbu boʻlim ishlamayabdi bu bot tesla farzona tarafidan yaratilyabdi.<br />
-          Ushbu boʻlim 24-soat ichida ishlaydi.
-        </div>
-        <button type="button" class="gift-notice-close-btn" id="giftNoticeCloseBtn">Yopish</button>
-      </div>
+          <!-- G harfining yuqorisida ikkita gilos -->
+          <g class="cherries-top">
+            <!-- Gilos bandlari -->
+            <path
+              d="M148 74C152 54 161 40 172 32"
+              stroke="#7dd3fc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M184 74C181 55 176 41 172 32"
+              stroke="#7dd3fc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <!-- Barglar -->
+            <path
+              d="M172 32C160 22 144 24 137 33C148 37 161 36 172 32Z"
+              fill="#e11d48"
+              stroke="#7dd3fc"
+              stroke-width="1.5"
+            />
+            <path
+              d="M172 32C184 21 200 22 208 31C197 36 184 36 172 32Z"
+              fill="#be123c"
+              stroke="#7dd3fc"
+              stroke-width="1.5"
+            />
+
+            <!-- Chap gilos -->
+            <circle cx="147" cy="83" r="14.5" fill="url(#cherryBall)" stroke="#7dd3fc" stroke-width="1.4" />
+            <ellipse cx="142.5" cy="78" rx="4.2" ry="2.4" transform="rotate(-25 142.5 78)" fill="#ffffff" opacity="0.75" />
+
+            <!-- O'ng gilos -->
+            <circle cx="185" cy="83" r="14.5" fill="url(#cherryBall)" stroke="#7dd3fc" stroke-width="1.4" />
+            <ellipse cx="180.5" cy="78" rx="4.2" ry="2.4" transform="rotate(-25 180.5 78)" fill="#ffffff" opacity="0.75" />
+          </g>
+        </g>
+
+        <!-- Burchaklardagi neon barg bezaklari -->
+        <g class="leaf-glow" stroke="url(#neonCyan)" stroke-width="2" fill="rgba(56, 189, 248, 0.12)">
+          <path d="M10 10C34 10 52 24 56 46C34 42 18 28 10 10Z" />
+          <path d="M320 10C296 10 278 24 274 46C296 42 312 28 320 10Z" />
+          <path d="M10 320C34 320 52 306 56 284C34 288 18 302 10 320Z" />
+          <path d="M320 320C296 320 278 306 274 284C296 288 312 302 320 320Z" />
+        </g>
+      </svg>
     </div>
 
-    <div class="seat-action-backdrop" id="seatActionBackdrop">
-      <div class="seat-action-stack">
-        <button type="button" class="premium-action-btn" id="actionBlockUserBtn">
-          <svg class="action-svg" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.5" stroke="#ffffff" stroke-width="2.2"/>
-            <line x1="6.2" y1="6.2" x2="17.8" y2="17.8" stroke="#ff2b24" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <span>Block</span>
-        </button>
-
-        <button type="button" class="premium-action-btn" id="actionStandUpBtn">
-          <svg class="action-svg" viewBox="0 0 24 24" fill="none">
-            <rect x="8.8" y="3.5" width="6.4" height="10.2" rx="3.2" fill="#ffffff"/>
-            <path d="M6.2 11.2C6.2 14.4 8.8 17 12 17C15.2 17 17.8 14.4 17.8 11.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <path d="M12 17V20.5M9 20.5H15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <line x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke="#ff2b24" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <span>Mikrofon</span>
-        </button>
-      </div>
-    </div>
-
-    <nav class="bottom-nav">
-      <div class="nav-grid">
-        <button type="button" class="nav-item active" data-target="page-hona">
-          <span class="premium-sticker">
-            <svg class="premium-svg" viewBox="0 0 24 24" fill="none">
-              <path class="svg-stroke-white" d="M3.5 11.2L12 4L20.5 11.2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="svg-stroke-white" d="M6.2 9.5V18.8C6.2 19.4 6.6 19.8 7.2 19.8H16.8C17.4 19.8 17.8 19.4 17.8 18.8V9.5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect class="svg-fill-white" x="10.3" y="13.5" width="3.4" height="6.3" rx="0.9"/>
-            </svg>
-          </span>
-          <span class="nav-label">HONA</span>
-        </button>
-
-        <button type="button" class="nav-item" data-target="page-chats">
-          <span class="premium-sticker">
-            <svg class="premium-svg" viewBox="0 0 24 24" fill="none">
-              <path class="svg-stroke-white" d="M4.5 6.8C4.5 5.4 5.6 4.3 7 4.3H17C18.4 4.3 19.5 5.4 19.5 6.8V13.6C19.5 15 18.4 16.1 17 16.1H10.8L6.8 19.7V16.1C5.5 15.8 4.5 14.8 4.5 13.6V6.8Z" stroke-width="1.9" stroke-linejoin="round"/>
-              <circle class="svg-fill-white" cx="9" cy="10.2" r="1.15"/>
-              <circle class="svg-fill-white" cx="12" cy="10.2" r="1.15"/>
-              <circle class="svg-fill-white" cx="15" cy="10.2" r="1.15"/>
-            </svg>
-          </span>
-          <span class="nav-label">CHATLAR</span>
-        </button>
-
-        <button type="button" class="nav-item" data-target="page-family">
-          <span class="premium-sticker">
-            <svg class="premium-svg" viewBox="0 0 24 24" fill="none">
-              <path class="svg-stroke-white" d="M12 19.5C12 19.5 4.5 14.7 4.5 9.1C4.5 6.7 6.4 4.8 8.8 4.8C10.3 4.8 11.5 5.6 12 6.7C12.5 5.6 13.7 4.8 15.2 4.8C17.6 4.8 19.5 6.7 19.5 9.1C19.5 14.7 12 19.5 12 19.5Z" stroke-width="1.9" stroke-linejoin="round"/>
-              <circle class="svg-fill-white" cx="9.2" cy="9.4" r="1.1"/>
-              <circle class="svg-fill-white" cx="14.8" cy="9.4" r="1.1"/>
-            </svg>
-          </span>
-          <span class="nav-label">FAMILY</span>
-        </button>
-
-        <button type="button" class="nav-item" data-target="page-profile">
-          <span class="premium-sticker">
-            <svg class="premium-svg" viewBox="0 0 24 24" fill="none">
-              <circle class="svg-stroke-white" cx="12" cy="8.3" r="3.4" stroke-width="1.9"/>
-              <path class="svg-stroke-white" d="M5.5 19.2C5.5 16.1 8.4 14 12 14C15.6 14 18.5 16.1 18.5 19.2" stroke-width="1.9" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="nav-label">PROFILM</span>
-        </button>
-      </div>
-    </nav>
+    <div class="brand-title">GILOSBANK</div>
   </div>
 
-  <div class="modal-backdrop" id="roomModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <span class="modal-title">Hona ochish</span>
-        <button type="button" class="close-btn" id="closeRoomModalBtn">✕</button>
-      </div>
-
-      <label class="pick-photo-label" id="pickPhotoLabel" for="roomPhotoInput">
-        <img id="roomPreviewImg" src="" alt="" />
-        <span class="pick-hint" id="pickPhotoHint">Rasm tanlash *</span>
-      </label>
-      <input type="file" id="roomPhotoInput" accept="image/*" hidden />
-
-      <div class="alias-input-wrap">
-        <input
-          type="text"
-          id="roomAliasInput"
-          class="alias-input"
-          maxlength="10"
-          placeholder="Hona nomi (1–10 belgi) *"
-        />
-        <div class="char-counter" id="charCounter">0 / 10</div>
-      </div>
-
-      <button type="button" class="save-room-btn" id="saveRoomBtn" disabled>Ochish</button>
-    </div>
-  </div>
+  <div class="app-stage" id="appStage"></div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#d60d06");
-      tg.setBackgroundColor("#d60d06");
+      tg.setHeaderColor("#090b16");
+      tg.setBackgroundColor("#090b16");
     }
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
-    }, 1500);
-
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    const urlParams = new URLSearchParams(window.location.search);
-
-    const currentUserId = String(urlParams.get("uid") || (tgUser && tgUser.id) || "u_" + Math.random().toString(36).slice(2, 9));
-    const fullName =
-      urlParams.get("name") ||
-      (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "") ||
-      "Foydalanuvchi";
-    const photoUrl = urlParams.get("photo") || "";
-
-    document.getElementById("tgName").textContent = fullName;
-    if (photoUrl) {
-      document.getElementById("tgPhoto").src = photoUrl;
-    }
-
-    let localAudioStream = null;
-    let micEnabled = false;
-    const micMiniBtn = document.getElementById("micMiniBtn");
-
-    async function setMicrophoneLive(enable) {
-      if (enable) {
-        try {
-          if (!localAudioStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          }
-          if (localAudioStream) {
-            localAudioStream.getAudioTracks().forEach((t) => { t.enabled = true; });
-          }
-          micEnabled = true;
-        } catch (_) {
-          micEnabled = true;
-        }
-      } else {
-        if (localAudioStream) {
-          localAudioStream.getAudioTracks().forEach((t) => { t.enabled = false; });
-        }
-        micEnabled = false;
-      }
-      micMiniBtn.classList.toggle("mic-on", micEnabled);
-    }
-
-    micMiniBtn.addEventListener("click", async () => {
-      await setMicrophoneLive(!micEnabled);
-      if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("light");
-      }
-    });
-
-    const navItems = document.querySelectorAll(".nav-item");
-    const pages = document.querySelectorAll(".page-content");
-
-    navItems.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.target;
-        navItems.forEach((item) => item.classList.remove("active"));
-        btn.classList.add("active");
-        pages.forEach((page) => {
-          page.classList.toggle("active", page.id === targetId);
-        });
-        syncMicVisibility();
-      });
-    });
-
-    const STORAGE_KEY = "acazes_hona_rooms_v4";
-    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("acazes_live_rooms") : null;
-
-    const roomModal = document.getElementById("roomModal");
-    const openRoomModalBtn = document.getElementById("openRoomModalBtn");
-    const closeRoomModalBtn = document.getElementById("closeRoomModalBtn");
-    const roomPhotoInput = document.getElementById("roomPhotoInput");
-    const pickPhotoLabel = document.getElementById("pickPhotoLabel");
-    const roomPreviewImg = document.getElementById("roomPreviewImg");
-    const roomAliasInput = document.getElementById("roomAliasInput");
-    const charCounter = document.getElementById("charCounter");
-    const saveRoomBtn = document.getElementById("saveRoomBtn");
-    const roomsGrid = document.getElementById("roomsGrid");
-
-    const honaLobbyView = document.getElementById("honaLobbyView");
-    const roomStageView = document.getElementById("roomStageView");
-    const stageRoomPhoto = document.getElementById("stageRoomPhoto");
-    const stageRoomTitle = document.getElementById("stageRoomTitle");
-    const livePeopleCount = document.getElementById("livePeopleCount");
-    const leaveRoomBtn = document.getElementById("leaveRoomBtn");
-    const joinBanner = document.getElementById("joinBanner");
-    const hostSeatRow = document.getElementById("hostSeatRow");
-    const seatsSixGrid = document.getElementById("seatsSixGrid");
-
-    const roomChatBox = document.getElementById("roomChatBox");
-    const roomChatForm = document.getElementById("roomChatForm");
-    const roomChatInput = document.getElementById("roomChatInput");
-
-    const seatActionBackdrop = document.getElementById("seatActionBackdrop");
-    const actionBlockUserBtn = document.getElementById("actionBlockUserBtn");
-    const actionStandUpBtn = document.getElementById("actionStandUpBtn");
-
-    const openGiftModalBtn = document.getElementById("openGiftModalBtn");
-    const giftNoticeBackdrop = document.getElementById("giftNoticeBackdrop");
-    const giftNoticeCloseBtn = document.getElementById("giftNoticeCloseBtn");
-
-    let selectedRoomPhoto = "";
-    let activeRoomId = null;
-    let targetSeatIndexForAction = null;
-    let joinBannerTimer = null;
-
-    function loadRooms() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveRooms(rooms) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
-      } catch (_) {}
-      if (channel) {
-        channel.postMessage({ type: "rooms_updated" });
-      }
-    }
-
-    function getActiveRoom() {
-      if (activeRoomId === null) return null;
-      return loadRooms().find((r) => r.id === activeRoomId) || null;
-    }
-
-    function isRoomHost(room) {
-      return room && String(room.ownerId) === String(currentUserId);
-    }
-
-    function isUserSeatedInRoom(room) {
-      if (!room) return false;
-      if (room.hostOccupant && String(room.hostOccupant.userId) === String(currentUserId)) return true;
-      return Array.isArray(room.seats) && room.seats.some((s) => s && String(s.userId) === String(currentUserId));
-    }
-
-    function syncMicVisibility() {
-      const room = getActiveRoom();
-      const onHonaPage = document.getElementById("page-hona").classList.contains("active");
-      const insideRoom = roomStageView.classList.contains("active") && !!room;
-      const shouldShow = onHonaPage && insideRoom && isUserSeatedInRoom(room);
-      micMiniBtn.classList.toggle("visible", shouldShow);
-      if (!shouldShow && micEnabled) {
-        setMicrophoneLive(false);
-      }
-    }
-
-    function showTopJoinBanner(text) {
-      if (!text) return;
-      joinBanner.textContent = text;
-      joinBanner.classList.add("show");
-      if (joinBannerTimer) clearTimeout(joinBannerTimer);
-      joinBannerTimer = setTimeout(() => {
-        joinBanner.classList.remove("show");
-      }, 3600);
-    }
-
-    function createSeatSvg() {
-      return `
-        <svg class="seat-svg" viewBox="0 0 40 40" fill="none">
-          <path
-            d="M11 8.5C11 6.8 12.4 5.5 14.1 5.5H25.9C27.6 5.5 29 6.8 29 8.5V19.5H11V8.5Z"
-            stroke="#ffffff"
-            stroke-width="2.2"
-            stroke-linejoin="round"
-          />
-          <rect x="7.5" y="19.5" width="25" height="8" rx="3.5" fill="#ffffff"/>
-          <path d="M10.5 27.5V33.5M29.5 27.5V33.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    function createOccupantVisual(occupant) {
-      if (occupant && occupant.photo) {
-        const img = document.createElement("img");
-        img.className = "seat-avatar-img";
-        img.src = occupant.photo;
-        img.alt = "";
-        return img;
-      }
-      const wrap = document.createElement("div");
-      wrap.innerHTML = `
-        <svg class="seat-svg" viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="14" r="6.5" fill="#d60d06"/>
-          <path d="M9 32C9 25.5 13.8 22 20 22C26.2 22 31 25.5 31 32" fill="#d60d06"/>
-        </svg>
-      `;
-      return wrap.firstElementChild;
-    }
-
-    function openSeatActions(seatIdx) {
-      targetSeatIndexForAction = seatIdx;
-      seatActionBackdrop.classList.add("open");
-    }
-
-    function closeSeatActions() {
-      targetSeatIndexForAction = null;
-      seatActionBackdrop.classList.remove("open");
-    }
-
-    seatActionBackdrop.addEventListener("click", (e) => {
-      if (e.target === seatActionBackdrop) closeSeatActions();
-    });
-
-    actionStandUpBtn.addEventListener("click", () => {
-      const room = getActiveRoom();
-      if (room && isRoomHost(room) && targetSeatIndexForAction !== null) {
-        const rooms = loadRooms().map((r) => {
-          if (r.id !== room.id) return r;
-          const nextSeats = [...r.seats];
-          nextSeats[targetSeatIndexForAction] = null;
-          return { ...r, seats: nextSeats };
-        });
-        saveRooms(rooms);
-        renderActiveRoom();
-      }
-      closeSeatActions();
-    });
-
-    actionBlockUserBtn.addEventListener("click", () => {
-      const room = getActiveRoom();
-      if (room && isRoomHost(room) && targetSeatIndexForAction !== null) {
-        const occupant = room.seats[targetSeatIndexForAction];
-        if (occupant) {
-          const rooms = loadRooms().map((r) => {
-            if (r.id !== room.id) return r;
-            const nextBlocked = Array.isArray(r.blockedUsers) ? [...r.blockedUsers] : [];
-            if (!nextBlocked.includes(String(occupant.userId))) {
-              nextBlocked.push(String(occupant.userId));
-            }
-            const nextSeats = [...r.seats];
-            nextSeats[targetSeatIndexForAction] = null;
-            const nextMembers = (r.members || []).filter((m) => String(m.userId) !== String(occupant.userId));
-            return { ...r, blockedUsers: nextBlocked, seats: nextSeats, members: nextMembers };
-          });
-          saveRooms(rooms);
-          renderActiveRoom();
-        }
-      }
-      closeSeatActions();
-    });
-
-    function renderSeats(room) {
-      hostSeatRow.innerHTML = "";
-      seatsSixGrid.innerHTML = "";
-
-      const hostOcc = room.hostOccupant;
-      const hostBtn = document.createElement("button");
-      hostBtn.type = "button";
-      hostBtn.className = `seat-slot ${hostOcc ? "occupied" : ""}`;
-
-      const hostVisual = document.createElement("div");
-      hostVisual.className = "seat-visual";
-      if (hostOcc) {
-        hostVisual.appendChild(createOccupantVisual(hostOcc));
-      } else {
-        hostVisual.innerHTML = createSeatSvg();
-      }
-
-      const hostTag = document.createElement("span");
-      hostTag.className = "seat-tag";
-      hostTag.textContent = hostOcc ? (hostOcc.name || "") : "";
-
-      hostBtn.appendChild(hostVisual);
-      hostBtn.appendChild(hostTag);
-
-      hostBtn.addEventListener("click", () => {
-        if (!isRoomHost(room)) return;
-        const rooms = loadRooms().map((r) => {
-          if (r.id !== room.id) return r;
-          if (r.hostOccupant) {
-            return { ...r, hostOccupant: null };
-          }
-          const cleanSeats = r.seats.map((s) => (s && String(s.userId) === String(currentUserId) ? null : s));
-          return {
-            ...r,
-            seats: cleanSeats,
-            hostOccupant: { userId: currentUserId, name: fullName, photo: photoUrl }
-          };
-        });
-        saveRooms(rooms);
-        renderActiveRoom();
-      });
-
-      hostSeatRow.appendChild(hostBtn);
-
-      for (let i = 0; i < 6; i++) {
-        const occupant = room.seats[i] || null;
-        const isMine = occupant && String(occupant.userId) === String(currentUserId);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `seat-slot ${occupant ? "occupied" : ""}`;
-
-        const visual = document.createElement("div");
-        visual.className = "seat-visual";
-        if (occupant) {
-          visual.appendChild(createOccupantVisual(occupant));
-        } else {
-          visual.innerHTML = createSeatSvg();
-        }
-
-        const tag = document.createElement("span");
-        tag.className = "seat-tag";
-        tag.textContent = occupant ? (occupant.name || "") : "";
-
-        btn.appendChild(visual);
-        btn.appendChild(tag);
-
-        btn.addEventListener("click", () => {
-          if (occupant) {
-            if (isRoomHost(room) && !isMine) {
-              openSeatActions(i);
-              return;
-            }
-            if (isMine) {
-              const rooms = loadRooms().map((r) => {
-                if (r.id !== room.id) return r;
-                const nextSeats = [...r.seats];
-                nextSeats[i] = null;
-                return { ...r, seats: nextSeats };
-              });
-              saveRooms(rooms);
-              renderActiveRoom();
-            }
-            return;
-          }
-
-          if (isUserSeatedInRoom(room)) return;
-
-          const rooms = loadRooms().map((r) => {
-            if (r.id !== room.id) return r;
-            const nextSeats = [...r.seats];
-            nextSeats[i] = { userId: currentUserId, name: fullName, photo: photoUrl };
-            return { ...r, seats: nextSeats };
-          });
-          saveRooms(rooms);
-          renderActiveRoom();
-        });
-
-        seatsSixGrid.appendChild(btn);
-      }
-    }
-
-    function renderRoomChat(room) {
-      roomChatBox.innerHTML = "";
-      const messages = Array.isArray(room.messages) ? room.messages : [];
-      messages.forEach((m) => {
-        const div = document.createElement("div");
-        div.className = "chat-msg-item";
-        div.innerHTML = `<span class="chat-msg-author">${escapeHtml(m.author)}:</span><span>${escapeHtml(m.text)}</span>`;
-        roomChatBox.appendChild(div);
-      });
-      roomChatBox.scrollTop = roomChatBox.scrollHeight;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function renderActiveRoom() {
-      const room = getActiveRoom();
-      if (!room) {
-        if (activeRoomId !== null) {
-          exitRoomLocalOnly();
-        }
-        return;
-      }
-
-      const blocked = Array.isArray(room.blockedUsers) ? room.blockedUsers : [];
-      if (blocked.includes(String(currentUserId))) {
-        exitRoomLocalOnly();
-        return;
-      }
-
-      stageRoomTitle.textContent = (room.alias || "").slice(0, 10);
-      stageRoomPhoto.src = room.photo || "";
-
-      const members = Array.isArray(room.members) ? room.members : [];
-      livePeopleCount.textContent = String(Math.max(1, members.length));
-
-      if (room.lastJoinEvent && room.lastJoinEvent.text) {
-        if (window.__lastSeenJoinTs !== room.lastJoinEvent.ts) {
-          window.__lastSeenJoinTs = room.lastJoinEvent.ts;
-          showTopJoinBanner(room.lastJoinEvent.text);
-        }
-      }
-
-      renderSeats(room);
-      renderRoomChat(room);
-      syncMicVisibility();
-    }
-
-    function exitRoomLocalOnly() {
-      activeRoomId = null;
-      setMicrophoneLive(false);
-      closeSeatActions();
-      giftNoticeBackdrop.classList.remove("open");
-      roomStageView.classList.remove("active");
-      honaLobbyView.style.display = "block";
-      syncMicVisibility();
-      renderRooms();
-    }
-
-    function leaveOrDeleteRoom() {
-      const room = getActiveRoom();
-      if (!room) {
-        exitRoomLocalOnly();
-        return;
-      }
-
-      if (isRoomHost(room)) {
-        const remaining = loadRooms().filter((r) => r.id !== room.id);
-        saveRooms(remaining);
-        exitRoomLocalOnly();
-        return;
-      }
-
-      const rooms = loadRooms().map((r) => {
-        if (r.id !== room.id) return r;
-        const nextSeats = r.seats.map((s) => (s && String(s.userId) === String(currentUserId) ? null : s));
-        const nextMembers = (r.members || []).filter((m) => String(m.userId) !== String(currentUserId));
-        return { ...r, seats: nextSeats, members: nextMembers };
-      });
-      saveRooms(rooms);
-      exitRoomLocalOnly();
-    }
-
-    leaveRoomBtn.addEventListener("click", leaveOrDeleteRoom);
-
-    function enterRoom(roomId) {
-      const rooms = loadRooms();
-      const target = rooms.find((r) => r.id === roomId);
-      if (!target) return;
-
-      const blocked = Array.isArray(target.blockedUsers) ? target.blockedUsers : [];
-      if (blocked.includes(String(currentUserId))) return;
-
-      const joinText = `${fullName} honaga kirdi`;
-      const updated = rooms.map((r) => {
-        if (r.id !== roomId) return r;
-        const members = Array.isArray(r.members) ? [...r.members] : [];
-        if (!members.some((m) => String(m.userId) === String(currentUserId))) {
-          members.push({ userId: currentUserId, name: fullName, photo: photoUrl });
-        }
-        const hostOcc =
-          String(r.ownerId) === String(currentUserId)
-            ? { userId: currentUserId, name: fullName, photo: photoUrl }
-            : r.hostOccupant;
-
-        return {
-          ...r,
-          members,
-          hostOccupant: hostOcc,
-          lastJoinEvent: { ts: Date.now(), text: joinText }
-        };
-      });
-
-      saveRooms(updated);
-      activeRoomId = roomId;
-      honaLobbyView.style.display = "none";
-      roomStageView.classList.add("active");
-      renderActiveRoom();
-    }
-
-    function renderRooms() {
-      const rooms = loadRooms();
-      roomsGrid.innerHTML = "";
-      rooms.forEach((room) => {
-        const blocked = Array.isArray(room.blockedUsers) ? room.blockedUsers : [];
-        if (blocked.includes(String(currentUserId))) return;
-
-        const card = document.createElement("div");
-        card.className = "room-card";
-
-        const imgBox = document.createElement("div");
-        imgBox.className = "room-img-box";
-        if (room.photo) {
-          const img = document.createElement("img");
-          img.src = room.photo;
-          img.alt = room.alias || "";
-          imgBox.appendChild(img);
-        }
-
-        const aliasDiv = document.createElement("div");
-        aliasDiv.className = "room-alias";
-        aliasDiv.textContent = (room.alias || "").slice(0, 10);
-
-        card.appendChild(imgBox);
-        card.appendChild(aliasDiv);
-        card.addEventListener("click", () => enterRoom(room.id));
-        roomsGrid.appendChild(card);
-      });
-    }
-
-    roomChatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const room = getActiveRoom();
-      if (!room) return;
-      const text = roomChatInput.value.trim().slice(0, 60);
-      if (!text) return;
-
-      const rooms = loadRooms().map((r) => {
-        if (r.id !== room.id) return r;
-        const messages = Array.isArray(r.messages) ? [...r.messages] : [];
-        messages.push({ author: fullName, text });
-        return { ...r, messages: messages.slice(-80) };
-      });
-      saveRooms(rooms);
-      roomChatInput.value = "";
-      renderActiveRoom();
-    });
-
-    openGiftModalBtn.addEventListener("click", () => {
-      giftNoticeBackdrop.classList.add("open");
-    });
-
-    giftNoticeCloseBtn.addEventListener("click", () => {
-      giftNoticeBackdrop.classList.remove("open");
-    });
-
-    giftNoticeBackdrop.addEventListener("click", (e) => {
-      if (e.target === giftNoticeBackdrop) {
-        giftNoticeBackdrop.classList.remove("open");
-      }
-    });
-
-    function validateRoomCreateForm() {
-      const hasPhoto = Boolean(selectedRoomPhoto);
-      const alias = roomAliasInput.value.trim();
-      const hasAlias = alias.length >= 1 && alias.length <= 10;
-      saveRoomBtn.disabled = !(hasPhoto && hasAlias);
-    }
-
-    function resetModalForm() {
-      selectedRoomPhoto = "";
-      roomPreviewImg.src = "";
-      pickPhotoLabel.classList.remove("has-img", "error");
-      roomPhotoInput.value = "";
-      roomAliasInput.value = "";
-      roomAliasInput.classList.remove("error");
-      charCounter.textContent = "0 / 10";
-      validateRoomCreateForm();
-    }
-
-    openRoomModalBtn.addEventListener("click", () => {
-      resetModalForm();
-      roomModal.classList.add("open");
-    });
-
-    closeRoomModalBtn.addEventListener("click", () => {
-      roomModal.classList.remove("open");
-    });
-
-    roomModal.addEventListener("click", (e) => {
-      if (e.target === roomModal) {
-        roomModal.classList.remove("open");
-      }
-    });
-
-    roomPhotoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        selectedRoomPhoto = String(reader.result || "");
-        roomPreviewImg.src = selectedRoomPhoto;
-        pickPhotoLabel.classList.add("has-img");
-        pickPhotoLabel.classList.remove("error");
-        validateRoomCreateForm();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    roomAliasInput.addEventListener("input", () => {
-      if (roomAliasInput.value.length > 10) {
-        roomAliasInput.value = roomAliasInput.value.slice(0, 10);
-      }
-      charCounter.textContent = `${roomAliasInput.value.length} / 10`;
-      if (roomAliasInput.value.trim().length > 0) {
-        roomAliasInput.classList.remove("error");
-      }
-      validateRoomCreateForm();
-    });
-
-    saveRoomBtn.addEventListener("click", () => {
-      const alias = roomAliasInput.value.trim().slice(0, 10);
-      if (!selectedRoomPhoto) {
-        pickPhotoLabel.classList.add("error");
-        return;
-      }
-      if (!alias) {
-        roomAliasInput.classList.add("error");
-        return;
-      }
-
-      const newRoomId = Date.now();
-      const newRoom = {
-        id: newRoomId,
-        ownerId: currentUserId,
-        ownerName: fullName,
-        ownerPhoto: photoUrl,
-        photo: selectedRoomPhoto,
-        alias: alias,
-        hostOccupant: { userId: currentUserId, name: fullName, photo: photoUrl },
-        seats: [null, null, null, null, null, null],
-        members: [{ userId: currentUserId, name: fullName, photo: photoUrl }],
-        messages: [],
-        blockedUsers: [],
-        lastJoinEvent: { ts: Date.now(), text: `${fullName} honaga kirdi` }
-      };
-
-      const rooms = loadRooms();
-      rooms.unshift(newRoom);
-      saveRooms(rooms);
-      roomModal.classList.remove("open");
-      renderRooms();
-      enterRoom(newRoomId);
-    });
-
-    if (channel) {
-      channel.onmessage = () => {
-        renderRooms();
-        if (activeRoomId !== null) {
-          renderActiveRoom();
-        }
-      };
-    }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) {
-        renderRooms();
-        if (activeRoomId !== null) {
-          renderActiveRoom();
-        }
-      }
-    });
-
-    window.addEventListener("beforeunload", () => {
-      const room = getActiveRoom();
-      if (room && isRoomHost(room)) {
-        const remaining = loadRooms().filter((r) => r.id !== room.id);
-        saveRooms(remaining);
-      }
-    });
-
-    renderRooms();
-    syncMicVisibility();
+    }, 2200);
   </script>
 </body>
 </html>
