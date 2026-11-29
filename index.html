@@ -15,7 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #6f6f6f;
+      background-color: #fbcfe8;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -31,7 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #6f6f6f;
+      background-color: #fbcfe8;
       padding: 24px 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -53,16 +53,16 @@
       line-height: 1.05;
       transform: skewX(-10deg);
       -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 6px 24px rgba(190, 24, 93, 0.25);
     }
 
-    /* ASOSIY KONTEYNER: TO'Q SUYOQ RANG (#6f6f6f) */
+    /* ASOSIY KONTEYNER: PUM PUSHTI RANG (#fbcfe8) */
     .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #6f6f6f;
+      background-color: #fbcfe8;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -79,7 +79,7 @@
       display: block;
     }
 
-    /* PREMIUM HARAKATLANUVCHI SVG GALOCHKA */
+    /* PREMIUM HARAKATLANUVCHI SVG GALOCHKA VA SVG STIKERLAR */
     .premium-verified-svg {
       width: 19px;
       height: 19px;
@@ -93,6 +93,20 @@
     .profile-name-row .premium-verified-svg {
       width: 24px;
       height: 24px;
+    }
+
+    .premium-sticker-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-block;
+      transform-origin: center;
+      animation: stickerFloat 2.4s ease-in-out infinite;
+    }
+
+    .premium-sticker-lg {
+      width: 34px;
+      height: 34px;
     }
 
     @keyframes verifiedMotion {
@@ -110,6 +124,15 @@
       }
     }
 
+    @keyframes stickerFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2.5px) scale(1.08) rotate(5deg);
+      }
+    }
+
     /* PROFILE BO'LIMI */
     .profile-box {
       display: flex;
@@ -118,8 +141,8 @@
       gap: 14px;
       padding: 24px 16px;
       border-radius: 22px;
-      background: rgba(56, 56, 56, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(244, 114, 182, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.55);
     }
 
     .profile-avatar-wrap {
@@ -127,8 +150,8 @@
       height: 96px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background: rgba(42, 42, 42, 0.85);
+      border: 2px solid #ffffff;
+      background: rgba(219, 39, 119, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -157,6 +180,19 @@
       text-overflow: ellipsis;
     }
 
+    .premium-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(219, 39, 119, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
     /* CHAT BO'LIMI */
     #view-chat {
       display: none;
@@ -180,8 +216,8 @@
     }
 
     .msg-bubble {
-      background: rgba(56, 56, 56, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(244, 114, 182, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 16px;
       padding: 9px 12px;
       display: flex;
@@ -192,7 +228,7 @@
     }
 
     .msg-bubble:active {
-      background: rgba(68, 68, 68, 0.92);
+      background: rgba(236, 72, 153, 0.54);
     }
 
     .msg-header {
@@ -219,9 +255,9 @@
     }
 
     .msg-reply-tag {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(38, 38, 38, 0.72);
-      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(219, 39, 119, 0.45);
+      color: #ffffff;
       border-radius: 8px;
       padding: 2px 7px;
       font-size: 10px;
@@ -232,7 +268,7 @@
 
     .msg-quoted-box {
       border-left: 3px solid #ffffff;
-      background: rgba(36, 36, 36, 0.65);
+      background: rgba(219, 39, 119, 0.35);
       border-radius: 8px;
       padding: 5px 8px;
       display: flex;
@@ -243,13 +279,13 @@
     .msg-quoted-author {
       font-size: 10px;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.92);
+      color: #ffffff;
     }
 
     .msg-quoted-text {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.9);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -257,7 +293,7 @@
 
     .msg-text {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #ffffff;
       line-height: 1.35;
     }
@@ -268,7 +304,7 @@
       object-fit: cover;
       border-radius: 12px;
       display: block;
-      background: rgba(30, 30, 30, 0.7);
+      background: rgba(219, 39, 119, 0.25);
     }
 
     .msg-media-video {
@@ -276,7 +312,7 @@
       max-height: 250px;
       border-radius: 12px;
       display: block;
-      background: #1a1a1a;
+      background: rgba(219, 39, 119, 0.25);
     }
 
     .voice-card {
@@ -294,8 +330,8 @@
     }
 
     .voice-play-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(38, 38, 38, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(219, 39, 119, 0.52);
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 12px;
@@ -319,7 +355,7 @@
     .voice-time-label {
       font-size: 11px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
     }
 
     .voice-player {
@@ -330,6 +366,43 @@
       outline: none;
     }
 
+    /* PREMIUM CHEKLOV XABARI (SVG STIKERLAR BILAN) */
+    .premium-gate-notice {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 15px;
+      background: rgba(219, 39, 119, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    .premium-gate-notice.show {
+      display: flex;
+    }
+
+    .premium-gate-text {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .premium-gate-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* ATMETKA (REPLY) PANELI */
     .reply-banner {
       display: none;
@@ -338,8 +411,8 @@
       gap: 8px;
       padding: 7px 11px;
       border-radius: 14px;
-      background: rgba(45, 45, 45, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(219, 39, 119, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       flex-shrink: 0;
     }
 
@@ -363,7 +436,7 @@
     .reply-banner-snippet {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.9);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -373,8 +446,8 @@
       width: 26px;
       height: 26px;
       border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(70, 70, 70, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(244, 114, 182, 0.55);
       color: #ffffff;
       font-size: 13px;
       font-weight: 800;
@@ -394,8 +467,8 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(56, 56, 56, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(244, 114, 182, 0.48);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -413,8 +486,8 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: rgba(56, 56, 56, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(244, 114, 182, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 18px;
       padding: 5px 6px 5px 11px;
       gap: 5px;
@@ -427,12 +500,12 @@
       background: transparent;
       color: #ffffff;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
     }
 
     .chat-input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .chat-send-btn {
@@ -441,7 +514,7 @@
       border-radius: 12px;
       border: none;
       background: #ffffff;
-      color: #555555;
+      color: #db2777;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -453,8 +526,8 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(56, 56, 56, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(244, 114, 182, 0.48);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -479,7 +552,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(20, 20, 20, 0.72);
+      background: rgba(219, 39, 119, 0.35);
       backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
@@ -494,14 +567,14 @@
     .media-picker-sheet {
       width: 100%;
       max-width: 460px;
-      background: #585858;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: #f9a8d4;
+      border: 1.5px solid #ffffff;
       border-radius: 24px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.35);
     }
 
     .media-picker-top {
@@ -520,8 +593,8 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(42, 42, 42, 0.85);
+      border: 1px solid #ffffff;
+      background: rgba(219, 39, 119, 0.45);
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
@@ -535,8 +608,8 @@
     }
 
     .media-choice-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(42, 42, 42, 0.82);
+      border: 1px solid #ffffff;
+      background: rgba(219, 39, 119, 0.42);
       color: #ffffff;
       border-radius: 16px;
       padding: 14px 10px;
@@ -568,7 +641,7 @@
       max-height: 210px;
       border-radius: 16px;
       overflow: hidden;
-      background: #2b2b2b;
+      background: rgba(219, 39, 119, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -584,25 +657,25 @@
 
     .media-caption-input {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(42, 42, 42, 0.85);
+      border: 1px solid #ffffff;
+      background: rgba(219, 39, 119, 0.38);
       color: #ffffff;
       border-radius: 14px;
       padding: 10px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
     }
 
     .media-caption-input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .media-send-btn {
       width: 100%;
       border: none;
       background: #ffffff;
-      color: #4a4a4a;
+      color: #db2777;
       border-radius: 15px;
       padding: 11px 14px;
       font-size: 14px;
@@ -619,8 +692,8 @@
       width: 100%;
       max-width: 480px;
       padding: 10px 12px 14px;
-      background-color: #6f6f6f;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: #fbcfe8;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
       z-index: 50;
     }
 
@@ -628,8 +701,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: rgba(84, 84, 84, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(244, 114, 182, 0.5);
+      border: 1px solid #ffffff;
       border-radius: 20px;
       padding: 6px;
     }
@@ -654,9 +727,9 @@
     }
 
     .dock-btn.active {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.34);
       color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 0 0 1px #ffffff;
     }
 
     .dock-btn svg {
@@ -690,6 +763,16 @@
     <!-- Chat bo'limi -->
     <section class="page-view" id="view-chat">
       <div class="chat-feed" id="chatFeed"></div>
+
+      <!-- Telegram Premium cheklovi xabari (SVG stikerlar bilan) -->
+      <div class="premium-gate-notice" id="premiumGateNotice">
+        <span id="premiumStickerLeftSlot"></span>
+        <div class="premium-gate-text" id="premiumGateText">
+          Telegram premium azo boʻlgan insonga ovozli habar va rasm yokida video tashlash mumkun boʻlsin.
+        </div>
+        <span id="premiumStickerRightSlot"></span>
+        <button type="button" class="premium-gate-close" id="premiumGateCloseBtn" aria-label="Yopish">✕</button>
+      </div>
 
       <!-- Atmetka / javob berish paneli -->
       <div class="reply-banner" id="replyBanner">
@@ -742,29 +825,11 @@
         </div>
         <div class="profile-name-row">
           <span class="profile-name-text" id="profileName">{name}</span>
-          <svg class="premium-verified-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="premiumBadgeGradProfile" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="50%" stop-color="#2563eb" />
-                <stop offset="100%" stop-color="#a855f7" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
-              fill="url(#premiumBadgeGradProfile)"
-              stroke="#ffffff"
-              stroke-width="1.2"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M8.3 12.3L10.8 14.8L15.9 9.6"
-              stroke="#ffffff"
-              stroke-width="2.3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <span id="profileBadgeSlot"></span>
+        </div>
+        <div class="premium-status-badge" id="profilePremiumBadge">
+          <span id="profilePremiumStickerSlot"></span>
+          <span id="profilePremiumText">Telegram Premium</span>
         </div>
       </div>
     </section>
@@ -863,8 +928,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#6f6f6f");
-      tg.setBackgroundColor("#6f6f6f");
+      tg.setHeaderColor("#fbcfe8");
+      tg.setBackgroundColor("#fbcfe8");
     }
 
     setTimeout(() => {
@@ -874,12 +939,21 @@
     const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
     const profileNameEl = document.getElementById("profileName");
     const profilePhotoEl = document.getElementById("profilePhoto");
+    const profileBadgeSlot = document.getElementById("profileBadgeSlot");
+    const profilePremiumStickerSlot = document.getElementById("profilePremiumStickerSlot");
+    const profilePremiumText = document.getElementById("profilePremiumText");
+
+    const premiumGateNotice = document.getElementById("premiumGateNotice");
+    const premiumGateText = document.getElementById("premiumGateText");
+    const premiumStickerLeftSlot = document.getElementById("premiumStickerLeftSlot");
+    const premiumStickerRightSlot = document.getElementById("premiumStickerRightSlot");
+    const premiumGateCloseBtn = document.getElementById("premiumGateCloseBtn");
 
     const defaultAvatarSvg =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#4f4f4f"/>
+          <rect width="120" height="120" fill="#f472b6"/>
           <circle cx="60" cy="44" r="20" fill="#ffffff"/>
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
@@ -940,8 +1014,88 @@
       return svg;
     }
 
+    // PREMIUM SVG STIKERLAR (ODDIY EMOJISIZ)
+    function createPremiumStickerSvg(variant, large) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const uid = "stk_" + Math.random().toString(36).slice(2, 8);
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", large ? "premium-sticker-svg premium-sticker-lg" : "premium-sticker-svg");
+      svg.setAttribute("viewBox", "0 0 32 32");
+      svg.setAttribute("fill", "none");
+
+      const defs = document.createElementNS(svgNS, "defs");
+      const grad = document.createElementNS(svgNS, "linearGradient");
+      grad.setAttribute("id", uid);
+      grad.setAttribute("x1", "3");
+      grad.setAttribute("y1", "3");
+      grad.setAttribute("x2", "29");
+      grad.setAttribute("y2", "29");
+      grad.setAttribute("gradientUnits", "userSpaceOnUse");
+
+      const c1 = document.createElementNS(svgNS, "stop");
+      c1.setAttribute("offset", "0%");
+      c1.setAttribute("stop-color", variant === "crown" ? "#fde047" : "#ec4899");
+      const c2 = document.createElementNS(svgNS, "stop");
+      c2.setAttribute("offset", "55%");
+      c2.setAttribute("stop-color", variant === "crown" ? "#f59e0b" : "#a855f7");
+      const c3 = document.createElementNS(svgNS, "stop");
+      c3.setAttribute("offset", "100%");
+      c3.setAttribute("stop-color", variant === "crown" ? "#ea580c" : "#38bdf8");
+
+      grad.appendChild(c1);
+      grad.appendChild(c2);
+      grad.appendChild(c3);
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+
+      const bgCircle = document.createElementNS(svgNS, "circle");
+      bgCircle.setAttribute("cx", "16");
+      bgCircle.setAttribute("cy", "16");
+      bgCircle.setAttribute("r", "13.5");
+      bgCircle.setAttribute("fill", `url(#${uid})`);
+      bgCircle.setAttribute("stroke", "#ffffff");
+      bgCircle.setAttribute("stroke-width", "1.6");
+      svg.appendChild(bgCircle);
+
+      if (variant === "crown") {
+        const crown = document.createElementNS(svgNS, "path");
+        crown.setAttribute("d", "M7.5 20.5L9.2 11.5L13.5 15.8L16 10.2L18.5 15.8L22.8 11.5L24.5 20.5H7.5Z");
+        crown.setAttribute("fill", "#ffffff");
+        crown.setAttribute("stroke", "#ffffff");
+        crown.setAttribute("stroke-width", "1.2");
+        crown.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(crown);
+
+        const baseBar = document.createElementNS(svgNS, "rect");
+        baseBar.setAttribute("x", "8");
+        baseBar.setAttribute("y", "22");
+        baseBar.setAttribute("width", "16");
+        baseBar.setAttribute("height", "2.2");
+        baseBar.setAttribute("rx", "1.1");
+        baseBar.setAttribute("fill", "#ffffff");
+        svg.appendChild(baseBar);
+      } else {
+        const star = document.createElementNS(svgNS, "path");
+        star.setAttribute("d", "M16 7.5L18.4 12.8L24.2 13.5L19.9 17.5L21.1 23.2L16 20.3L10.9 23.2L12.1 17.5L7.8 13.5L13.6 12.8L16 7.5Z");
+        star.setAttribute("fill", "#ffffff");
+        svg.appendChild(star);
+      }
+
+      return svg;
+    }
+
+    premiumStickerLeftSlot.appendChild(createPremiumStickerSvg("crown", true));
+    premiumStickerRightSlot.appendChild(createPremiumStickerSvg("star", true));
+    profilePremiumStickerSlot.appendChild(createPremiumStickerSvg("crown", false));
+
     function getCurrentTelegramUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    }
+
+    function isTelegramPremiumUser() {
+      const u = getCurrentTelegramUser();
+      if (!u) return false;
+      return Boolean(u.is_premium);
     }
 
     function getSenderName() {
@@ -967,6 +1121,7 @@
       const liveName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
       const livePhoto = u && u.photo_url ? u.photo_url : "";
       const userId = u && u.id ? String(u.id) : (saved && saved.userId) || "";
+      const isPrem = u ? Boolean(u.is_premium) : Boolean(saved && saved.isPremium);
 
       const resolvedName = liveName || (saved && saved.name) || "User";
       const resolvedPhoto = livePhoto
@@ -976,7 +1131,7 @@
       try {
         localStorage.setItem(
           PROFILE_STORAGE_KEY,
-          JSON.stringify({ userId, name: resolvedName, photo: resolvedPhoto })
+          JSON.stringify({ userId, name: resolvedName, photo: resolvedPhoto, isPremium: isPrem })
         );
       } catch (_) {}
 
@@ -984,6 +1139,14 @@
       profilePhotoEl.alt = resolvedName;
       if (profilePhotoEl.getAttribute("src") !== resolvedPhoto) {
         profilePhotoEl.src = resolvedPhoto;
+      }
+
+      profileBadgeSlot.innerHTML = "";
+      if (isPrem) {
+        profileBadgeSlot.appendChild(createPremiumBadgeSvg());
+        profilePremiumText.textContent = "Telegram Premium";
+      } else {
+        profilePremiumText.textContent = "Oddiy akkaunt";
       }
     }
 
@@ -1014,16 +1177,26 @@
       });
     });
 
+    function showPremiumRestrictionNotice() {
+      premiumGateText.textContent =
+        "Telegram premium azo boʻlgan insonga ovozli habar va rasm yokida video tashlash mumkun boʻlsin.";
+      premiumGateNotice.classList.add("show");
+    }
+
+    premiumGateCloseBtn.addEventListener("click", () => {
+      premiumGateNotice.classList.remove("show");
+    });
+
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v3";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v3";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v4";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v4";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v3")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v4")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -1263,7 +1436,9 @@
         sender.textContent = m.sender || "User";
 
         senderWrap.appendChild(sender);
-        senderWrap.appendChild(createPremiumBadgeSvg());
+        if (m.senderPremium) {
+          senderWrap.appendChild(createPremiumBadgeSvg());
+        }
 
         const replyBtn = document.createElement("button");
         replyBtn.type = "button";
@@ -1417,6 +1592,7 @@
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: "text",
         sender: getSenderName(),
+        senderPremium: isTelegramPremiumUser(),
         text,
         replyTo: activeReplyTarget ? { ...activeReplyTarget } : null
       };
@@ -1470,7 +1646,7 @@
       return "";
     }
 
-    // RASM VA VIDEO TANLASH INTERFEYSI
+    // RASM VA VIDEO TANLASH INTERFEYSI (FAQAT TELEGRAM PREMIUM)
     function resetMediaPicker() {
       pendingMediaBlob = null;
       pendingMediaKind = null;
@@ -1487,6 +1663,10 @@
     }
 
     function openMediaPicker() {
+      if (!isTelegramPremiumUser()) {
+        showPremiumRestrictionNotice();
+        return;
+      }
       resetMediaPicker();
       mediaPickerModal.classList.add("open");
     }
@@ -1502,8 +1682,23 @@
       if (e.target === mediaPickerModal) closeMediaPicker();
     });
 
-    pickPhotoBtn.addEventListener("click", () => photoFileInput.click());
-    pickVideoBtn.addEventListener("click", () => videoFileInput.click());
+    pickPhotoBtn.addEventListener("click", () => {
+      if (!isTelegramPremiumUser()) {
+        closeMediaPicker();
+        showPremiumRestrictionNotice();
+        return;
+      }
+      photoFileInput.click();
+    });
+
+    pickVideoBtn.addEventListener("click", () => {
+      if (!isTelegramPremiumUser()) {
+        closeMediaPicker();
+        showPremiumRestrictionNotice();
+        return;
+      }
+      videoFileInput.click();
+    });
 
     function handleSelectedMediaFile(file, kind) {
       if (!file) return;
@@ -1543,6 +1738,11 @@
     });
 
     mediaSendBtn.addEventListener("click", async () => {
+      if (!isTelegramPremiumUser()) {
+        closeMediaPicker();
+        showPremiumRestrictionNotice();
+        return;
+      }
       if (!pendingMediaBlob || !pendingMediaKind || isUploadingMedia) return;
 
       isUploadingMedia = true;
@@ -1574,6 +1774,7 @@
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: kindSnapshot,
         sender: getSenderName(),
+        senderPremium: true,
         mediaSrc,
         text: caption,
         replyTo: replySnapshot
@@ -1583,8 +1784,12 @@
       integrateIncomingMessage(msgObj, true);
     });
 
-    // OVOZLI XABAR YOZISH VA YUBORISH
+    // OVOZLI XABAR YOZISH VA YUBORISH (FAQAT TELEGRAM PREMIUM)
     async function startVoiceRecording() {
+      if (!isTelegramPremiumUser()) {
+        showPremiumRestrictionNotice();
+        return;
+      }
       if (isUploadingVoice) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
         return;
@@ -1633,6 +1838,7 @@
             id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
             type: "voice",
             sender: getSenderName(),
+            senderPremium: true,
             audioSrc,
             duration: durationLabel,
             replyTo: replySnapshot
@@ -1660,6 +1866,10 @@
     }
 
     chatMicBtn.addEventListener("click", () => {
+      if (!isTelegramPremiumUser()) {
+        showPremiumRestrictionNotice();
+        return;
+      }
       if (!isRecording) {
         startVoiceRecording();
       } else {
