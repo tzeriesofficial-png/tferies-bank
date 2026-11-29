@@ -15,12 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #3b0916;
-      background-image:
-        radial-gradient(circle at 18% 16%, rgba(255, 78, 122, 0.34), transparent 44%),
-        radial-gradient(circle at 84% 24%, rgba(220, 20, 60, 0.36), transparent 48%),
-        radial-gradient(circle at 50% 82%, rgba(168, 12, 48, 0.42), transparent 52%),
-        linear-gradient(160deg, #580c20 0%, #380714 55%, #23040c 100%);
+      background-color: #09090b;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -36,11 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #3b0916;
-      background-image:
-        radial-gradient(circle at 25% 25%, rgba(255, 72, 118, 0.32), transparent 48%),
-        radial-gradient(circle at 75% 75%, rgba(190, 18, 60, 0.38), transparent 52%),
-        linear-gradient(160deg, #580c20 0%, #380714 60%, #23040c 100%);
+      background-color: #09090b;
       padding: 24px 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -62,21 +53,16 @@
       line-height: 1.05;
       transform: skewX(-10deg);
       -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 8px 28px rgba(255, 56, 100, 0.45);
+      text-shadow: 0 8px 28px rgba(255, 255, 255, 0.22);
     }
 
-    /* ASOSIY KONTEYNER: QIZIL IZUMRUDNAYA YALTROQ SHISHA FON */
+    /* ASOSIY KONTEYNER: QORA FON */
     .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 86, 128, 0.28), transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(225, 29, 72, 0.32), transparent 50%),
-        linear-gradient(165deg, rgba(110, 14, 40, 0.88) 0%, rgba(56, 7, 20, 0.94) 55%, rgba(33, 4, 11, 0.98) 100%);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      background-color: #09090b;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -85,7 +71,7 @@
     .page-view {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 102px;
+      padding: 18px 16px 116px;
       display: none;
     }
 
@@ -93,20 +79,20 @@
       display: block;
     }
 
-    /* PREMIUM HARAKATLANUVCHI SVG GALOCHKA VA SVG STIKERLAR */
+    /* PREMIUM HARAKATLANUVCHI OQ SVG GALOCHKA VA SVG STIKERLAR */
     .premium-verified-svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
       display: inline-block;
       vertical-align: middle;
       transform-origin: center;
-      animation: verifiedMotion 2.2s ease-in-out infinite;
+      animation: verifiedMotion 2.1s ease-in-out infinite;
     }
 
     .profile-name-row .premium-verified-svg {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
     }
 
     .premium-sticker-svg {
@@ -115,7 +101,7 @@
       flex-shrink: 0;
       display: inline-block;
       transform-origin: center;
-      animation: stickerFloat 2.4s ease-in-out infinite;
+      animation: stickerFloat 2.3s ease-in-out infinite;
     }
 
     .premium-sticker-lg {
@@ -128,13 +114,13 @@
         transform: scale(1) rotate(0deg);
       }
       25% {
-        transform: scale(1.15) rotate(-8deg);
+        transform: scale(1.16) rotate(-9deg);
       }
       50% {
-        transform: scale(1.06) rotate(7deg);
+        transform: scale(1.07) rotate(8deg);
       }
       75% {
-        transform: scale(1.12) rotate(-4deg);
+        transform: scale(1.13) rotate(-4deg);
       }
     }
 
@@ -147,28 +133,25 @@
       }
     }
 
-    /* PROFILE BO'LIMI */
+    /* PROFILE BO'LIMI: FAQAT RASM VA NIKI + OQ QIMIRLOVCHI SVG GALOCHKA */
     .profile-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      padding: 24px 16px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(225, 29, 72, 0.34), rgba(127, 13, 41, 0.42));
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 138, 168, 0.42);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 28px rgba(15, 2, 6, 0.4);
+      gap: 16px;
+      padding: 28px 18px;
+      border-radius: 24px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .profile-avatar-wrap {
-      width: 96px;
-      height: 96px;
+      width: 102px;
+      height: 102px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(255, 165, 188, 0.9);
-      background: rgba(159, 18, 57, 0.45);
+      border: 2px solid #ffffff;
+      background: #1f1f26;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -184,12 +167,12 @@
     .profile-name-row {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       max-width: 100%;
     }
 
     .profile-name-text {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       color: #ffffff;
       white-space: nowrap;
@@ -197,24 +180,11 @@
       text-overflow: ellipsis;
     }
 
-    .premium-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.45), rgba(136, 19, 55, 0.55));
-      border: 1px solid rgba(255, 148, 175, 0.5);
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    /* CHAT BO'LIMI */
+    /* CHAT BO'LIMI: COMPOSER PASTKI PANEL CHIZIG'IDAN SAL BALANDROQDA */
     #view-chat {
       display: none;
       flex-direction: column;
-      padding: 12px 12px 92px;
+      padding: 12px 12px 108px;
       gap: 8px;
       overflow: hidden;
     }
@@ -233,11 +203,8 @@
     }
 
     .msg-bubble {
-      background: linear-gradient(145deg, rgba(215, 25, 68, 0.34), rgba(110, 11, 36, 0.44));
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 132, 162, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(18, 2, 7, 0.32);
+      background: #15151a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 9px 12px;
       display: flex;
@@ -248,7 +215,7 @@
     }
 
     .msg-bubble:active {
-      background: linear-gradient(145deg, rgba(235, 35, 80, 0.44), rgba(130, 14, 43, 0.52));
+      background: #1e1e26;
     }
 
     .msg-header {
@@ -270,8 +237,8 @@
       height: 24px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(255, 165, 188, 0.88);
-      background: rgba(159, 18, 57, 0.5);
+      border: 1.5px solid #ffffff;
+      background: #24242d;
       flex-shrink: 0;
       display: block;
     }
@@ -286,8 +253,8 @@
     }
 
     .msg-reply-tag {
-      border: 1px solid rgba(255, 152, 178, 0.5);
-      background: rgba(190, 18, 60, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #24242d;
       color: #ffffff;
       border-radius: 8px;
       padding: 2px 7px;
@@ -298,8 +265,8 @@
     }
 
     .msg-quoted-box {
-      border-left: 3px solid #ff8aa8;
-      background: rgba(120, 10, 38, 0.45);
+      border-left: 3px solid #ffffff;
+      background: #202028;
       border-radius: 8px;
       padding: 5px 8px;
       display: flex;
@@ -316,7 +283,7 @@
     .msg-quoted-text {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 228, 236, 0.88);
+      color: rgba(255, 255, 255, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -335,7 +302,7 @@
       object-fit: cover;
       border-radius: 12px;
       display: block;
-      background: rgba(120, 10, 38, 0.35);
+      background: #1f1f26;
     }
 
     .msg-media-video {
@@ -343,7 +310,7 @@
       max-height: 250px;
       border-radius: 12px;
       display: block;
-      background: rgba(120, 10, 38, 0.35);
+      background: #1f1f26;
     }
 
     .voice-card {
@@ -361,8 +328,8 @@
     }
 
     .voice-play-btn {
-      border: 1px solid rgba(255, 152, 178, 0.55);
-      background: rgba(190, 18, 60, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #262630;
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 12px;
@@ -404,9 +371,8 @@
       gap: 10px;
       padding: 9px 12px;
       border-radius: 15px;
-      background: linear-gradient(140deg, rgba(225, 29, 72, 0.58), rgba(136, 19, 55, 0.66));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 165, 188, 0.65);
+      background: #1d1d24;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
@@ -426,8 +392,8 @@
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 175, 195, 0.6);
-      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: #2a2a35;
       color: #ffffff;
       font-size: 12px;
       font-weight: 900;
@@ -443,9 +409,8 @@
       gap: 8px;
       padding: 7px 11px;
       border-radius: 14px;
-      background: linear-gradient(140deg, rgba(215, 25, 68, 0.45), rgba(110, 11, 36, 0.55));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 148, 175, 0.5);
+      background: #191920;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
     }
 
@@ -469,7 +434,7 @@
     .reply-banner-snippet {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 228, 236, 0.88);
+      color: rgba(255, 255, 255, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -479,8 +444,8 @@
       width: 26px;
       height: 26px;
       border-radius: 9px;
-      border: 1px solid rgba(255, 165, 188, 0.55);
-      background: rgba(190, 18, 60, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #262630;
       color: #ffffff;
       font-size: 13px;
       font-weight: 800;
@@ -493,6 +458,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      margin-bottom: 6px;
       flex-shrink: 0;
     }
 
@@ -500,9 +466,8 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 148, 175, 0.52);
-      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
-      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #18181f;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -520,9 +485,8 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 148, 175, 0.52);
+      background: #18181f;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 18px;
       padding: 5px 6px 5px 11px;
       gap: 5px;
@@ -540,7 +504,7 @@
     }
 
     .chat-input::placeholder {
-      color: rgba(255, 224, 234, 0.78);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .chat-send-btn {
@@ -549,7 +513,7 @@
       border-radius: 12px;
       border: none;
       background: #ffffff;
-      color: #be123c;
+      color: #09090b;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -561,9 +525,8 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 148, 175, 0.52);
-      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
-      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #18181f;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -583,13 +546,13 @@
       pointer-events: none;
     }
 
-    /* RASM / VIDEO TANLASH CHIROYLI MODAL INTERFEYSI */
+    /* RASM / VIDEO TANLASH MODAL INTERFEYSI */
     .media-picker-modal {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(24, 2, 8, 0.68);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -603,15 +566,14 @@
     .media-picker-sheet {
       width: 100%;
       max-width: 460px;
-      background: linear-gradient(155deg, rgba(168, 15, 52, 0.92), rgba(74, 7, 24, 0.96));
-      backdrop-filter: blur(18px) saturate(165%);
-      border: 1.5px solid rgba(255, 158, 184, 0.6);
+      background: #141419;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: 24px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 18px 40px rgba(15, 2, 6, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
     }
 
     .media-picker-top {
@@ -630,8 +592,8 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 165, 188, 0.6);
-      background: rgba(190, 18, 60, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #24242d;
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
@@ -645,8 +607,8 @@
     }
 
     .media-choice-btn {
-      border: 1px solid rgba(255, 165, 188, 0.55);
-      background: rgba(190, 18, 60, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #1f1f27;
       color: #ffffff;
       border-radius: 16px;
       padding: 14px 10px;
@@ -678,7 +640,7 @@
       max-height: 210px;
       border-radius: 16px;
       overflow: hidden;
-      background: rgba(110, 11, 36, 0.55);
+      background: #0e0e12;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -694,8 +656,8 @@
 
     .media-caption-input {
       width: 100%;
-      border: 1px solid rgba(255, 165, 188, 0.55);
-      background: rgba(120, 10, 38, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #1f1f27;
       color: #ffffff;
       border-radius: 14px;
       padding: 10px 12px;
@@ -705,14 +667,14 @@
     }
 
     .media-caption-input::placeholder {
-      color: rgba(255, 224, 234, 0.8);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .media-send-btn {
       width: 100%;
       border: none;
       background: #ffffff;
-      color: #be123c;
+      color: #09090b;
       border-radius: 15px;
       padding: 11px 14px;
       font-size: 14px;
@@ -720,7 +682,7 @@
       cursor: pointer;
     }
 
-    /* PASTKI 5 TA IKONKA PANELI: QIZIL IZUMRUDNAYA SHISHA + QIMIRLOVCHI IKONKALAR & KATTA EMOJI */
+    /* PASTKI 5 TA IKONKA PANELI: OQ IKONKA + OQ YOZUV + QIMIRLOVCHI HARAKAT */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -729,9 +691,8 @@
       width: 100%;
       max-width: 480px;
       padding: 10px 12px 14px;
-      background: linear-gradient(180deg, rgba(88, 12, 32, 0.25) 0%, rgba(45, 5, 16, 0.92) 100%);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255, 140, 170, 0.35);
+      background-color: #09090b;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       z-index: 50;
     }
 
@@ -739,11 +700,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: linear-gradient(145deg, rgba(215, 25, 68, 0.36), rgba(102, 10, 34, 0.52));
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid rgba(255, 152, 178, 0.48);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(15, 2, 6, 0.45);
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
       padding: 6px;
     }
@@ -751,16 +709,16 @@
     .dock-btn {
       border: none;
       background: transparent;
-      color: #ff6b8b;
+      color: #ffffff;
       border-radius: 15px;
-      padding: 6px 2px;
+      padding: 8px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
     }
 
     .dock-btn:active {
@@ -768,9 +726,8 @@
     }
 
     .dock-btn.active {
-      background: linear-gradient(145deg, rgba(255, 59, 107, 0.48), rgba(190, 18, 60, 0.62));
-      color: #ff9eb5;
-      box-shadow: inset 0 0 0 1px rgba(255, 175, 195, 0.72), 0 0 14px rgba(255, 59, 107, 0.35);
+      background: #25252e;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
     }
 
     .dock-icon-anim {
@@ -778,7 +735,7 @@
       align-items: center;
       justify-content: center;
       transform-origin: center;
-      animation: dockIconWiggle 2.3s ease-in-out infinite;
+      animation: dockIconWiggle 2.2s ease-in-out infinite;
     }
 
     .dock-btn:nth-child(2) .dock-icon-anim {
@@ -813,14 +770,6 @@
       width: 22px;
       height: 22px;
       display: block;
-    }
-
-    .dock-emoji-lg {
-      font-size: 16px;
-      line-height: 1;
-      display: inline-block;
-      transform: scale(1.12);
-      filter: drop-shadow(0 0 6px rgba(255, 72, 118, 0.55));
     }
 
     .dock-label {
@@ -902,7 +851,7 @@
       </div>
     </section>
 
-    <!-- Profile bo'limi -->
+    <!-- Profile bo'limi: faqat rasm va niki + oq qimirlovchi svg galochka -->
     <section class="page-view" id="view-profile">
       <div class="profile-box">
         <div class="profile-avatar-wrap">
@@ -912,74 +861,65 @@
           <span class="profile-name-text" id="profileName">{name}</span>
           <span id="profileBadgeSlot"></span>
         </div>
-        <div class="premium-status-badge" id="profilePremiumBadge">
-          <span id="profilePremiumStickerSlot"></span>
-          <span id="profilePremiumText">Telegram Premium</span>
-        </div>
       </div>
     </section>
 
-    <!-- Pastki 5 ta ikonka: qizil izumrudnaya shisha + qimirlab turadigan + sal kattaroq emoji -->
+    <!-- Pastki 5 ta ikonka -->
     <nav class="bottom-dock">
       <div class="dock-grid">
         <button type="button" class="dock-btn active" data-target="view-tonuc">
           <span class="dock-icon-anim">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3L20 9.5L12 21L4 9.5L12 3Z" fill="rgba(255, 59, 107, 0.28)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
-              <path d="M12 3V21M4 9.5H20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M12 3L20 9.5L12 21L4 9.5L12 3Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M12 3V21M4 9.5H20" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
             </svg>
           </span>
-          <span class="dock-emoji-lg" aria-hidden="true">💎</span>
           <span class="dock-label">tonuc</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-boost">
           <span class="dock-icon-anim">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" fill="rgba(255, 59, 107, 0.28)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
             </svg>
           </span>
-          <span class="dock-emoji-lg" aria-hidden="true">⚡</span>
           <span class="dock-label">boost</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-support">
           <span class="dock-icon-anim">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
-              <rect x="3" y="12" width="4" height="7" rx="2" fill="currentColor" />
-              <rect x="17" y="12" width="4" height="7" rx="2" fill="currentColor" />
+              <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
+              <rect x="3" y="12" width="4" height="7" rx="2" fill="#ffffff" />
+              <rect x="17" y="12" width="4" height="7" rx="2" fill="#ffffff" />
             </svg>
           </span>
-          <span class="dock-emoji-lg" aria-hidden="true">🎧</span>
           <span class="dock-label">support</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-chat">
           <span class="dock-icon-anim">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H9.5L5.5 20.5V17H6.5C5.12 17 4 15.88 4 14.5V6.5Z" fill="rgba(255, 59, 107, 0.25)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H9.5L5.5 20.5V17H6.5C5.12 17 4 15.88 4 14.5V6.5Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
             </svg>
           </span>
-          <span class="dock-emoji-lg" aria-hidden="true">💬</span>
           <span class="dock-label">chat</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-profile">
           <span class="dock-icon-anim">
             <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8.5" r="3.5" fill="rgba(255, 59, 107, 0.25)" stroke="currentColor" stroke-width="2.1" />
-              <path d="M5.5 19.5C6.2 16.4 8.8 14.5 12 14.5C15.2 14.5 17.8 16.4 18.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              <circle cx="12" cy="8.5" r="3.5" stroke="#ffffff" stroke-width="2.1" />
+              <path d="M5.5 19.5C6.2 16.4 8.8 14.5 12 14.5C15.2 14.5 17.8 16.4 18.5 19.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
             </svg>
           </span>
-          <span class="dock-emoji-lg" aria-hidden="true">👤</span>
           <span class="dock-label">profile</span>
         </button>
       </div>
     </nav>
   </div>
 
-  <!-- Rasm va Video tanlash uchun chiroyli oyna -->
+  <!-- Rasm va Video tanlash uchun oyna -->
   <div class="media-picker-modal" id="mediaPickerModal">
     <div class="media-picker-sheet">
       <div class="media-picker-top">
@@ -1028,8 +968,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#580c20");
-      tg.setBackgroundColor("#380714");
+      tg.setHeaderColor("#09090b");
+      tg.setBackgroundColor("#09090b");
     }
 
     setTimeout(() => {
@@ -1040,8 +980,6 @@
     const profileNameEl = document.getElementById("profileName");
     const profilePhotoEl = document.getElementById("profilePhoto");
     const profileBadgeSlot = document.getElementById("profileBadgeSlot");
-    const profilePremiumStickerSlot = document.getElementById("profilePremiumStickerSlot");
-    const profilePremiumText = document.getElementById("profilePremiumText");
 
     const premiumGateNotice = document.getElementById("premiumGateNotice");
     const premiumGateText = document.getElementById("premiumGateText");
@@ -1053,59 +991,31 @@
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#881337"/>
+          <rect width="120" height="120" fill="#18181f"/>
           <circle cx="60" cy="44" r="20" fill="#ffffff"/>
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
       );
 
+    // OQ RANGDAGI QIMIRLOVCHI SVG PREMIUM GALOCHKA
     function createPremiumBadgeSvg() {
       const svgNS = "http://www.w3.org/2000/svg";
-      const gradId = "pBadge_" + Math.random().toString(36).slice(2, 8);
       const svg = document.createElementNS(svgNS, "svg");
       svg.setAttribute("class", "premium-verified-svg");
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
-
-      const defs = document.createElementNS(svgNS, "defs");
-      const grad = document.createElementNS(svgNS, "linearGradient");
-      grad.setAttribute("id", gradId);
-      grad.setAttribute("x1", "2");
-      grad.setAttribute("y1", "2");
-      grad.setAttribute("x2", "22");
-      grad.setAttribute("y2", "22");
-      grad.setAttribute("gradientUnits", "userSpaceOnUse");
-
-      const s1 = document.createElementNS(svgNS, "stop");
-      s1.setAttribute("offset", "0%");
-      s1.setAttribute("stop-color", "#38bdf8");
-      const s2 = document.createElementNS(svgNS, "stop");
-      s2.setAttribute("offset", "50%");
-      s2.setAttribute("stop-color", "#2563eb");
-      const s3 = document.createElementNS(svgNS, "stop");
-      s3.setAttribute("offset", "100%");
-      s3.setAttribute("stop-color", "#a855f7");
-
-      grad.appendChild(s1);
-      grad.appendChild(s2);
-      grad.appendChild(s3);
-      defs.appendChild(grad);
-      svg.appendChild(defs);
 
       const badge = document.createElementNS(svgNS, "path");
       badge.setAttribute(
         "d",
         "M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
       );
-      badge.setAttribute("fill", `url(#${gradId})`);
-      badge.setAttribute("stroke", "#ffffff");
-      badge.setAttribute("stroke-width", "1.2");
-      badge.setAttribute("stroke-linejoin", "round");
+      badge.setAttribute("fill", "#ffffff");
 
       const check = document.createElementNS(svgNS, "path");
       check.setAttribute("d", "M8.3 12.3L10.8 14.8L15.9 9.6");
-      check.setAttribute("stroke", "#ffffff");
-      check.setAttribute("stroke-width", "2.3");
+      check.setAttribute("stroke", "#09090b");
+      check.setAttribute("stroke-width", "2.4");
       check.setAttribute("stroke-linecap", "round");
       check.setAttribute("stroke-linejoin", "round");
 
@@ -1114,55 +1024,27 @@
       return svg;
     }
 
-    // PREMIUM SVG STIKERLAR (ODDIY EMOJISIZ)
+    // OQ RANGDAGI SVG PREMIUM STIKERLAR (ODDIY EMOJISIZ)
     function createPremiumStickerSvg(variant, large) {
       const svgNS = "http://www.w3.org/2000/svg";
-      const uid = "stk_" + Math.random().toString(36).slice(2, 8);
       const svg = document.createElementNS(svgNS, "svg");
       svg.setAttribute("class", large ? "premium-sticker-svg premium-sticker-lg" : "premium-sticker-svg");
       svg.setAttribute("viewBox", "0 0 32 32");
       svg.setAttribute("fill", "none");
 
-      const defs = document.createElementNS(svgNS, "defs");
-      const grad = document.createElementNS(svgNS, "linearGradient");
-      grad.setAttribute("id", uid);
-      grad.setAttribute("x1", "3");
-      grad.setAttribute("y1", "3");
-      grad.setAttribute("x2", "29");
-      grad.setAttribute("y2", "29");
-      grad.setAttribute("gradientUnits", "userSpaceOnUse");
-
-      const c1 = document.createElementNS(svgNS, "stop");
-      c1.setAttribute("offset", "0%");
-      c1.setAttribute("stop-color", variant === "crown" ? "#fde047" : "#fb7185");
-      const c2 = document.createElementNS(svgNS, "stop");
-      c2.setAttribute("offset", "55%");
-      c2.setAttribute("stop-color", variant === "crown" ? "#f59e0b" : "#e11d48");
-      const c3 = document.createElementNS(svgNS, "stop");
-      c3.setAttribute("offset", "100%");
-      c3.setAttribute("stop-color", variant === "crown" ? "#ea580c" : "#a855f7");
-
-      grad.appendChild(c1);
-      grad.appendChild(c2);
-      grad.appendChild(c3);
-      defs.appendChild(grad);
-      svg.appendChild(defs);
-
       const bgCircle = document.createElementNS(svgNS, "circle");
       bgCircle.setAttribute("cx", "16");
       bgCircle.setAttribute("cy", "16");
       bgCircle.setAttribute("r", "13.5");
-      bgCircle.setAttribute("fill", `url(#${uid})`);
-      bgCircle.setAttribute("stroke", "#ffffff");
-      bgCircle.setAttribute("stroke-width", "1.6");
+      bgCircle.setAttribute("fill", "#ffffff");
       svg.appendChild(bgCircle);
 
       if (variant === "crown") {
         const crown = document.createElementNS(svgNS, "path");
         crown.setAttribute("d", "M7.5 20.5L9.2 11.5L13.5 15.8L16 10.2L18.5 15.8L22.8 11.5L24.5 20.5H7.5Z");
-        crown.setAttribute("fill", "#ffffff");
-        crown.setAttribute("stroke", "#ffffff");
-        crown.setAttribute("stroke-width", "1.2");
+        crown.setAttribute("fill", "#09090b");
+        crown.setAttribute("stroke", "#09090b");
+        crown.setAttribute("stroke-width", "1.1");
         crown.setAttribute("stroke-linejoin", "round");
         svg.appendChild(crown);
 
@@ -1172,12 +1054,12 @@
         baseBar.setAttribute("width", "16");
         baseBar.setAttribute("height", "2.2");
         baseBar.setAttribute("rx", "1.1");
-        baseBar.setAttribute("fill", "#ffffff");
+        baseBar.setAttribute("fill", "#09090b");
         svg.appendChild(baseBar);
       } else {
         const star = document.createElementNS(svgNS, "path");
         star.setAttribute("d", "M16 7.5L18.4 12.8L24.2 13.5L19.9 17.5L21.1 23.2L16 20.3L10.9 23.2L12.1 17.5L7.8 13.5L13.6 12.8L16 7.5Z");
-        star.setAttribute("fill", "#ffffff");
+        star.setAttribute("fill", "#09090b");
         svg.appendChild(star);
       }
 
@@ -1186,7 +1068,6 @@
 
     premiumStickerLeftSlot.appendChild(createPremiumStickerSvg("crown", true));
     premiumStickerRightSlot.appendChild(createPremiumStickerSvg("star", true));
-    profilePremiumStickerSlot.appendChild(createPremiumStickerSvg("crown", false));
 
     function getCurrentTelegramUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -1256,12 +1137,7 @@
       }
 
       profileBadgeSlot.innerHTML = "";
-      if (isPrem) {
-        profileBadgeSlot.appendChild(createPremiumBadgeSvg());
-        profilePremiumText.textContent = "Telegram Premium";
-      } else {
-        profilePremiumText.textContent = "Oddiy akkaunt";
-      }
+      profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
 
     syncTelegramProfile();
@@ -1302,15 +1178,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v5";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v5";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v6";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v6";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v5")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v6")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
