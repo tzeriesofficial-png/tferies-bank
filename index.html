@@ -69,8 +69,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 14px 14px;
-      gap: 12px;
+      padding: 18px 14px 12px;
+      gap: 10px;
       position: relative;
     }
 
@@ -92,7 +92,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0 22px;
+      padding: 12px 0 18px;
       position: relative;
     }
 
@@ -101,11 +101,11 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.38);
       border: 3px solid #2a1868;
       border-radius: 24px;
       padding: 10px 22px;
-      box-shadow: 0 8px 0 #2a1868;
+      box-shadow: 0 7px 0 #2a1868;
     }
 
     .coin-badge-svg {
@@ -163,7 +163,6 @@
       pointer-events: none;
     }
 
-    /* BOSGANDA +1 TANGA UCHIB CHIQISH ANIMATSIYASI */
     .floating-plus {
       position: fixed;
       z-index: 80;
@@ -188,88 +187,194 @@
       }
     }
 
-    /* PASTKI PANEL: 4 TA RANGLI IKONKA (tapcat, boost, support, profile) */
-    .bottom-dock {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: #14141c;
-      border: 2.5px solid #2a1868;
-      border-radius: 24px;
-      padding: 7px;
-      box-shadow: 0 8px 0 #2a1868;
-    }
-
-    .dock-item {
-      border: 1.5px solid transparent;
-      background: #1b1b26;
-      color: #ffffff;
-      border-radius: 17px;
-      padding: 7px 4px;
+    /* SUPPORT BO'LIMI: {photo}, {name} + PREMIUM SVG GALOCHKA, @catde_support VA MUROJAAT SVG TUGMASI */
+    .support-stage {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 18px;
+      padding: 12px 8px;
+    }
+
+    .support-avatar-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 5px solid #2a1868;
+      background: #4ea8de;
+      box-shadow: 0 8px 0 #2a1868;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .support-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .support-user-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 6px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 2.5px solid #2a1868;
+    }
+
+    .support-user-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #2a1868;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .premium-check-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-block;
+      animation: checkPop 2.2s ease-in-out infinite;
+    }
+
+    @keyframes checkPop {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.12) rotate(6deg);
+      }
+    }
+
+    .support-handle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 3px solid #2a1868;
+      box-shadow: 0 5px 0 #2a1868;
+      font-size: 16px;
+      font-weight: 900;
+      color: #2a1868;
+      letter-spacing: 0.02em;
+    }
+
+    .murojaat-svg-btn {
+      border: 3.5px solid #2a1868;
+      background: linear-gradient(135deg, #ffd166 0%, #f79c38 100%);
+      border-radius: 22px;
+      padding: 10px 22px;
+      box-shadow: 0 7px 0 #2a1868;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .murojaat-svg-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #2a1868;
+    }
+
+    .murojaat-btn-svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .murojaat-btn-text {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2a1868;
+      letter-spacing: 0.02em;
+    }
+
+    /* PASTKI 4 TA IKONKA: QORA BLOKSIZ, TO'G'RIDAN-TO'G'RI LAVANDA FON USTIDA */
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 4px 2px 6px;
+    }
+
+    .dock-item {
+      border: none;
+      background: transparent;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.14s ease;
     }
 
     .dock-item:active {
-      transform: scale(0.95);
-    }
-
-    .dock-item.active {
-      background: #252238;
-      border-color: #b2a4f5;
-      box-shadow: 0 6px 18px rgba(178, 164, 245, 0.25);
+      transform: scale(0.92);
     }
 
     .dock-icon-wrap {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #b2a4f5;
-      border: 2.5px solid #2a1868;
+      border: 3px solid #2a1868;
+      box-shadow: 0 4px 0 #2a1868;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: transform 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .dock-item.active .dock-icon-wrap {
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 7px 0 #2a1868;
     }
 
     .dock-icon-svg {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       display: block;
     }
 
     .dock-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: lowercase;
-      line-height: 1;
+      line-height: 1.1;
+      color: #2a1868;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1.5px solid #2a1868;
+      border-radius: 10px;
+      padding: 2px 7px;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .dock-item[data-tab="tapcat"] .dock-label {
-      color: #f79c38;
-    }
-
-    .dock-item[data-tab="boost"] .dock-label {
+    .dock-item.active .dock-label {
+      background: #2a1868;
       color: #ffd166;
-    }
-
-    .dock-item[data-tab="support"] .dock-label {
-      color: #4ea8de;
-    }
-
-    .dock-item[data-tab="profile"] .dock-label {
-      color: #52b788;
     }
   </style>
 </head>
@@ -295,7 +400,6 @@
         </clipPath>
       </defs>
 
-      <!-- Orqa dum (egilgan zarg'aldoq dum, uchi oq) -->
       <path d="M168 192
                C162 228 164 262 184 278
                C204 294 236 286 246 264
@@ -306,7 +410,6 @@
       <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
             fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
 
-      <!-- Geympad ichki ranglari -->
       <g clip-path="url(#padClipSplash)">
         <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
         <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
@@ -315,7 +418,6 @@
               fill="#e37c1e" />
       </g>
 
-      <!-- Geympad tashqi kontur -->
       <path d="M88 86
                C74 62 78 32 94 26
                C108 21 124 44 134 68
@@ -331,13 +433,11 @@
                C40 142 56 102 88 86 Z"
             fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
 
-      <!-- Quloq ichki chiziqlari -->
       <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
             fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
       <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
             fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
 
-      <!-- Qosh, ko'z, burun va og'iz -->
       <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
       <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
 
@@ -353,12 +453,10 @@
                C185 140 196 139 196 132"
             stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
 
-      <!-- Chap D-pad -->
       <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
             fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
       <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
 
-      <!-- Analog stiklar -->
       <g>
         <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
         <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
@@ -368,7 +466,6 @@
         <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
       </g>
 
-      <!-- 4 ta rangli tugma -->
       <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
       <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
       <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
@@ -378,7 +475,7 @@
 
   <!-- Asosiy sahna -->
   <div class="app" id="appStage">
-    <!-- TAPCAT BO'LIMI: TANGA VA TAP-TAP TUGMASI -->
+    <!-- TAPCAT BO'LIMI -->
     <section class="tab-panel active" id="panel-tapcat">
       <div class="tapcat-stage">
         <div class="coin-counter-box">
@@ -493,12 +590,46 @@
     <section class="tab-panel" id="panel-boost"></section>
 
     <!-- SUPPORT BO'LIMI -->
-    <section class="tab-panel" id="panel-support"></section>
+    <section class="tab-panel" id="panel-support">
+      <div class="support-stage">
+        <div class="support-avatar-ring">
+          <img class="support-avatar-img" id="supportUserPhoto" src="" alt="Profile" />
+        </div>
+
+        <div class="support-user-row">
+          <span class="support-user-name" id="supportUserName">User</span>
+          <svg class="premium-check-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 5 L39 11 L48 10 L51 19 L59 24 L57 33 L60 42 L53 48 L51 57 L42 58 L36 63 L27 59 L18 61 L13 53 L4 50 L6 41 L1 33 L7 25 L7 16 L16 13 L21 5 L29 7 Z"
+                  fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
+            <circle cx="48" cy="14" r="5" fill="#ffd166" stroke="#2a1868" stroke-width="3" />
+            <path d="M21 33 L29 41 L44 25" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21 33 L29 41 L44 25" stroke="#2a1868" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="support-handle-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" fill="#4ea8de" stroke="#2a1868" stroke-width="5" />
+            <path d="M16 32 L45 20 L39 46 L29 37 L22 42 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+          <span>@catde_support</span>
+        </div>
+
+        <button type="button" class="murojaat-svg-btn" id="murojaatBtn">
+          <svg class="murojaat-btn-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="35" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
+            <path d="M20 41 L56 26 L48 57 L36 46 L27 52 Z" fill="#ffffff" stroke="#2a1868" stroke-width="5" stroke-linejoin="round" />
+            <circle cx="62" cy="20" r="7" fill="#52b788" stroke="#2a1868" stroke-width="4" />
+          </svg>
+          <span class="murojaat-btn-text">Murojaat</span>
+        </button>
+      </div>
+    </section>
 
     <!-- PROFILE BO'LIMI -->
     <section class="tab-panel" id="panel-profile"></section>
 
-    <!-- PASTKI 4 TA IKONKA: tapcat, boost, support va profile -->
+    <!-- PASTKI 4 TA IKONKA: QORA BLOKSIZ, TO'G'RIDAN-TO'G'RI LAVANDA FON USTIDA -->
     <nav class="bottom-dock">
       <button type="button" class="dock-item active" data-tab="tapcat">
         <span class="dock-icon-wrap">
@@ -634,14 +765,12 @@
         <span class="dock-icon-wrap">
           <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="52" fill="#52b788" stroke="#2a1868" stroke-width="8" />
-            <!-- Mushuk quloqli profil bosh qismi -->
             <path d="M36 42 L41 21 L54 34 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
             <path d="M84 42 L79 21 L66 34 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
             <circle cx="60" cy="48" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
             <circle cx="53.5" cy="46.5" r="2.6" fill="#2a1868" />
             <circle cx="66.5" cy="46.5" r="2.6" fill="#2a1868" />
             <path d="M56.5 53.5 C58 56 62 56 63.5 53.5" stroke="#2a1868" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Yelkalari va zarg'aldoq-oq badge -->
             <path d="M27 94 C31 74 44 66 60 66 C76 66 89 74 93 94 Z"
                   fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
             <circle cx="82" cy="83" r="9.5" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
@@ -670,8 +799,49 @@
     }, 1800);
 
     const COINS_STORAGE_KEY = "tapcat_coins_balance_v1";
+    const SUPPORT_USERNAME = "catde_support";
     const coinBalanceEl = document.getElementById("coinBalanceEl");
     const tapCatBtn = document.getElementById("tapCatBtn");
+    const supportUserPhotoEl = document.getElementById("supportUserPhoto");
+    const supportUserNameEl = document.getElementById("supportUserName");
+    const murojaatBtn = document.getElementById("murojaatBtn");
+
+    const FALLBACK_AVATAR_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#4ea8de"/>
+          <path d="M36 42 L41 21 L54 34 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M84 42 L79 21 L66 34 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="60" cy="48" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="6.5"/>
+          <circle cx="53.5" cy="46.5" r="2.6" fill="#2a1868"/>
+          <circle cx="66.5" cy="46.5" r="2.6" fill="#2a1868"/>
+          <path d="M56.5 53.5 C58 56 62 56 63.5 53.5" stroke="#2a1868" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M27 94 C31 74 44 66 60 66 C76 66 89 74 93 94 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
+        </svg>`
+      );
+
+    function syncSupportTelegramProfile() {
+      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      const fullName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
+      supportUserNameEl.textContent = fullName || "User";
+
+      const photo = u && u.photo_url ? u.photo_url : FALLBACK_AVATAR_SVG;
+      supportUserPhotoEl.onerror = () => {
+        supportUserPhotoEl.onerror = null;
+        supportUserPhotoEl.src = FALLBACK_AVATAR_SVG;
+      };
+      supportUserPhotoEl.src = photo;
+    }
+
+    murojaatBtn.addEventListener("click", () => {
+      const url = `https://t.me/${SUPPORT_USERNAME}`;
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    });
 
     function loadCoins() {
       try {
@@ -743,9 +913,13 @@
         document.querySelectorAll(".tab-panel").forEach((panel) => {
           panel.classList.toggle("active", panel.id === `panel-${tab}`);
         });
+        if (tab === "support") {
+          syncSupportTelegramProfile();
+        }
       });
     });
 
+    syncSupportTelegramProfile();
     renderCoins();
   </script>
 </body>
