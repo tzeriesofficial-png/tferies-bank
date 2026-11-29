@@ -187,52 +187,32 @@
       }
     }
 
-    /* SUPPORT BO'LIMI: {photo}, {name} + PREMIUM SVG GALOCHKA, @catde_support VA MUROJAAT SVG TUGMASI */
+    /* SUPPORT BO'LIMI: SIZNING {name} + GALOCHKA VA @catde_support PROFILI + MUROJAAT TUGMASI */
     .support-stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       padding: 12px 8px;
     }
 
-    .support-avatar-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 5px solid #2a1868;
-      background: #4ea8de;
-      box-shadow: 0 8px 0 #2a1868;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .support-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .support-user-row {
+    .my-nick-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       max-width: 100%;
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.34);
-      border: 2.5px solid #2a1868;
+      background: rgba(255, 255, 255, 0.38);
+      border: 3px solid #2a1868;
+      box-shadow: 0 5px 0 #2a1868;
     }
 
-    .support-user-name {
-      font-size: 20px;
+    .my-nick-name {
+      font-size: 19px;
       font-weight: 900;
       color: #2a1868;
       white-space: nowrap;
@@ -257,16 +237,50 @@
       }
     }
 
+    .support-target-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-avatar-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 5px solid #2a1868;
+      background: #4ea8de;
+      box-shadow: 0 8px 0 #2a1868;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .support-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .support-target-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #2a1868;
+      text-align: center;
+    }
+
     .support-handle-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 16px;
       background: #ffffff;
       border: 3px solid #2a1868;
       box-shadow: 0 5px 0 #2a1868;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: #2a1868;
       letter-spacing: 0.02em;
@@ -592,12 +606,8 @@
     <!-- SUPPORT BO'LIMI -->
     <section class="tab-panel" id="panel-support">
       <div class="support-stage">
-        <div class="support-avatar-ring">
-          <img class="support-avatar-img" id="supportUserPhoto" src="" alt="Profile" />
-        </div>
-
-        <div class="support-user-row">
-          <span class="support-user-name" id="supportUserName">User</span>
+        <div class="my-nick-pill">
+          <span class="my-nick-name" id="myNickNameEl">User</span>
           <svg class="premium-check-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M32 5 L39 11 L48 10 L51 19 L59 24 L57 33 L60 42 L53 48 L51 57 L42 58 L36 63 L27 59 L18 61 L13 53 L4 50 L6 41 L1 33 L7 25 L7 16 L16 13 L21 5 L29 7 Z"
                   fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
@@ -605,6 +615,13 @@
             <path d="M21 33 L29 41 L44 25" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M21 33 L29 41 L44 25" stroke="#2a1868" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
+        </div>
+
+        <div class="support-target-card">
+          <div class="support-avatar-ring">
+            <img class="support-avatar-img" id="supportTargetPhoto" src="" alt="@catde_support" />
+          </div>
+          <div class="support-target-name" id="supportTargetName">@catde_support</div>
         </div>
 
         <div class="support-handle-badge">
@@ -800,38 +817,53 @@
 
     const COINS_STORAGE_KEY = "tapcat_coins_balance_v1";
     const SUPPORT_USERNAME = "catde_support";
+
+    // @catde_support profili ma'lumotlari (xohlasangiz photoUrl va name ni o'zgartirishingiz mumkin)
+    const SUPPORT_PROFILE = {
+      name: "CatDe Support",
+      photoUrl: ""
+    };
+
     const coinBalanceEl = document.getElementById("coinBalanceEl");
     const tapCatBtn = document.getElementById("tapCatBtn");
-    const supportUserPhotoEl = document.getElementById("supportUserPhoto");
-    const supportUserNameEl = document.getElementById("supportUserName");
+    const myNickNameEl = document.getElementById("myNickNameEl");
+    const supportTargetPhotoEl = document.getElementById("supportTargetPhoto");
+    const supportTargetNameEl = document.getElementById("supportTargetName");
     const murojaatBtn = document.getElementById("murojaatBtn");
 
-    const FALLBACK_AVATAR_SVG =
+    const SUPPORT_FALLBACK_AVATAR_SVG =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
           <rect width="120" height="120" fill="#4ea8de"/>
-          <path d="M36 42 L41 21 L54 34 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M84 42 L79 21 L66 34 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round"/>
-          <circle cx="60" cy="48" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="6.5"/>
-          <circle cx="53.5" cy="46.5" r="2.6" fill="#2a1868"/>
-          <circle cx="66.5" cy="46.5" r="2.6" fill="#2a1868"/>
-          <path d="M56.5 53.5 C58 56 62 56 63.5 53.5" stroke="#2a1868" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-          <path d="M27 94 C31 74 44 66 60 66 C76 66 89 74 93 94 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
+          <path d="M31 44 L36 22 L50 35 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
+          <path d="M89 44 L84 22 L70 35 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
+          <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64" stroke="#2a1868" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <rect x="21" y="55" width="17" height="28" rx="8.5" fill="#f79c38" stroke="#2a1868" stroke-width="6.5"/>
+          <rect x="82" y="55" width="17" height="28" rx="8.5" fill="#ffd166" stroke="#2a1868" stroke-width="6.5"/>
+          <path d="M60 72 C55 67 48 62 48 56 C48 52 51 49 55 49 C57.5 49 59.2 50.3 60 52 C60.8 50.3 62.5 49 65 49 C69 49 72 52 72 56 C72 62 65 67 60 72 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round"/>
         </svg>`
       );
 
-    function syncSupportTelegramProfile() {
+    function syncSupportView() {
       const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-      const fullName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
-      supportUserNameEl.textContent = fullName || "User";
+      const myNick =
+        (u && (u.username ? `@${u.username}` : [u.first_name, u.last_name].filter(Boolean).join(" "))) ||
+        "User";
+      myNickNameEl.textContent = myNick;
 
-      const photo = u && u.photo_url ? u.photo_url : FALLBACK_AVATAR_SVG;
-      supportUserPhotoEl.onerror = () => {
-        supportUserPhotoEl.onerror = null;
-        supportUserPhotoEl.src = FALLBACK_AVATAR_SVG;
+      supportTargetNameEl.textContent = SUPPORT_PROFILE.name || `@${SUPPORT_USERNAME}`;
+
+      const targetPhoto =
+        SUPPORT_PROFILE.photoUrl ||
+        `https://t.me/i/userpic/320/${SUPPORT_USERNAME}.jpg`;
+
+      supportTargetPhotoEl.onerror = () => {
+        supportTargetPhotoEl.onerror = null;
+        supportTargetPhotoEl.src = SUPPORT_FALLBACK_AVATAR_SVG;
       };
-      supportUserPhotoEl.src = photo;
+      supportTargetPhotoEl.src = targetPhoto;
     }
 
     murojaatBtn.addEventListener("click", () => {
@@ -914,12 +946,12 @@
           panel.classList.toggle("active", panel.id === `panel-${tab}`);
         });
         if (tab === "support") {
-          syncSupportTelegramProfile();
+          syncSupportView();
         }
       });
     });
 
-    syncSupportTelegramProfile();
+    syncSupportView();
     renderCoins();
   </script>
 </body>
