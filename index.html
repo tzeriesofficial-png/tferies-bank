@@ -1304,6 +1304,12 @@
 
     const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
     const TONUC_UC_STORAGE_KEY = "pubg_mobile_tonuc_uc_v1";
+    const SHARED_TONUC_ART_STORAGE_KEY = "pubg_mobile_shared_tonuc_art_v1";
+    const SHARED_TONUC_TOPIC = "gilosbank_pubg_mobile_shared_tonuc_art_v11";
+    const SHARED_TONUC_SSE_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}/sse`;
+    const SHARED_TONUC_JSON_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}/json?poll=1&since=24h`;
+    const SHARED_TONUC_PUB_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}`;
+
     const UC_STEP_MICRO = 1; // 1 micro-UC = 0.00001 UC
 
     const profileNameEl = document.getElementById("profileName");
@@ -1345,6 +1351,92 @@
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
       );
+
+    function isValidPublicArtSrc(val) {
+      if (typeof val !== "string" || !val.trim()) return false;
+      return /^https?:\/\//i.test(val) || /^data:image\//i.test(val);
+    }
+
+    function loadSharedTonucArt() {
+      try {
+        const raw = localStorage.getItem(SHARED_TONUC_ART_STORAGE_KEY);
+        if (raw && isValidPublicArtSrc(raw)) return raw;
+      } catch (_) {}
+      return "";
+    }
+
+    function saveSharedTonucArt(src) {
+      if (!isValidPublicArtSrc(src)) return;
+      try {
+        localStorage.setItem(SHARED_TONUC_ART_STORAGE_KEY, src);
+      } catch (_) {}
+    }
+
+    let sharedTonucArtSrc = loadSharedTonucArt();
+
+    function applySharedTonucImages(src) {
+      if (!isValidPublicArtSrc(src)) return;
+      sharedTonucArtSrc = src;
+      saveSharedTonucArt(src);
+      tonucTopThumbEl.src = src;
+      tonucCirclePhotoEl.src = src;
+      walletIconPhotoEl.src = src;
+      withdrawBadgePhotoEl.src = src;
+    }
+
+    function publishSharedTonucArt(src) {
+      if (!isValidPublicArtSrc(src) || src.length > 850000) return;
+      try {
+        fetch(SHARED_TONUC_PUB_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          body: JSON.stringify({ type: "tonuc_art", photo: src, ts: Date.now() })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function pollSharedTonucArt() {
+      fetch(SHARED_TONUC_JSON_URL, { cache: "no-store" })
+        .then((res) => (res.ok ? res.text() : ""))
+        .then((text) => {
+          if (!text) return;
+          const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          for (let i = lines.length - 1; i >= 0; i--) {
+            try {
+              const outer = JSON.parse(lines[i]);
+              const rawMsg = outer && typeof outer.message === "string" ? outer.message : lines[i];
+              const parsed = JSON.parse(rawMsg);
+              if (parsed && parsed.type === "tonuc_art" && isValidPublicArtSrc(parsed.photo)) {
+                applySharedTonucImages(parsed.photo);
+                break;
+              }
+            } catch (_) {}
+          }
+        })
+        .catch(() => {});
+    }
+
+    function connectSharedTonucArtStream() {
+      pollSharedTonucArt();
+      setInterval(pollSharedTonucArt, 4000);
+      if (typeof EventSource === "undefined") return;
+      try {
+        const es = new EventSource(SHARED_TONUC_SSE_URL);
+        es.onmessage = (event) => {
+          if (!event || !event.data) return;
+          try {
+            const outer = JSON.parse(event.data);
+            const rawMsg = outer && typeof outer.message === "string" ? outer.message : event.data;
+            const parsed = JSON.parse(rawMsg);
+            if (parsed && parsed.type === "tonuc_art" && isValidPublicArtSrc(parsed.photo)) {
+              applySharedTonucImages(parsed.photo);
+            }
+          } catch (_) {}
+        };
+      } catch (_) {}
+    }
 
     function loadUcMicroUnits() {
       try {
@@ -1537,6 +1629,7 @@
       return defaultAvatarSvg;
     }
 
+    // SHAXSIY LICHKA RASMI FAQAT PROFILE BO'LIMIDA; TONUC UC RASMLARI HAMMAGA UMUMIY KO'RINADI
     function syncTelegramProfile() {
       const u = getCurrentTelegramUser();
       const saved = loadSavedProfile();
@@ -1547,42 +1640,37 @@
       const isPrem = u ? Boolean(u.is_premium) : Boolean(saved && saved.isPremium);
 
       const resolvedName = liveName || (saved && saved.name) || "User";
-      const resolvedPhoto = livePhoto
+      const resolvedPersonalPhoto = livePhoto
         ? (livePhoto.includes("?") ? `${livePhoto}&t=${Date.now()}` : `${livePhoto}?t=${Date.now()}`)
         : (saved && saved.photo) || defaultAvatarSvg;
 
       try {
         localStorage.setItem(
           PROFILE_STORAGE_KEY,
-          JSON.stringify({ userId, name: resolvedName, photo: resolvedPhoto, isPremium: isPrem })
+          JSON.stringify({ userId, name: resolvedName, photo: resolvedPersonalPhoto, isPremium: isPrem })
         );
       } catch (_) {}
 
       profileNameEl.textContent = resolvedName;
       profilePhotoEl.alt = resolvedName;
-      if (profilePhotoEl.getAttribute("src") !== resolvedPhoto) {
-        profilePhotoEl.src = resolvedPhoto;
+      if (profilePhotoEl.getAttribute("src") !== resolvedPersonalPhoto) {
+        profilePhotoEl.src = resolvedPersonalPhoto;
       }
 
       tonucCircleNameEl.textContent = resolvedName;
       tonucCirclePhotoEl.alt = resolvedName;
-      if (tonucCirclePhotoEl.getAttribute("src") !== resolvedPhoto) {
-        tonucCirclePhotoEl.src = resolvedPhoto;
-      }
-
       tonucTopThumbEl.alt = resolvedName;
-      if (tonucTopThumbEl.getAttribute("src") !== resolvedPhoto) {
-        tonucTopThumbEl.src = resolvedPhoto;
-      }
-
       walletIconPhotoEl.alt = resolvedName;
-      if (walletIconPhotoEl.getAttribute("src") !== resolvedPhoto) {
-        walletIconPhotoEl.src = resolvedPhoto;
-      }
-
       withdrawBadgePhotoEl.alt = resolvedName;
-      if (withdrawBadgePhotoEl.getAttribute("src") !== resolvedPhoto) {
-        withdrawBadgePhotoEl.src = resolvedPhoto;
+
+      const currentTonucArt = sharedTonucArtSrc || loadSharedTonucArt();
+      if (isValidPublicArtSrc(currentTonucArt)) {
+        applySharedTonucImages(currentTonucArt);
+      } else {
+        const curBtnImg = tonucCirclePhotoEl.getAttribute("src") || "";
+        if (curBtnImg && curBtnImg !== "{photo}" && curBtnImg !== resolvedPersonalPhoto) {
+          applySharedTonucImages(curBtnImg);
+        }
       }
 
       profileBadgeSlot.innerHTML = "";
@@ -1593,6 +1681,12 @@
     tonucDarenCircleBtn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
+
+      const currentArt = tonucCirclePhotoEl.getAttribute("src");
+      if (isValidPublicArtSrc(currentArt) && currentArt !== "{photo}") {
+        applySharedTonucImages(currentArt);
+        publishSharedTonucArt(currentArt);
+      }
 
       currentUcMicro += UC_STEP_MICRO;
       saveUcMicroUnits(currentUcMicro);
@@ -1611,9 +1705,13 @@
     });
 
     syncTelegramProfile();
+    connectSharedTonucArtStream();
     window.addEventListener("focus", syncTelegramProfile);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncTelegramProfile();
+      if (!document.hidden) {
+        syncTelegramProfile();
+        pollSharedTonucArt();
+      }
     });
     if (tg && typeof tg.onEvent === "function") {
       tg.onEvent("viewportChanged", syncTelegramProfile);
@@ -1649,15 +1747,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v10";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v10";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v11";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v11";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v10")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v11")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -2389,6 +2487,11 @@
       } else if (e.key === TONUC_UC_STORAGE_KEY) {
         currentUcMicro = loadUcMicroUnits();
         refreshAllUcDisplays();
+      } else if (e.key === SHARED_TONUC_ART_STORAGE_KEY) {
+        const nextArt = loadSharedTonucArt();
+        if (isValidPublicArtSrc(nextArt)) {
+          applySharedTonucImages(nextArt);
+        }
       }
     });
 
