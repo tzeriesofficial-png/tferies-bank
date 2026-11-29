@@ -79,6 +79,77 @@
       display: block;
     }
 
+    /* PROFILE BO'LIMI */
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 16px;
+      border-radius: 22px;
+      background: rgba(68, 68, 68, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .profile-avatar-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(50, 50, 50, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+    }
+
+    .profile-name-text {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .premium-verified-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: block;
+      transform-origin: center;
+      animation: verifiedMotion 2.2s ease-in-out infinite;
+    }
+
+    @keyframes verifiedMotion {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      25% {
+        transform: scale(1.14) rotate(-8deg);
+      }
+      50% {
+        transform: scale(1.06) rotate(7deg);
+      }
+      75% {
+        transform: scale(1.12) rotate(-4deg);
+      }
+    }
+
     /* CHAT BO'LIMI */
     #view-chat {
       display: none;
@@ -318,7 +389,40 @@
       </div>
     </section>
 
-    <section class="page-view" id="view-profile"></section>
+    <!-- Profile bo'limi -->
+    <section class="page-view" id="view-profile">
+      <div class="profile-box">
+        <div class="profile-avatar-wrap">
+          <img class="profile-avatar-img" id="profilePhoto" src="{photo}" alt="{name}" />
+        </div>
+        <div class="profile-name-row">
+          <span class="profile-name-text" id="profileName">{name}</span>
+          <svg class="premium-verified-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="premiumBadgeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
+              fill="url(#premiumBadgeGrad)"
+              stroke="#ffffff"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M8.3 12.3L10.8 14.8L15.9 9.6"
+              stroke="#ffffff"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
 
     <!-- Pastki 5 ta ikonka -->
     <nav class="bottom-dock">
@@ -382,6 +486,49 @@
     const senderName =
       (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "") ||
       "User";
+
+    const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
+    const profileNameEl = document.getElementById("profileName");
+    const profilePhotoEl = document.getElementById("profilePhoto");
+
+    const defaultAvatarSvg =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#4f4f4f"/>
+          <circle cx="60" cy="44" r="20" fill="#ffffff"/>
+          <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
+        </svg>`
+      );
+
+    function syncTelegramProfile() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        saved = raw ? JSON.parse(raw) : null;
+      } catch (_) {}
+
+      const liveName = tgUser
+        ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
+        : "";
+      const livePhoto = tgUser && tgUser.photo_url ? tgUser.photo_url : "";
+
+      const resolvedName = liveName || (saved && saved.name) || "User";
+      const resolvedPhoto = livePhoto || (saved && saved.photo) || defaultAvatarSvg;
+
+      try {
+        localStorage.setItem(
+          PROFILE_STORAGE_KEY,
+          JSON.stringify({ name: resolvedName, photo: resolvedPhoto })
+        );
+      } catch (_) {}
+
+      profileNameEl.textContent = resolvedName;
+      profilePhotoEl.alt = resolvedName;
+      profilePhotoEl.src = resolvedPhoto;
+    }
+
+    syncTelegramProfile();
 
     const dockButtons = document.querySelectorAll(".dock-btn");
     const pageViews = document.querySelectorAll(".page-view");
