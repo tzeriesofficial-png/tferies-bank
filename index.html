@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MERGE CORE</title>
+  <title>TAPCAT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -59,7 +59,7 @@
       }
     }
 
-    /* ASOSIY O'YIN QISMI (O'ZGARMAS) */
+    /* ASOSIY O'YIN QISMI */
     .app {
       width: 100%;
       height: 100dvh;
@@ -101,6 +101,17 @@
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
+    }
+
+    .tab-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .tab-panel.active {
+      display: flex;
     }
 
     .game-zone {
@@ -209,31 +220,127 @@
       min-height: 16px;
     }
 
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+    .boost-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .boost-card {
       background: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 6px;
+      border: 1.5px solid rgba(178, 164, 245, 0.35);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.7);
-      border-radius: 14px;
-      padding: 10px 4px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      background: #262632;
+    .boost-title {
+      font-size: 15px;
+      font-weight: 900;
       color: #ffffff;
+    }
+
+    .boost-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 3px;
+    }
+
+    .boost-buy-btn {
+      border: none;
+      background: #f79c38;
+      color: #2a1868;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .boost-buy-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* PASTKI PANEL: FAQAT 2 TA RANGLI IKONKA (tapcat va boost) */
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #14141c;
+      border: 1.5px solid rgba(178, 164, 245, 0.42);
+      border-radius: 24px;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .dock-item {
+      border: 1.5px solid transparent;
+      background: #1b1b26;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dock-item:active {
+      transform: scale(0.95);
+    }
+
+    .dock-item.active {
+      background: #252238;
+      border-color: #b2a4f5;
+      box-shadow: 0 6px 18px rgba(178, 164, 245, 0.25);
+    }
+
+    .dock-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #b2a4f5;
+      border: 2.5px solid #2a1868;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .dock-item.active .dock-icon-wrap {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .dock-icon-svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .dock-label {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: lowercase;
+      line-height: 1;
+    }
+
+    .dock-item[data-tab="tapcat"] .dock-label {
+      color: #f79c38;
+    }
+
+    .dock-item[data-tab="boost"] .dock-label {
+      color: #ffd166;
     }
   </style>
 </head>
@@ -242,7 +349,7 @@
   <div class="splash-screen" id="splash">
     <svg class="cat-gamepad-splash" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <clipPath id="padClip">
+        <clipPath id="padClipSplash">
           <path d="M88 86
                    C74 62 78 32 94 26
                    C108 21 124 44 134 68
@@ -270,18 +377,16 @@
       <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
             fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
 
-      <!-- Geympadning ichki ranglari (chap/o'rta zarg'aldoq, o'ng qismi oq) -->
-      <g clip-path="url(#padClip)">
+      <!-- Geympad ichki ranglari -->
+      <g clip-path="url(#padClipSplash)">
         <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
-        <!-- O'ng quloq va o'ng tomon oq bo'lagi -->
         <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
               fill="#ffffff" />
-        <!-- Pastki soya chizig'i -->
         <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
               fill="#e37c1e" />
       </g>
 
-      <!-- Geympad tashqi qalin to'q binafsha konturi -->
+      <!-- Geympad tashqi kontur -->
       <path d="M88 86
                C74 62 78 32 94 26
                C108 21 124 44 134 68
@@ -297,37 +402,34 @@
                C40 142 56 102 88 86 Z"
             fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
 
-      <!-- Chap va o'ng quloq ichki chiziqlari -->
+      <!-- Quloq ichki chiziqlari -->
       <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
             fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
       <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
             fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
 
-      <!-- Mushuk qoshlari, ko'zlari, burni va og'zi -->
+      <!-- Qosh, ko'z, burun va og'iz -->
       <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
       <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
 
-      <!-- Chap ko'z -->
       <ellipse cx="144" cy="112" rx="13" ry="16" fill="#2a1868" />
       <circle cx="148" cy="105" r="4.5" fill="#ffffff" />
 
-      <!-- O'ng ko'z -->
       <ellipse cx="216" cy="112" rx="13" ry="16" fill="#2a1868" />
       <circle cx="220" cy="105" r="4.5" fill="#ffffff" />
 
-      <!-- Burun va mushukcha "w" og'zi -->
       <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
       <path d="M180 127 V133
                M164 132 C164 139 175 140 180 133
                C185 140 196 139 196 132"
             stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
 
-      <!-- Chap D-pad (plyus tugmasi) -->
+      <!-- Chap D-pad -->
       <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
             fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
       <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
 
-      <!-- Ikkita kulrang analog stik -->
+      <!-- Analog stiklar -->
       <g>
         <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
         <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
@@ -337,7 +439,7 @@
         <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
       </g>
 
-      <!-- O'ng tomondagi 4 ta rangli tugma (yuqori qizil, chap ko'k, o'ng sariq, pastki yashil) -->
+      <!-- 4 ta rangli tugma -->
       <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
       <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
       <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
@@ -358,22 +460,144 @@
       </div>
     </div>
 
-    <div class="game-zone">
-      <div class="board" id="board"></div>
+    <!-- TAPCAT BO'LIMI -->
+    <section class="tab-panel active" id="panel-tapcat">
+      <div class="game-zone">
+        <div class="board" id="board"></div>
 
-      <div class="controls-row">
-        <button type="button" class="action-btn primary" id="spawnBtn">+ Yangi Blok (10)</button>
-        <button type="button" class="action-btn" id="autoMergeBtn">Auto Birlashtirish</button>
+        <div class="controls-row">
+          <button type="button" class="action-btn primary" id="spawnBtn">+ Yangi Blok (10)</button>
+          <button type="button" class="action-btn" id="autoMergeBtn">Auto Birlashtirish</button>
+        </div>
+
+        <div class="hint-text" id="hintEl">Bir xil raqamli ikkita blokni ketma-ket bosing</div>
       </div>
+    </section>
 
-      <div class="hint-text" id="hintEl">Bir xil raqamli ikkita blokni ketma-ket bosing</div>
-    </div>
+    <!-- BOOST BO'LIMI -->
+    <section class="tab-panel" id="panel-boost">
+      <div class="boost-stage">
+        <div class="boost-card">
+          <div>
+            <div class="boost-title">Turbo Tezlik (x<span id="boostMultLabel">1</span>)</div>
+            <div class="boost-sub">Sekundiga tushadigan daromadni oshiradi</div>
+          </div>
+          <button type="button" class="boost-buy-btn" id="boostBuyBtn">100</button>
+        </div>
+        <div class="hint-text" id="boostHintEl">Tezlikni oshirish uchun balansni yigʻing</div>
+      </div>
+    </section>
 
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active">Oʻyin</button>
-      <button type="button" class="nav-btn" id="boostQuickBtn">Tezlik +1</button>
-      <button type="button" class="nav-btn" id="maxLvBtn">Max: L1</button>
-      <button type="button" class="nav-btn" id="resetBtn">Nolga</button>
+    <!-- PASTKI 2 TA IKONKA: tapcat va boost -->
+    <nav class="bottom-dock">
+      <button type="button" class="dock-item active" data-tab="tapcat">
+        <span class="dock-icon-wrap">
+          <svg class="dock-icon-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="padClipDock">
+                <path d="M88 86
+                         C74 62 78 32 94 26
+                         C108 21 124 44 134 68
+                         C152 62 208 62 226 68
+                         C236 44 252 21 266 26
+                         C282 32 286 62 272 86
+                         C304 102 320 142 316 188
+                         C312 228 286 244 260 236
+                         C238 228 224 202 204 198
+                         L156 198
+                         C136 202 122 228 100 236
+                         C74 244 48 228 44 188
+                         C40 142 56 102 88 86 Z" />
+              </clipPath>
+            </defs>
+
+            <path d="M168 192
+                     C162 228 164 262 184 278
+                     C204 294 236 286 246 264
+                     L234 256
+                     C226 270 206 274 192 262
+                     C180 250 180 222 185 194 Z"
+                  fill="#f79c38" stroke="#2a1868" stroke-width="10" stroke-linejoin="round" />
+            <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
+                  fill="#ffffff" stroke="#2a1868" stroke-width="9" stroke-linejoin="round" />
+
+            <g clip-path="url(#padClipDock)">
+              <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
+              <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
+                    fill="#ffffff" />
+              <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
+                    fill="#e37c1e" />
+            </g>
+
+            <path d="M88 86
+                     C74 62 78 32 94 26
+                     C108 21 124 44 134 68
+                     C152 62 208 62 226 68
+                     C236 44 252 21 266 26
+                     C282 32 286 62 272 86
+                     C304 102 320 142 316 188
+                     C312 228 286 244 260 236
+                     C238 228 224 202 204 198
+                     L156 198
+                     C136 202 122 228 100 236
+                     C74 244 48 228 44 188
+                     C40 142 56 102 88 86 Z"
+                  fill="none" stroke="#2a1868" stroke-width="10.5" stroke-linejoin="round" />
+
+            <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
+                  fill="#f79c38" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
+            <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
+                  fill="#ffffff" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
+
+            <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="7.5" stroke-linecap="round" />
+
+            <ellipse cx="144" cy="112" rx="14" ry="17" fill="#2a1868" />
+            <circle cx="148" cy="105" r="5" fill="#ffffff" />
+
+            <ellipse cx="216" cy="112" rx="14" ry="17" fill="#2a1868" />
+            <circle cx="220" cy="105" r="5" fill="#ffffff" />
+
+            <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M180 127 V133
+                     M164 132 C164 139 175 140 180 133
+                     C185 140 196 139 196 132"
+                  stroke="#2a1868" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
+                  fill="#cbd2e1" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
+            <circle cx="108" cy="136" r="5.5" fill="#9aa5be" stroke="#2a1868" stroke-width="4" />
+
+            <circle cx="136" cy="171" r="18" fill="#9aa5be" stroke="#2a1868" stroke-width="8" />
+            <circle cx="134" cy="167" r="12" fill="#cbd2e1" stroke="#2a1868" stroke-width="5" />
+
+            <circle cx="216" cy="171" r="18" fill="#9aa5be" stroke="#2a1868" stroke-width="8" />
+            <circle cx="214" cy="167" r="12" fill="#cbd2e1" stroke="#2a1868" stroke-width="5" />
+
+            <circle cx="256" cy="113" r="12.5" fill="#ef476f" stroke="#2a1868" stroke-width="7" />
+            <circle cx="235" cy="134" r="12.5" fill="#4ea8de" stroke="#2a1868" stroke-width="7" />
+            <circle cx="277" cy="134" r="12.5" fill="#ffd166" stroke="#2a1868" stroke-width="7" />
+            <circle cx="256" cy="155" r="12.5" fill="#52b788" stroke="#2a1868" stroke-width="7" />
+          </svg>
+        </span>
+        <span class="dock-label">tapcat</span>
+      </button>
+
+      <button type="button" class="dock-item" data-tab="boost">
+        <span class="dock-icon-wrap">
+          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="52" fill="#f79c38" stroke="#2a1868" stroke-width="8" />
+            <circle cx="33" cy="34" r="6.5" fill="#ffd166" stroke="#2a1868" stroke-width="4.5" />
+            <circle cx="88" cy="36" r="5.5" fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" />
+            <circle cx="85" cy="84" r="6" fill="#52b788" stroke="#2a1868" stroke-width="4.5" />
+            <path d="M68 24 L35 65 H58 L52 96 L85 55 H62 L68 24 Z"
+                  fill="#ffd166" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
+            <path d="M66 34 L46 60 H62 L58 84 L74 60 H60 L66 34 Z"
+                  fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="dock-label">boost</span>
+      </button>
     </nav>
   </div>
 
@@ -393,7 +617,7 @@
       }
     }, 1800);
 
-    const STORAGE_KEY = "merge_core_v1_state";
+    const STORAGE_KEY = "tapcat_core_v1_state";
     const GRID_SIZE = 16;
 
     let state = {
@@ -435,14 +659,6 @@
         }
       }
       return sum * state.boostMult;
-    }
-
-    function getMaxLevel() {
-      let max = 1;
-      for (const item of state.grid) {
-        if (item && item.lv > max) max = item.lv;
-      }
-      return max;
     }
 
     function spawnUnit() {
@@ -542,7 +758,8 @@
       document.getElementById("balanceEl").textContent = Math.floor(state.balance).toLocaleString("en-US");
       document.getElementById("incomeEl").textContent = `+${calcIncomePerSec()}/s`;
       document.getElementById("spawnBtn").textContent = `+ Yangi Blok (${state.spawnCost})`;
-      document.getElementById("maxLvBtn").textContent = `Max: L${getMaxLevel()}`;
+      document.getElementById("boostMultLabel").textContent = String(state.boostMult);
+      document.getElementById("boostBuyBtn").textContent = String(state.boostMult * 100);
 
       const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
@@ -555,7 +772,7 @@
           if (selectedIndex === i) cell.classList.add("selected");
           cell.innerHTML = `
             <span class="unit-lv">L${state.grid[i].lv}</span>
-            <span class="unit-tag">CORE</span>
+            <span class="unit-tag">CAT</span>
           `;
         }
         cell.addEventListener("click", () => handleCellClick(i));
@@ -563,32 +780,30 @@
       }
     }
 
+    document.querySelectorAll(".dock-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".dock-item").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${tab}`);
+        });
+      });
+    });
+
     document.getElementById("spawnBtn").addEventListener("click", spawnUnit);
     document.getElementById("autoMergeBtn").addEventListener("click", autoMergeOnce);
-    document.getElementById("boostQuickBtn").addEventListener("click", () => {
+    document.getElementById("boostBuyBtn").addEventListener("click", () => {
       const cost = state.boostMult * 100;
       if (state.balance >= cost) {
         state.balance -= cost;
         state.boostMult += 1;
-        document.getElementById("hintEl").textContent = `Tezlik oshdi! Koʻpaytma: x${state.boostMult}`;
+        document.getElementById("boostHintEl").textContent = `Tezlik oshdi: x${state.boostMult}`;
         saveState();
         render();
       } else {
-        document.getElementById("hintEl").textContent = `Tezlik uchun ${cost} balans kerak`;
+        document.getElementById("boostHintEl").textContent = `Kerakli balans: ${cost}`;
       }
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state = {
-        balance: 50,
-        grid: [{ lv: 1 }, { lv: 1 }, ...Array(GRID_SIZE - 2).fill(null)],
-        boostMult: 1,
-        spawnCost: 10
-      };
-      selectedIndex = null;
-      saveState();
-      render();
-      document.getElementById("hintEl").textContent = "Oʻyin yangidan boshlandi";
     });
 
     setInterval(() => {
