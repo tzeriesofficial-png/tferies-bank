@@ -482,11 +482,6 @@
       document.getElementById("splash").classList.add("hide");
     }, 1800);
 
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    const senderName =
-      (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "") ||
-      "User";
-
     const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
     const profileNameEl = document.getElementById("profileName");
     const profilePhotoEl = document.getElementById("profilePhoto");
@@ -501,34 +496,62 @@
         </svg>`
       );
 
+    function getCurrentTelegramUser() {
+      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    }
+
+    function getSenderName() {
+      const u = getCurrentTelegramUser();
+      const full = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
+      if (full) return full;
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        const saved = raw ? JSON.parse(raw) : null;
+        if (saved && saved.name) return saved.name;
+      } catch (_) {}
+      return "User";
+    }
+
     function syncTelegramProfile() {
+      const u = getCurrentTelegramUser();
       let saved = null;
       try {
         const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
         saved = raw ? JSON.parse(raw) : null;
       } catch (_) {}
 
-      const liveName = tgUser
-        ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
-        : "";
-      const livePhoto = tgUser && tgUser.photo_url ? tgUser.photo_url : "";
+      const liveName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
+      const livePhoto = u && u.photo_url ? u.photo_url : "";
+      const userId = u && u.id ? String(u.id) : (saved && saved.userId) || "";
 
       const resolvedName = liveName || (saved && saved.name) || "User";
-      const resolvedPhoto = livePhoto || (saved && saved.photo) || defaultAvatarSvg;
+      const resolvedPhoto = livePhoto
+        ? (livePhoto.includes("?") ? `${livePhoto}&t=${Date.now()}` : `${livePhoto}?t=${Date.now()}`)
+        : (saved && saved.photo) || defaultAvatarSvg;
 
       try {
         localStorage.setItem(
           PROFILE_STORAGE_KEY,
-          JSON.stringify({ name: resolvedName, photo: resolvedPhoto })
+          JSON.stringify({ userId, name: resolvedName, photo: resolvedPhoto })
         );
       } catch (_) {}
 
       profileNameEl.textContent = resolvedName;
       profilePhotoEl.alt = resolvedName;
-      profilePhotoEl.src = resolvedPhoto;
+      if (profilePhotoEl.getAttribute("src") !== resolvedPhoto) {
+        profilePhotoEl.src = resolvedPhoto;
+      }
     }
 
     syncTelegramProfile();
+    window.addEventListener("focus", syncTelegramProfile);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncTelegramProfile();
+    });
+    if (tg && typeof tg.onEvent === "function") {
+      tg.onEvent("viewportChanged", syncTelegramProfile);
+      tg.onEvent("themeChanged", syncTelegramProfile);
+    }
 
     const dockButtons = document.querySelectorAll(".dock-btn");
     const pageViews = document.querySelectorAll(".page-view");
@@ -541,10 +564,18 @@
         pageViews.forEach((view) => {
           view.classList.toggle("active", view.id === targetId);
         });
+        if (targetId === "view-profile") {
+          syncTelegramProfile();
+        }
       });
     });
 
+    // REAL VAQT CHAT (BOSHQA QURILMALAR BILAN NTFY REAL-TIME + LOCAL / BROADCASTCHANNEL)
     const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v1";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v1";
+    const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
+    const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
+
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
         ? new BroadcastChannel("pubg_mobile_global_chat_channel")
@@ -559,11 +590,13 @@
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
+    let seenMessageIds = new Set();
 
     function loadMessages() {
       try {
         const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
       } catch (_) {
         return [];
       }
@@ -571,18 +604,59 @@
 
     function saveMessages(list) {
       try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list.slice(-120)));
       } catch (_) {}
-      if (chatChannel) {
-        chatChannel.postMessage({ type: "chat_sync" });
+    }
+
+    function integrateIncomingMessage(msgObj, broadcastRemote) {
+      if (!msgObj || !msgObj.id) return;
+      if (seenMessageIds.has(msgObj.id)) return;
+      seenMessageIds.add(msgObj.id);
+
+      const currentList = loadMessages();
+      if (!currentList.some((item) => item.id === msgObj.id)) {
+        currentList.push(msgObj);
+        saveMessages(currentList);
+      }
+
+      renderMessages();
+
+      if (broadcastRemote) {
+        if (chatChannel) {
+          chatChannel.postMessage({ type: "new_msg", payload: msgObj });
+        }
+        publishRealtimeMessage(msgObj);
       }
     }
 
-    function appendMessage(msgObj) {
-      const list = loadMessages();
-      list.push(msgObj);
-      saveMessages(list.slice(-120));
-      renderMessages();
+    function publishRealtimeMessage(msgObj) {
+      try {
+        const encoded = JSON.stringify(msgObj);
+        if (encoded.length > 350000) return;
+        fetch(REALTIME_PUB_URL, {
+          method: "POST",
+          body: encoded
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function connectRealtimeStream() {
+      if (typeof EventSource === "undefined") return;
+      try {
+        const es = new EventSource(REALTIME_SSE_URL);
+        es.onmessage = (event) => {
+          if (!event || !event.data) return;
+          try {
+            const outer = JSON.parse(event.data);
+            if (outer.event && outer.event !== "message") return;
+            const rawInner = typeof outer.message === "string" ? outer.message : event.data;
+            const parsedMsg = JSON.parse(rawInner);
+            if (parsedMsg && parsedMsg.id && (parsedMsg.type === "text" || parsedMsg.type === "voice")) {
+              integrateIncomingMessage(parsedMsg, false);
+            }
+          } catch (_) {}
+        };
+      } catch (_) {}
     }
 
     function escapeHtml(str) {
@@ -614,6 +688,10 @@
 
     function renderMessages() {
       const messages = loadMessages();
+      messages.forEach((m) => {
+        if (m && m.id) seenMessageIds.add(m.id);
+      });
+
       chatFeed.innerHTML = "";
 
       messages.forEach((m) => {
@@ -654,13 +732,15 @@
       e.preventDefault();
       const text = chatTextInput.value.trim();
       if (!text) return;
-      appendMessage({
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+
+      const msgObj = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: "text",
-        sender: senderName,
+        sender: getSenderName(),
         text
-      });
+      };
       chatTextInput.value = "";
+      integrateIncomingMessage(msgObj, true);
     });
 
     async function startVoiceRecording() {
@@ -689,13 +769,14 @@
           const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
           const reader = new FileReader();
           reader.onload = () => {
-            appendMessage({
-              id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            const msgObj = {
+              id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
               type: "voice",
-              sender: senderName,
+              sender: getSenderName(),
               audioData: String(reader.result || ""),
               duration: durationLabel
-            });
+            };
+            integrateIncomingMessage(msgObj, true);
           };
           reader.readAsDataURL(blob);
         };
@@ -726,7 +807,13 @@
     });
 
     if (chatChannel) {
-      chatChannel.onmessage = () => renderMessages();
+      chatChannel.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === "new_msg" && ev.data.payload) {
+          integrateIncomingMessage(ev.data.payload, false);
+        } else {
+          renderMessages();
+        }
+      };
     }
 
     window.addEventListener("storage", (e) => {
@@ -736,6 +823,7 @@
     });
 
     renderMessages();
+    connectRealtimeStream();
   </script>
 </body>
 </html>
