@@ -79,7 +79,7 @@
       display: block;
     }
 
-    /* TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM + TEPADA RASM IKONKA */
+    /* TONUC BO'LIMI: OQ DUMOLOQ CHIZIQSIZ RASM + TEPADA RASM IKONKA */
     #view-tonuc.active {
       display: flex;
       flex-direction: column;
@@ -113,7 +113,7 @@
       height: 24px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #ffffff;
+      border: none;
       display: block;
       flex-shrink: 0;
     }
@@ -122,7 +122,7 @@
       width: 188px;
       height: 188px;
       border-radius: 50%;
-      border: 3px solid #ffffff;
+      border: none;
       background: #141418;
       padding: 0;
       overflow: hidden;
@@ -138,7 +138,7 @@
     .tonuc-circle-btn:active,
     .tonuc-circle-btn.tap-pulse {
       transform: scale(0.94);
-      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14);
     }
 
     .tonuc-circle-img {
@@ -211,13 +211,13 @@
       }
     }
 
-    /* PROFILE BO'LIMI: FAQAT RASM VA NIKI + OQ QIMIRLOVCHI SVG GALOCHKA */
+    /* PROFILE BO'LIMI */
     .profile-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
-      padding: 28px 18px;
+      padding: 24px 18px;
       border-radius: 24px;
       background: #141418;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -256,6 +256,194 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .wallet-trigger-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #1b1b22;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+
+    .wallet-trigger-btn:active {
+      transform: scale(0.97);
+      background: #25252f;
+    }
+
+    .wallet-icon-img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .wallet-balance-panel {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #111116;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .wallet-balance-panel.open {
+      display: flex;
+    }
+
+    .wallet-tap-readout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 0;
+    }
+
+    .wallet-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .wallet-sub-btn {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: #1d1d26;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wallet-sub-btn.active {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    .withdraw-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .withdraw-box.open {
+      display: flex;
+    }
+
+    .withdraw-input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: #191920;
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .withdraw-input::placeholder {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .withdraw-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: #191920;
+      border-radius: 13px;
+      padding: 4px 10px 4px 12px;
+    }
+
+    .withdraw-amount-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 0;
+      outline: none;
+    }
+
+    .withdraw-amount-input::placeholder {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .withdraw-badge-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .withdraw-min-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .withdraw-submit-btn {
+      width: 100%;
+      border: none;
+      background: #ffffff;
+      color: #09090b;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .withdraw-status-msg {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      min-height: 16px;
+    }
+
+    .transfer-info-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #191920;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .transfer-info-box.open {
+      display: block;
     }
 
     /* CHAT BO'LIMI: COMPOSER PASTKI PANEL CHIZIG'IDAN SAL BALANDROQDA */
@@ -947,7 +1135,7 @@
       </div>
     </section>
 
-    <!-- Profile bo'limi: faqat rasm va niki + oq qimirlovchi svg galochka -->
+    <!-- Profile bo'limi -->
     <section class="page-view" id="view-profile">
       <div class="profile-box">
         <div class="profile-avatar-wrap">
@@ -956,6 +1144,48 @@
         <div class="profile-name-row">
           <span class="profile-name-text" id="profileName">{name}</span>
           <span id="profileBadgeSlot"></span>
+        </div>
+
+        <button type="button" class="wallet-trigger-btn" id="walletTriggerBtn">
+          <img class="wallet-icon-img" id="walletIconPhoto" src="{photo}" alt="{name}" />
+          <span>wallet</span>
+        </button>
+
+        <div class="wallet-balance-panel" id="walletBalancePanel">
+          <div class="wallet-tap-readout" id="walletTapReadout">0.00000</div>
+
+          <div class="wallet-actions-row">
+            <button type="button" class="wallet-sub-btn" id="walletWithdrawBtn">yechish</button>
+            <button type="button" class="wallet-sub-btn" id="walletTransferBtn">oʻtqazish</button>
+          </div>
+
+          <div class="withdraw-box" id="withdrawBox">
+            <input
+              type="text"
+              class="withdraw-input"
+              id="withdrawIdInput"
+              maxlength="40"
+              placeholder="ID: kiriting"
+            />
+            <div class="withdraw-amount-row">
+              <input
+                type="number"
+                class="withdraw-amount-input"
+                id="withdrawAmountInput"
+                min="60"
+                step="any"
+                placeholder="Miqdor..."
+              />
+              <img class="withdraw-badge-img" id="withdrawBadgePhoto" src="{photo}" alt="{name}" />
+              <span class="withdraw-min-label">minimal 60 uc</span>
+            </div>
+            <button type="button" class="withdraw-submit-btn" id="withdrawSubmitBtn">Yechish</button>
+            <div class="withdraw-status-msg" id="withdrawStatusMsg"></div>
+          </div>
+
+          <div class="transfer-info-box" id="transferInfoBox">
+            oʻtqazish boʻlimi
+          </div>
         </div>
       </div>
     </section>
@@ -1086,6 +1316,20 @@
     const tonucUcValueEl = document.getElementById("tonucUcValue");
     const tonucTopThumbEl = document.getElementById("tonucTopThumb");
 
+    const walletTriggerBtn = document.getElementById("walletTriggerBtn");
+    const walletIconPhotoEl = document.getElementById("walletIconPhoto");
+    const walletBalancePanel = document.getElementById("walletBalancePanel");
+    const walletTapReadoutEl = document.getElementById("walletTapReadout");
+    const walletWithdrawBtn = document.getElementById("walletWithdrawBtn");
+    const walletTransferBtn = document.getElementById("walletTransferBtn");
+    const withdrawBox = document.getElementById("withdrawBox");
+    const withdrawIdInput = document.getElementById("withdrawIdInput");
+    const withdrawAmountInput = document.getElementById("withdrawAmountInput");
+    const withdrawBadgePhotoEl = document.getElementById("withdrawBadgePhoto");
+    const withdrawSubmitBtn = document.getElementById("withdrawSubmitBtn");
+    const withdrawStatusMsg = document.getElementById("withdrawStatusMsg");
+    const transferInfoBox = document.getElementById("transferInfoBox");
+
     const premiumGateNotice = document.getElementById("premiumGateNotice");
     const premiumGateText = document.getElementById("premiumGateText");
     const premiumStickerLeftSlot = document.getElementById("premiumStickerLeftSlot");
@@ -1125,8 +1369,61 @@
       return `${whole}.${frac}`;
     }
 
+    function refreshAllUcDisplays() {
+      const formatted = formatUcNumberFromMicro(currentUcMicro);
+      tonucUcValueEl.textContent = formatted;
+      walletTapReadoutEl.textContent = formatted;
+    }
+
     let currentUcMicro = loadUcMicroUnits();
-    tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
+    refreshAllUcDisplays();
+
+    walletTriggerBtn.addEventListener("click", () => {
+      refreshAllUcDisplays();
+      walletBalancePanel.classList.toggle("open");
+    });
+
+    walletWithdrawBtn.addEventListener("click", () => {
+      walletWithdrawBtn.classList.add("active");
+      walletTransferBtn.classList.remove("active");
+      withdrawBox.classList.add("open");
+      transferInfoBox.classList.remove("open");
+      withdrawStatusMsg.textContent = "";
+    });
+
+    walletTransferBtn.addEventListener("click", () => {
+      walletTransferBtn.classList.add("active");
+      walletWithdrawBtn.classList.remove("active");
+      transferInfoBox.classList.add("open");
+      withdrawBox.classList.remove("open");
+    });
+
+    withdrawSubmitBtn.addEventListener("click", () => {
+      const playerId = withdrawIdInput.value.trim();
+      const amountVal = parseFloat(withdrawAmountInput.value);
+
+      if (!playerId) {
+        withdrawStatusMsg.textContent = "ID: kiriting";
+        return;
+      }
+      if (!Number.isFinite(amountVal) || amountVal < 60) {
+        withdrawStatusMsg.textContent = "minimal 60 uc";
+        return;
+      }
+
+      const requiredMicro = Math.round(amountVal * 100000);
+      if (requiredMicro > currentUcMicro) {
+        withdrawStatusMsg.textContent = "minimal 60 uc";
+        return;
+      }
+
+      currentUcMicro -= requiredMicro;
+      saveUcMicroUnits(currentUcMicro);
+      refreshAllUcDisplays();
+      withdrawIdInput.value = "";
+      withdrawAmountInput.value = "";
+      withdrawStatusMsg.textContent = `ID ${playerId} — ${amountVal} uc`;
+    });
 
     // OQ RANGDAGI QIMIRLOVCHI SVG PREMIUM GALOCHKA
     function createPremiumBadgeSvg() {
@@ -1278,6 +1575,16 @@
         tonucTopThumbEl.src = resolvedPhoto;
       }
 
+      walletIconPhotoEl.alt = resolvedName;
+      if (walletIconPhotoEl.getAttribute("src") !== resolvedPhoto) {
+        walletIconPhotoEl.src = resolvedPhoto;
+      }
+
+      withdrawBadgePhotoEl.alt = resolvedName;
+      if (withdrawBadgePhotoEl.getAttribute("src") !== resolvedPhoto) {
+        withdrawBadgePhotoEl.src = resolvedPhoto;
+      }
+
       profileBadgeSlot.innerHTML = "";
       profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
@@ -1289,7 +1596,7 @@
 
       currentUcMicro += UC_STEP_MICRO;
       saveUcMicroUnits(currentUcMicro);
-      tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
+      refreshAllUcDisplays();
 
       tonucDarenCircleBtn.classList.remove("tap-pulse");
       void tonucDarenCircleBtn.offsetWidth;
@@ -1326,6 +1633,7 @@
         });
         if (targetId === "view-profile" || targetId === "view-tonuc") {
           syncTelegramProfile();
+          refreshAllUcDisplays();
         }
       });
     });
@@ -1341,15 +1649,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v9";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v9";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v10";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v10";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v9")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v10")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -2080,7 +2388,7 @@
         renderMessages();
       } else if (e.key === TONUC_UC_STORAGE_KEY) {
         currentUcMicro = loadUcMicroUnits();
-        tonucUcValueEl.textContent = formatUcNumberFromMicro(currentUcMicro);
+        refreshAllUcDisplays();
       }
     });
 
