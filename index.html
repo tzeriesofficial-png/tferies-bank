@@ -179,7 +179,7 @@
       padding: 9px 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       word-break: break-word;
     }
 
@@ -196,10 +196,17 @@
       line-height: 1.35;
     }
 
+    .voice-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
     .voice-play-btn {
       align-self: flex-start;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(38, 38, 38, 0.82);
+      background: rgba(38, 38, 38, 0.86);
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 12px;
@@ -211,8 +218,21 @@
       cursor: pointer;
     }
 
+    .voice-play-btn.playing {
+      background: #16a34a;
+      border-color: #ffffff;
+    }
+
     .voice-play-btn:active {
       transform: scale(0.96);
+    }
+
+    .voice-player {
+      width: 100%;
+      max-width: 290px;
+      height: 34px;
+      border-radius: 10px;
+      outline: none;
     }
 
     .chat-composer {
@@ -280,6 +300,11 @@
     .chat-mic-btn.recording {
       background: #dc2626;
       border-color: #ffffff;
+    }
+
+    .chat-mic-btn.uploading {
+      opacity: 0.7;
+      pointer-events: none;
     }
 
     /* PASTKI 5 TA IKONKA PANELI */
@@ -570,15 +595,16 @@
       });
     });
 
-    // REAL VAQT CHAT (BOSHQA QURILMALAR BILAN NTFY REAL-TIME + LOCAL / BROADCASTCHANNEL)
+    // FAQAT CHAT BO'LIMIDA REAL VAQT XABAR VA OVOZLI XABAR
     const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v1";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v1";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v2";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
+    const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=5m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v2")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -586,10 +612,12 @@
     const chatTextInput = document.getElementById("chatTextInput");
     const chatMicBtn = document.getElementById("chatMicBtn");
 
-    let currentAudio = null;
+    let currentAudioEl = null;
+    let currentBtnEl = null;
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
+    let isUploadingVoice = false;
     let seenMessageIds = new Set();
 
     function loadMessages() {
@@ -608,8 +636,23 @@
       } catch (_) {}
     }
 
+    function isValidChatMessage(msgObj) {
+      if (!msgObj || !msgObj.id || typeof msgObj.id !== "string") return false;
+      if (msgObj.type === "text" && typeof msgObj.text === "string" && msgObj.text.trim()) {
+        return true;
+      }
+      if (
+        msgObj.type === "voice" &&
+        typeof msgObj.audioUrl === "string" &&
+        /^https?:\/\//i.test(msgObj.audioUrl)
+      ) {
+        return true;
+      }
+      return false;
+    }
+
     function integrateIncomingMessage(msgObj, broadcastRemote) {
-      if (!msgObj || !msgObj.id) return;
+      if (!isValidChatMessage(msgObj)) return;
       if (seenMessageIds.has(msgObj.id)) return;
       seenMessageIds.add(msgObj.id);
 
@@ -631,30 +674,54 @@
 
     function publishRealtimeMessage(msgObj) {
       try {
-        const encoded = JSON.stringify(msgObj);
-        if (encoded.length > 350000) return;
         fetch(REALTIME_PUB_URL, {
           method: "POST",
-          body: encoded
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          body: JSON.stringify(msgObj)
         }).catch(() => {});
       } catch (_) {}
     }
 
+    function parseAndApplyRealtimePayload(rawText) {
+      if (!rawText) return;
+      try {
+        const outer = JSON.parse(rawText);
+        if (outer && outer.event && outer.event !== "message") return;
+        const innerRaw = outer && typeof outer.message === "string" ? outer.message : rawText;
+        const parsedMsg = JSON.parse(innerRaw);
+        if (isValidChatMessage(parsedMsg)) {
+          integrateIncomingMessage(parsedMsg, false);
+        }
+      } catch (_) {}
+    }
+
+    function pollRealtimeHistory() {
+      fetch(REALTIME_JSON_URL, { cache: "no-store" })
+        .then((res) => (res.ok ? res.text() : ""))
+        .then((text) => {
+          if (!text) return;
+          text
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .forEach((line) => parseAndApplyRealtimePayload(line));
+        })
+        .catch(() => {});
+    }
+
     function connectRealtimeStream() {
+      pollRealtimeHistory();
+      setInterval(pollRealtimeHistory, 3500);
+
       if (typeof EventSource === "undefined") return;
       try {
         const es = new EventSource(REALTIME_SSE_URL);
         es.onmessage = (event) => {
-          if (!event || !event.data) return;
-          try {
-            const outer = JSON.parse(event.data);
-            if (outer.event && outer.event !== "message") return;
-            const rawInner = typeof outer.message === "string" ? outer.message : event.data;
-            const parsedMsg = JSON.parse(rawInner);
-            if (parsedMsg && parsedMsg.id && (parsedMsg.type === "text" || parsedMsg.type === "voice")) {
-              integrateIncomingMessage(parsedMsg, false);
-            }
-          } catch (_) {}
+          if (event && event.data) {
+            parseAndApplyRealtimePayload(event.data);
+          }
         };
       } catch (_) {}
     }
@@ -666,24 +733,21 @@
         .replace(/>/g, "&gt;");
     }
 
-    function playVoiceDataUrl(dataUrl, btnEl) {
-      if (!dataUrl) return;
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
+    function toggleVoicePlayback(audioEl, btnEl) {
+      if (!audioEl) return;
+      if (currentAudioEl && currentAudioEl !== audioEl) {
+        currentAudioEl.pause();
+        currentAudioEl.currentTime = 0;
+        if (currentBtnEl) currentBtnEl.classList.remove("playing");
       }
-      const audio = new Audio(dataUrl);
-      currentAudio = audio;
-      btnEl.classList.add("playing");
-      audio.onended = () => {
-        btnEl.classList.remove("playing");
-      };
-      audio.onerror = () => {
-        btnEl.classList.remove("playing");
-      };
-      audio.play().catch(() => {
-        btnEl.classList.remove("playing");
-      });
+      currentAudioEl = audioEl;
+      currentBtnEl = btnEl;
+
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
     }
 
     function renderMessages() {
@@ -703,18 +767,43 @@
         sender.textContent = m.sender || "User";
         bubble.appendChild(sender);
 
-        if (m.type === "voice" && m.audioData) {
+        if (m.type === "voice" && m.audioUrl) {
+          const voiceCard = document.createElement("div");
+          voiceCard.className = "voice-card";
+
+          const audioEl = document.createElement("audio");
+          audioEl.className = "voice-player";
+          audioEl.controls = true;
+          audioEl.preload = "metadata";
+          audioEl.src = m.audioUrl;
+
           const playBtn = document.createElement("button");
           playBtn.type = "button";
           playBtn.className = "voice-play-btn";
           playBtn.innerHTML = `
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <polygon points="6,4 20,12 6,20" fill="#ffffff" />
             </svg>
             <span>${escapeHtml(m.duration || "0:01")}</span>
           `;
-          playBtn.addEventListener("click", () => playVoiceDataUrl(m.audioData, playBtn));
-          bubble.appendChild(playBtn);
+
+          playBtn.addEventListener("click", () => toggleVoicePlayback(audioEl, playBtn));
+          audioEl.addEventListener("play", () => {
+            if (currentAudioEl && currentAudioEl !== audioEl) {
+              currentAudioEl.pause();
+              currentAudioEl.currentTime = 0;
+              if (currentBtnEl) currentBtnEl.classList.remove("playing");
+            }
+            currentAudioEl = audioEl;
+            currentBtnEl = playBtn;
+            playBtn.classList.add("playing");
+          });
+          audioEl.addEventListener("pause", () => playBtn.classList.remove("playing"));
+          audioEl.addEventListener("ended", () => playBtn.classList.remove("playing"));
+
+          voiceCard.appendChild(playBtn);
+          voiceCard.appendChild(audioEl);
+          bubble.appendChild(voiceCard);
         } else {
           const body = document.createElement("div");
           body.className = "msg-text";
@@ -743,7 +832,52 @@
       integrateIncomingMessage(msgObj, true);
     });
 
+    async function uploadVoiceBlob(blob) {
+      const ext = blob.type && blob.type.includes("ogg")
+        ? "ogg"
+        : blob.type && blob.type.includes("mp4")
+        ? "m4a"
+        : "webm";
+      const fileName = `voice_${Date.now()}.${ext}`;
+
+      try {
+        const fd1 = new FormData();
+        fd1.append("file", blob, fileName);
+        const res1 = await fetch("https://tmpfiles.org/api/v1/upload", {
+          method: "POST",
+          body: fd1
+        });
+        if (res1.ok) {
+          const j1 = await res1.json();
+          const rawUrl = j1 && j1.data && j1.data.url ? String(j1.data.url) : "";
+          if (rawUrl) {
+            return rawUrl.includes("tmpfiles.org/dl/")
+              ? rawUrl
+              : rawUrl.replace("tmpfiles.org/", "tmpfiles.org/dl/");
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const fd2 = new FormData();
+        fd2.append("file", blob, fileName);
+        const res2 = await fetch("https://0x0.st", {
+          method: "POST",
+          body: fd2
+        });
+        if (res2.ok) {
+          const url2 = (await res2.text()).trim();
+          if (/^https?:\/\//i.test(url2)) {
+            return url2;
+          }
+        }
+      } catch (_) {}
+
+      return "";
+    }
+
     async function startVoiceRecording() {
+      if (isUploadingVoice) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
         return;
       }
@@ -759,26 +893,33 @@
           }
         };
 
-        mediaRecorder.onstop = () => {
+        mediaRecorder.onstop = async () => {
           stream.getTracks().forEach((track) => track.stop());
           const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
           const mins = Math.floor(elapsedSec / 60);
           const secs = elapsedSec % 60;
           const durationLabel = `${mins}:${secs < 10 ? "0" + secs : secs}`;
 
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          const reader = new FileReader();
-          reader.onload = () => {
-            const msgObj = {
-              id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-              type: "voice",
-              sender: getSenderName(),
-              audioData: String(reader.result || ""),
-              duration: durationLabel
-            };
-            integrateIncomingMessage(msgObj, true);
+          if (!audioChunks.length) return;
+          const mimeType = mediaRecorder.mimeType || "audio/webm";
+          const blob = new Blob(audioChunks, { type: mimeType });
+
+          isUploadingVoice = true;
+          chatMicBtn.classList.add("uploading");
+          const uploadedUrl = await uploadVoiceBlob(blob);
+          isUploadingVoice = false;
+          chatMicBtn.classList.remove("uploading");
+
+          if (!uploadedUrl) return;
+
+          const msgObj = {
+            id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+            type: "voice",
+            sender: getSenderName(),
+            audioUrl: uploadedUrl,
+            duration: durationLabel
           };
-          reader.readAsDataURL(blob);
+          integrateIncomingMessage(msgObj, true);
         };
 
         mediaRecorder.start();
