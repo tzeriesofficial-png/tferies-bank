@@ -93,6 +93,9 @@
       position: relative;
       overflow-y: auto;
       padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .channel-header-bar {
@@ -139,26 +142,46 @@
       font-weight: 700;
       color: #facc15;
     }
+
+    /* BOT ICHIDAGI KANAL RASMI ({foto}) */
+    .inside-channel-photo-box {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(20, 24, 38, 0.9);
+    }
+
+    .inside-channel-photo-box img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <!-- Kirish qismi: Kanal rasmi ({photo}) va nomi ({name}) -->
+  <!-- Kirish qismi: Kanal rasmi ({foto}) va nomi ({name}) -->
   <div class="splash-screen" id="splash">
     <div class="channel-photo-frame">
-      <img id="splashChannelPhoto" src="{photo}" alt="{name}" />
+      <img id="splashChannelPhoto" src="{foto}" alt="{name}" />
     </div>
     <div class="channel-name-title" id="splashChannelName">{name}</div>
   </div>
 
-  <!-- Asosiy sahna: faqat kanal {photo} rasmi, {name} va havolasi -->
+  <!-- Asosiy sahna: kanal {foto} rasmi, {name} va havolasi -->
   <div class="app-stage" id="appStage">
     <a class="channel-header-bar" id="channelLinkBar" href="https://t.me/pubg_mobile" target="_blank" rel="noopener noreferrer">
-      <img class="channel-header-avatar" id="stageChannelPhoto" src="{photo}" alt="{name}" />
+      <img class="channel-header-avatar" id="stageChannelPhoto" src="{foto}" alt="{name}" />
       <div class="channel-header-meta">
         <span class="channel-header-name" id="stageChannelName">{name}</span>
         <span class="channel-header-link">t.me/pubg_mobile</span>
       </div>
     </a>
+
+    <div class="inside-channel-photo-box">
+      <img id="insideChannelPhoto" src="{foto}" alt="{name}" />
+    </div>
   </div>
 
   <script>
@@ -177,12 +200,13 @@
     const splashPhotoEl = document.getElementById("splashChannelPhoto");
     const stageNameEl = document.getElementById("stageChannelName");
     const stagePhotoEl = document.getElementById("stageChannelPhoto");
+    const insidePhotoEl = document.getElementById("insideChannelPhoto");
     const channelLinkBar = document.getElementById("channelLinkBar");
 
     channelLinkBar.href = CHANNEL_URL;
 
     const paramName = urlParams.get("name");
-    const paramPhoto = urlParams.get("photo");
+    const paramPhoto = urlParams.get("foto") || urlParams.get("photo");
 
     const fallbackPhoto =
       "data:image/svg+xml;utf8," +
@@ -201,17 +225,19 @@
         ? splashNameEl.textContent.trim()
         : "PUBG MOBILE";
 
+    const rawSrc = splashPhotoEl.getAttribute("src");
     const finalPhoto =
       paramPhoto && paramPhoto.trim()
         ? paramPhoto.trim()
-        : splashPhotoEl.getAttribute("src") && splashPhotoEl.getAttribute("src") !== "{photo}"
-        ? splashPhotoEl.getAttribute("src")
+        : rawSrc && rawSrc !== "{foto}" && rawSrc !== "{photo}"
+        ? rawSrc
         : fallbackPhoto;
 
     splashNameEl.textContent = finalName;
     stageNameEl.textContent = finalName;
     splashPhotoEl.src = finalPhoto;
     stagePhotoEl.src = finalPhoto;
+    insidePhotoEl.src = finalPhoto;
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
