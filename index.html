@@ -79,6 +79,37 @@
       display: block;
     }
 
+    /* PREMIUM HARAKATLANUVCHI SVG GALOCHKA */
+    .premium-verified-svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+      transform-origin: center;
+      animation: verifiedMotion 2.2s ease-in-out infinite;
+    }
+
+    .profile-name-row .premium-verified-svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @keyframes verifiedMotion {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      25% {
+        transform: scale(1.15) rotate(-8deg);
+      }
+      50% {
+        transform: scale(1.06) rotate(7deg);
+      }
+      75% {
+        transform: scale(1.12) rotate(-4deg);
+      }
+    }
+
     /* PROFILE BO'LIMI */
     .profile-box {
       display: flex;
@@ -126,36 +157,12 @@
       text-overflow: ellipsis;
     }
 
-    .premium-verified-svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      display: block;
-      transform-origin: center;
-      animation: verifiedMotion 2.2s ease-in-out infinite;
-    }
-
-    @keyframes verifiedMotion {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-      }
-      25% {
-        transform: scale(1.14) rotate(-8deg);
-      }
-      50% {
-        transform: scale(1.06) rotate(7deg);
-      }
-      75% {
-        transform: scale(1.12) rotate(-4deg);
-      }
-    }
-
     /* CHAT BO'LIMI */
     #view-chat {
       display: none;
       flex-direction: column;
-      padding: 14px 14px 86px;
-      gap: 10px;
+      padding: 12px 12px 86px;
+      gap: 8px;
       overflow: hidden;
     }
 
@@ -173,20 +180,79 @@
     }
 
     .msg-bubble {
-      background: rgba(56, 56, 56, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(56, 56, 56, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 16px;
       padding: 9px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       word-break: break-word;
+      cursor: pointer;
+    }
+
+    .msg-bubble:active {
+      background: rgba(68, 68, 68, 0.92);
+    }
+
+    .msg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .msg-sender-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
     }
 
     .msg-sender {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .msg-reply-tag {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(38, 38, 38, 0.72);
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .msg-quoted-box {
+      border-left: 3px solid #ffffff;
+      background: rgba(36, 36, 36, 0.65);
+      border-radius: 8px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .msg-quoted-author {
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .msg-quoted-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.76);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .msg-text {
@@ -196,6 +262,23 @@
       line-height: 1.35;
     }
 
+    .msg-media-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: rgba(30, 30, 30, 0.7);
+    }
+
+    .msg-media-video {
+      width: 100%;
+      max-height: 250px;
+      border-radius: 12px;
+      display: block;
+      background: #1a1a1a;
+    }
+
     .voice-card {
       display: flex;
       flex-direction: column;
@@ -203,10 +286,16 @@
       width: 100%;
     }
 
+    .voice-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .voice-play-btn {
-      align-self: flex-start;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(38, 38, 38, 0.86);
+      background: rgba(38, 38, 38, 0.88);
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 12px;
@@ -227,6 +316,12 @@
       transform: scale(0.96);
     }
 
+    .voice-time-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
     .voice-player {
       width: 100%;
       max-width: 290px;
@@ -235,11 +330,82 @@
       outline: none;
     }
 
+    /* ATMETKA (REPLY) PANELI */
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 14px;
+      background: rgba(45, 45, 45, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .reply-banner.active {
+      display: flex;
+    }
+
+    .reply-banner-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .reply-banner-user {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .reply-banner-snippet {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reply-cancel-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(70, 70, 70, 0.85);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* CHAT COMPOSER */
     .chat-composer {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    .chat-media-btn {
+      width: 42px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(56, 56, 56, 0.85);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-media-btn:active {
+      transform: scale(0.95);
     }
 
     .chat-input-box {
@@ -247,11 +413,11 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: rgba(56, 56, 56, 0.82);
+      background: rgba(56, 56, 56, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 18px;
-      padding: 5px 6px 5px 12px;
-      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      gap: 5px;
     }
 
     .chat-input {
@@ -284,11 +450,11 @@
     }
 
     .chat-mic-btn {
-      width: 44px;
+      width: 42px;
       height: 44px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(56, 56, 56, 0.82);
+      background: rgba(56, 56, 56, 0.85);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -302,9 +468,146 @@
       border-color: #ffffff;
     }
 
-    .chat-mic-btn.uploading {
-      opacity: 0.7;
+    .chat-mic-btn.uploading,
+    .chat-media-btn.uploading {
+      opacity: 0.65;
       pointer-events: none;
+    }
+
+    /* RASM / VIDEO TANLASH CHIROYLI MODAL INTERFEYSI */
+    .media-picker-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 20, 20, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .media-picker-modal.open {
+      display: flex;
+    }
+
+    .media-picker-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #585858;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .media-picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .media-picker-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .media-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(42, 42, 42, 0.85);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .media-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .media-choice-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(42, 42, 42, 0.82);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .media-choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .media-preview-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-preview-box.active {
+      display: flex;
+    }
+
+    .media-preview-frame {
+      width: 100%;
+      max-height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #2b2b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-preview-frame img,
+    .media-preview-frame video {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .media-caption-input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(42, 42, 42, 0.85);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .media-caption-input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .media-send-btn {
+      width: 100%;
+      border: none;
+      background: #ffffff;
+      color: #4a4a4a;
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     /* PASTKI 5 TA IKONKA PANELI */
@@ -388,7 +691,24 @@
     <section class="page-view" id="view-chat">
       <div class="chat-feed" id="chatFeed"></div>
 
+      <!-- Atmetka / javob berish paneli -->
+      <div class="reply-banner" id="replyBanner">
+        <div class="reply-banner-info">
+          <div class="reply-banner-user" id="replyBannerUser"></div>
+          <div class="reply-banner-snippet" id="replyBannerSnippet"></div>
+        </div>
+        <button type="button" class="reply-cancel-btn" id="replyCancelBtn" aria-label="Bekor qilish">✕</button>
+      </div>
+
       <div class="chat-composer">
+        <button type="button" class="chat-media-btn" id="openMediaPickerBtn" aria-label="Rasm yoki video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#ffffff" stroke-width="2" />
+            <circle cx="8.5" cy="10" r="1.5" fill="#ffffff" />
+            <path d="M5 17L10 12.5L13.5 15.5L16.5 12.5L19 15" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
         <form class="chat-input-box" id="chatTextForm" autocomplete="off">
           <input
             type="text"
@@ -424,7 +744,7 @@
           <span class="profile-name-text" id="profileName">{name}</span>
           <svg class="premium-verified-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="premiumBadgeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <linearGradient id="premiumBadgeGradProfile" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#38bdf8" />
                 <stop offset="50%" stop-color="#2563eb" />
                 <stop offset="100%" stop-color="#a855f7" />
@@ -432,7 +752,7 @@
             </defs>
             <path
               d="M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
-              fill="url(#premiumBadgeGrad)"
+              fill="url(#premiumBadgeGradProfile)"
               stroke="#ffffff"
               stroke-width="1.2"
               stroke-linejoin="round"
@@ -494,6 +814,50 @@
     </nav>
   </div>
 
+  <!-- Rasm va Video tanlash uchun chiroyli oyna -->
+  <div class="media-picker-modal" id="mediaPickerModal">
+    <div class="media-picker-sheet">
+      <div class="media-picker-top">
+        <div class="media-picker-title">Rasm / Video</div>
+        <button type="button" class="media-close-btn" id="mediaCloseBtn">✕</button>
+      </div>
+
+      <div class="media-choice-grid" id="mediaChoiceGrid">
+        <button type="button" class="media-choice-btn" id="pickPhotoBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#ffffff" stroke-width="2" />
+            <circle cx="8.5" cy="10" r="1.5" fill="#ffffff" />
+            <path d="M5 17L10 12.5L13.5 15.5L16.5 12.5L19 15" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Rasm</span>
+        </button>
+
+        <button type="button" class="media-choice-btn" id="pickVideoBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="13" height="12" rx="2.5" stroke="#ffffff" stroke-width="2" />
+            <path d="M16 10L21 7.5V16.5L16 14V10Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <span>Video</span>
+        </button>
+      </div>
+
+      <input type="file" id="photoFileInput" accept="image/*" hidden />
+      <input type="file" id="videoFileInput" accept="video/*" hidden />
+
+      <div class="media-preview-box" id="mediaPreviewBox">
+        <div class="media-preview-frame" id="mediaPreviewFrame"></div>
+        <input
+          type="text"
+          class="media-caption-input"
+          id="mediaCaptionInput"
+          maxlength="200"
+          placeholder="Izoh..."
+        />
+        <button type="button" class="media-send-btn" id="mediaSendBtn">Yuborish</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -520,6 +884,61 @@
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
       );
+
+    function createPremiumBadgeSvg() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const gradId = "pBadge_" + Math.random().toString(36).slice(2, 8);
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "premium-verified-svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+
+      const defs = document.createElementNS(svgNS, "defs");
+      const grad = document.createElementNS(svgNS, "linearGradient");
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "2");
+      grad.setAttribute("y1", "2");
+      grad.setAttribute("x2", "22");
+      grad.setAttribute("y2", "22");
+      grad.setAttribute("gradientUnits", "userSpaceOnUse");
+
+      const s1 = document.createElementNS(svgNS, "stop");
+      s1.setAttribute("offset", "0%");
+      s1.setAttribute("stop-color", "#38bdf8");
+      const s2 = document.createElementNS(svgNS, "stop");
+      s2.setAttribute("offset", "50%");
+      s2.setAttribute("stop-color", "#2563eb");
+      const s3 = document.createElementNS(svgNS, "stop");
+      s3.setAttribute("offset", "100%");
+      s3.setAttribute("stop-color", "#a855f7");
+
+      grad.appendChild(s1);
+      grad.appendChild(s2);
+      grad.appendChild(s3);
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+
+      const badge = document.createElementNS(svgNS, "path");
+      badge.setAttribute(
+        "d",
+        "M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
+      );
+      badge.setAttribute("fill", `url(#${gradId})`);
+      badge.setAttribute("stroke", "#ffffff");
+      badge.setAttribute("stroke-width", "1.2");
+      badge.setAttribute("stroke-linejoin", "round");
+
+      const check = document.createElementNS(svgNS, "path");
+      check.setAttribute("d", "M8.3 12.3L10.8 14.8L15.9 9.6");
+      check.setAttribute("stroke", "#ffffff");
+      check.setAttribute("stroke-width", "2.3");
+      check.setAttribute("stroke-linecap", "round");
+      check.setAttribute("stroke-linejoin", "round");
+
+      svg.appendChild(badge);
+      svg.appendChild(check);
+      return svg;
+    }
 
     function getCurrentTelegramUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -595,16 +1014,16 @@
       });
     });
 
-    // FAQAT CHAT BO'LIMIDA REAL VAQT XABAR VA OVOZLI XABAR
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v1";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v2";
+    // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v3";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v3";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
-    const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=5m`;
+    const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v2")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v3")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -612,13 +1031,65 @@
     const chatTextInput = document.getElementById("chatTextInput");
     const chatMicBtn = document.getElementById("chatMicBtn");
 
+    const replyBanner = document.getElementById("replyBanner");
+    const replyBannerUser = document.getElementById("replyBannerUser");
+    const replyBannerSnippet = document.getElementById("replyBannerSnippet");
+    const replyCancelBtn = document.getElementById("replyCancelBtn");
+
+    const openMediaPickerBtn = document.getElementById("openMediaPickerBtn");
+    const mediaPickerModal = document.getElementById("mediaPickerModal");
+    const mediaCloseBtn = document.getElementById("mediaCloseBtn");
+    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
+    const pickVideoBtn = document.getElementById("pickVideoBtn");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const videoFileInput = document.getElementById("videoFileInput");
+    const mediaPreviewBox = document.getElementById("mediaPreviewBox");
+    const mediaPreviewFrame = document.getElementById("mediaPreviewFrame");
+    const mediaCaptionInput = document.getElementById("mediaCaptionInput");
+    const mediaSendBtn = document.getElementById("mediaSendBtn");
+
+    let activeReplyTarget = null;
+    let pendingMediaBlob = null;
+    let pendingMediaKind = null;
+    let pendingMediaPreviewUrl = "";
+
     let currentAudioEl = null;
     let currentBtnEl = null;
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
     let isUploadingVoice = false;
+    let isUploadingMedia = false;
     let seenMessageIds = new Set();
+
+    function getMessageSnippet(msg) {
+      if (!msg) return "";
+      if (msg.type === "voice") return `Ovoz (${msg.duration || "0:01"})`;
+      if (msg.type === "image") return msg.text ? `Rasm: ${msg.text}` : "Rasm";
+      if (msg.type === "video") return msg.text ? `Video: ${msg.text}` : "Video";
+      return msg.text || "";
+    }
+
+    function setReplyTarget(msg) {
+      if (!msg) {
+        activeReplyTarget = null;
+        replyBanner.classList.remove("active");
+        replyBannerUser.textContent = "";
+        replyBannerSnippet.textContent = "";
+        return;
+      }
+      activeReplyTarget = {
+        id: msg.id,
+        sender: msg.sender || "User",
+        snippet: getMessageSnippet(msg)
+      };
+      replyBannerUser.textContent = activeReplyTarget.sender;
+      replyBannerSnippet.textContent = activeReplyTarget.snippet;
+      replyBanner.classList.add("active");
+      chatTextInput.focus();
+    }
+
+    replyCancelBtn.addEventListener("click", () => setReplyTarget(null));
 
     function loadMessages() {
       try {
@@ -632,8 +1103,13 @@
 
     function saveMessages(list) {
       try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list.slice(-120)));
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list.slice(-100)));
       } catch (_) {}
+    }
+
+    function isValidMediaSrc(val) {
+      if (typeof val !== "string" || !val.trim()) return false;
+      return /^https?:\/\//i.test(val) || /^data:(audio|image|video)\//i.test(val);
     }
 
     function isValidChatMessage(msgObj) {
@@ -641,11 +1117,10 @@
       if (msgObj.type === "text" && typeof msgObj.text === "string" && msgObj.text.trim()) {
         return true;
       }
-      if (
-        msgObj.type === "voice" &&
-        typeof msgObj.audioUrl === "string" &&
-        /^https?:\/\//i.test(msgObj.audioUrl)
-      ) {
+      if (msgObj.type === "voice" && isValidMediaSrc(msgObj.audioSrc)) {
+        return true;
+      }
+      if ((msgObj.type === "image" || msgObj.type === "video") && isValidMediaSrc(msgObj.mediaSrc)) {
         return true;
       }
       return false;
@@ -674,12 +1149,14 @@
 
     function publishRealtimeMessage(msgObj) {
       try {
+        const payloadStr = JSON.stringify(msgObj);
+        if (payloadStr.length > 900000) return;
         fetch(REALTIME_PUB_URL, {
           method: "POST",
           headers: {
             "Content-Type": "text/plain; charset=utf-8"
           },
-          body: JSON.stringify(msgObj)
+          body: payloadStr
         }).catch(() => {});
       } catch (_) {}
     }
@@ -726,25 +1203,34 @@
       } catch (_) {}
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" + r : r}`;
     }
 
-    function toggleVoicePlayback(audioEl, btnEl) {
+    function toggleVoicePlayback(audioEl, btnEl, timeEl, fallbackLabel) {
       if (!audioEl) return;
+
       if (currentAudioEl && currentAudioEl !== audioEl) {
         currentAudioEl.pause();
         currentAudioEl.currentTime = 0;
         if (currentBtnEl) currentBtnEl.classList.remove("playing");
       }
+
       currentAudioEl = audioEl;
       currentBtnEl = btnEl;
 
       if (audioEl.paused) {
-        audioEl.play().catch(() => {});
+        const p = audioEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (timeEl && !timeEl.textContent) {
+              timeEl.textContent = fallbackLabel || "0:01";
+            }
+          });
+        }
       } else {
         audioEl.pause();
       }
@@ -761,21 +1247,60 @@
       messages.forEach((m) => {
         const bubble = document.createElement("div");
         bubble.className = "msg-bubble";
+        bubble.addEventListener("click", (ev) => {
+          if (ev.target.closest("audio, video, button")) return;
+          setReplyTarget(m);
+        });
 
-        const sender = document.createElement("div");
+        const header = document.createElement("div");
+        header.className = "msg-header";
+
+        const senderWrap = document.createElement("div");
+        senderWrap.className = "msg-sender-wrap";
+
+        const sender = document.createElement("span");
         sender.className = "msg-sender";
         sender.textContent = m.sender || "User";
-        bubble.appendChild(sender);
 
-        if (m.type === "voice" && m.audioUrl) {
+        senderWrap.appendChild(sender);
+        senderWrap.appendChild(createPremiumBadgeSvg());
+
+        const replyBtn = document.createElement("button");
+        replyBtn.type = "button";
+        replyBtn.className = "msg-reply-tag";
+        replyBtn.textContent = "@";
+        replyBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setReplyTarget(m);
+        });
+
+        header.appendChild(senderWrap);
+        header.appendChild(replyBtn);
+        bubble.appendChild(header);
+
+        if (m.replyTo && (m.replyTo.sender || m.replyTo.snippet)) {
+          const quoteBox = document.createElement("div");
+          quoteBox.className = "msg-quoted-box";
+
+          const qAuthor = document.createElement("div");
+          qAuthor.className = "msg-quoted-author";
+          qAuthor.textContent = m.replyTo.sender || "User";
+
+          const qText = document.createElement("div");
+          qText.className = "msg-quoted-text";
+          qText.textContent = m.replyTo.snippet || "";
+
+          quoteBox.appendChild(qAuthor);
+          quoteBox.appendChild(qText);
+          bubble.appendChild(quoteBox);
+        }
+
+        if (m.type === "voice" && m.audioSrc) {
           const voiceCard = document.createElement("div");
           voiceCard.className = "voice-card";
 
-          const audioEl = document.createElement("audio");
-          audioEl.className = "voice-player";
-          audioEl.controls = true;
-          audioEl.preload = "metadata";
-          audioEl.src = m.audioUrl;
+          const controlsRow = document.createElement("div");
+          controlsRow.className = "voice-controls-row";
 
           const playBtn = document.createElement("button");
           playBtn.type = "button";
@@ -784,10 +1309,35 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <polygon points="6,4 20,12 6,20" fill="#ffffff" />
             </svg>
-            <span>${escapeHtml(m.duration || "0:01")}</span>
+            <span>${m.duration || "0:01"}</span>
           `;
 
-          playBtn.addEventListener("click", () => toggleVoicePlayback(audioEl, playBtn));
+          const timeLabel = document.createElement("span");
+          timeLabel.className = "voice-time-label";
+          timeLabel.textContent = m.duration || "0:01";
+
+          const audioEl = document.createElement("audio");
+          audioEl.className = "voice-player";
+          audioEl.controls = true;
+          audioEl.preload = "auto";
+          audioEl.src = m.audioSrc;
+
+          audioEl.addEventListener("loadedmetadata", () => {
+            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+              timeLabel.textContent = formatClock(audioEl.duration);
+            }
+          });
+
+          audioEl.addEventListener("timeupdate", () => {
+            if (!audioEl.paused && isFinite(audioEl.duration) && audioEl.duration > 0) {
+              timeLabel.textContent = `${formatClock(audioEl.currentTime)} / ${formatClock(audioEl.duration)}`;
+            }
+          });
+
+          playBtn.addEventListener("click", () => {
+            toggleVoicePlayback(audioEl, playBtn, timeLabel, m.duration);
+          });
+
           audioEl.addEventListener("play", () => {
             if (currentAudioEl && currentAudioEl !== audioEl) {
               currentAudioEl.pause();
@@ -798,12 +1348,53 @@
             currentBtnEl = playBtn;
             playBtn.classList.add("playing");
           });
-          audioEl.addEventListener("pause", () => playBtn.classList.remove("playing"));
-          audioEl.addEventListener("ended", () => playBtn.classList.remove("playing"));
 
-          voiceCard.appendChild(playBtn);
+          audioEl.addEventListener("pause", () => {
+            playBtn.classList.remove("playing");
+          });
+
+          audioEl.addEventListener("ended", () => {
+            playBtn.classList.remove("playing");
+            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+              timeLabel.textContent = formatClock(audioEl.duration);
+            } else {
+              timeLabel.textContent = m.duration || "0:01";
+            }
+          });
+
+          controlsRow.appendChild(playBtn);
+          controlsRow.appendChild(timeLabel);
+          voiceCard.appendChild(controlsRow);
           voiceCard.appendChild(audioEl);
           bubble.appendChild(voiceCard);
+        } else if (m.type === "image" && m.mediaSrc) {
+          const img = document.createElement("img");
+          img.className = "msg-media-img";
+          img.src = m.mediaSrc;
+          img.alt = m.text || "Rasm";
+          bubble.appendChild(img);
+
+          if (m.text && m.text.trim()) {
+            const cap = document.createElement("div");
+            cap.className = "msg-text";
+            cap.textContent = m.text.trim();
+            bubble.appendChild(cap);
+          }
+        } else if (m.type === "video" && m.mediaSrc) {
+          const vid = document.createElement("video");
+          vid.className = "msg-media-video";
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          vid.src = m.mediaSrc;
+          bubble.appendChild(vid);
+
+          if (m.text && m.text.trim()) {
+            const cap = document.createElement("div");
+            cap.className = "msg-text";
+            cap.textContent = m.text.trim();
+            bubble.appendChild(cap);
+          }
         } else {
           const body = document.createElement("div");
           body.className = "msg-text";
@@ -826,41 +1417,44 @@
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: "text",
         sender: getSenderName(),
-        text
+        text,
+        replyTo: activeReplyTarget ? { ...activeReplyTarget } : null
       };
+
       chatTextInput.value = "";
+      setReplyTarget(null);
       integrateIncomingMessage(msgObj, true);
     });
 
-    async function uploadVoiceBlob(blob) {
-      const ext = blob.type && blob.type.includes("ogg")
-        ? "ogg"
-        : blob.type && blob.type.includes("mp4")
-        ? "m4a"
-        : "webm";
-      const fileName = `voice_${Date.now()}.${ext}`;
+    function blobToDataUrl(blob) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(blob);
+      });
+    }
 
+    async function uploadBlobToHost(blob, filename) {
       try {
-        const fd1 = new FormData();
-        fd1.append("file", blob, fileName);
-        const res1 = await fetch("https://tmpfiles.org/api/v1/upload", {
+        const fd = new FormData();
+        fd.append("reqtype", "fileupload");
+        fd.append("fileToUpload", blob, filename);
+        const res = await fetch("https://catbox.moe/user/api.php", {
           method: "POST",
-          body: fd1
+          body: fd
         });
-        if (res1.ok) {
-          const j1 = await res1.json();
-          const rawUrl = j1 && j1.data && j1.data.url ? String(j1.data.url) : "";
-          if (rawUrl) {
-            return rawUrl.includes("tmpfiles.org/dl/")
-              ? rawUrl
-              : rawUrl.replace("tmpfiles.org/", "tmpfiles.org/dl/");
+        if (res.ok) {
+          const url = (await res.text()).trim();
+          if (/^https?:\/\//i.test(url)) {
+            return url;
           }
         }
       } catch (_) {}
 
       try {
         const fd2 = new FormData();
-        fd2.append("file", blob, fileName);
+        fd2.append("file", blob, filename);
         const res2 = await fetch("https://0x0.st", {
           method: "POST",
           body: fd2
@@ -876,6 +1470,120 @@
       return "";
     }
 
+    // RASM VA VIDEO TANLASH INTERFEYSI
+    function resetMediaPicker() {
+      pendingMediaBlob = null;
+      pendingMediaKind = null;
+      if (pendingMediaPreviewUrl) {
+        URL.revokeObjectURL(pendingMediaPreviewUrl);
+        pendingMediaPreviewUrl = "";
+      }
+      mediaPreviewFrame.innerHTML = "";
+      mediaCaptionInput.value = "";
+      mediaPreviewBox.classList.remove("active");
+      mediaChoiceGrid.style.display = "grid";
+      photoFileInput.value = "";
+      videoFileInput.value = "";
+    }
+
+    function openMediaPicker() {
+      resetMediaPicker();
+      mediaPickerModal.classList.add("open");
+    }
+
+    function closeMediaPicker() {
+      mediaPickerModal.classList.remove("open");
+      resetMediaPicker();
+    }
+
+    openMediaPickerBtn.addEventListener("click", openMediaPicker);
+    mediaCloseBtn.addEventListener("click", closeMediaPicker);
+    mediaPickerModal.addEventListener("click", (e) => {
+      if (e.target === mediaPickerModal) closeMediaPicker();
+    });
+
+    pickPhotoBtn.addEventListener("click", () => photoFileInput.click());
+    pickVideoBtn.addEventListener("click", () => videoFileInput.click());
+
+    function handleSelectedMediaFile(file, kind) {
+      if (!file) return;
+      pendingMediaBlob = file;
+      pendingMediaKind = kind;
+      if (pendingMediaPreviewUrl) {
+        URL.revokeObjectURL(pendingMediaPreviewUrl);
+      }
+      pendingMediaPreviewUrl = URL.createObjectURL(file);
+      mediaPreviewFrame.innerHTML = "";
+
+      if (kind === "image") {
+        const img = document.createElement("img");
+        img.src = pendingMediaPreviewUrl;
+        img.alt = "Preview";
+        mediaPreviewFrame.appendChild(img);
+      } else {
+        const vid = document.createElement("video");
+        vid.src = pendingMediaPreviewUrl;
+        vid.controls = true;
+        vid.playsInline = true;
+        mediaPreviewFrame.appendChild(vid);
+      }
+
+      mediaChoiceGrid.style.display = "none";
+      mediaPreviewBox.classList.add("active");
+    }
+
+    photoFileInput.addEventListener("change", () => {
+      const f = photoFileInput.files && photoFileInput.files[0];
+      if (f) handleSelectedMediaFile(f, "image");
+    });
+
+    videoFileInput.addEventListener("change", () => {
+      const f = videoFileInput.files && videoFileInput.files[0];
+      if (f) handleSelectedMediaFile(f, "video");
+    });
+
+    mediaSendBtn.addEventListener("click", async () => {
+      if (!pendingMediaBlob || !pendingMediaKind || isUploadingMedia) return;
+
+      isUploadingMedia = true;
+      openMediaPickerBtn.classList.add("uploading");
+      mediaSendBtn.disabled = true;
+
+      const ext = pendingMediaKind === "image"
+        ? ((pendingMediaBlob.type && pendingMediaBlob.type.split("/")[1]) || "jpg").split(";")[0]
+        : ((pendingMediaBlob.type && pendingMediaBlob.type.split("/")[1]) || "mp4").split(";")[0];
+      const fileName = `${pendingMediaKind}_${Date.now()}.${ext}`;
+
+      let mediaSrc = await uploadBlobToHost(pendingMediaBlob, fileName);
+      if (!mediaSrc && pendingMediaBlob.size <= 1600000) {
+        mediaSrc = await blobToDataUrl(pendingMediaBlob);
+      }
+
+      const caption = mediaCaptionInput.value.trim();
+      const replySnapshot = activeReplyTarget ? { ...activeReplyTarget } : null;
+      const kindSnapshot = pendingMediaKind;
+
+      isUploadingMedia = false;
+      openMediaPickerBtn.classList.remove("uploading");
+      mediaSendBtn.disabled = false;
+      closeMediaPicker();
+
+      if (!mediaSrc) return;
+
+      const msgObj = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+        type: kindSnapshot,
+        sender: getSenderName(),
+        mediaSrc,
+        text: caption,
+        replyTo: replySnapshot
+      };
+
+      setReplyTarget(null);
+      integrateIncomingMessage(msgObj, true);
+    });
+
+    // OVOZLI XABAR YOZISH VA YUBORISH
     async function startVoiceRecording() {
       if (isUploadingVoice) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -896,29 +1604,41 @@
         mediaRecorder.onstop = async () => {
           stream.getTracks().forEach((track) => track.stop());
           const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-          const mins = Math.floor(elapsedSec / 60);
-          const secs = elapsedSec % 60;
-          const durationLabel = `${mins}:${secs < 10 ? "0" + secs : secs}`;
+          const durationLabel = formatClock(elapsedSec);
+          const replySnapshot = activeReplyTarget ? { ...activeReplyTarget } : null;
 
           if (!audioChunks.length) return;
           const mimeType = mediaRecorder.mimeType || "audio/webm";
           const blob = new Blob(audioChunks, { type: mimeType });
+          const ext = mimeType.includes("ogg")
+            ? "ogg"
+            : mimeType.includes("mp4") || mimeType.includes("m4a")
+            ? "m4a"
+            : "webm";
 
           isUploadingVoice = true;
           chatMicBtn.classList.add("uploading");
-          const uploadedUrl = await uploadVoiceBlob(blob);
+
+          let audioSrc = await uploadBlobToHost(blob, `voice_${Date.now()}.${ext}`);
+          if (!audioSrc && blob.size <= 1500000) {
+            audioSrc = await blobToDataUrl(blob);
+          }
+
           isUploadingVoice = false;
           chatMicBtn.classList.remove("uploading");
 
-          if (!uploadedUrl) return;
+          if (!audioSrc) return;
 
           const msgObj = {
             id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
             type: "voice",
             sender: getSenderName(),
-            audioUrl: uploadedUrl,
-            duration: durationLabel
+            audioSrc,
+            duration: durationLabel,
+            replyTo: replySnapshot
           };
+
+          setReplyTarget(null);
           integrateIncomingMessage(msgObj, true);
         };
 
