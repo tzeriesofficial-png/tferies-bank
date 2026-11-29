@@ -71,7 +71,7 @@
     .page-view {
       flex: 1;
       overflow-y: auto;
-      padding: 28px 16px 116px;
+      padding: 24px 16px 116px;
       display: none;
     }
 
@@ -79,19 +79,37 @@
       display: block;
     }
 
-    /* TONUC BO'LIMI: SAL TEPADA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TADI) */
+    /* TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TMAYDI, +0.00001 UC BERADI) */
+    #view-tonuc.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 120px;
+    }
+
     .tonuc-stage {
       width: 100%;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding-top: 10px;
+      gap: 14px;
+    }
+
+    .tonuc-uc-counter {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
     }
 
     .tonuc-circle-btn {
-      width: 124px;
-      height: 124px;
+      width: 184px;
+      height: 184px;
       border-radius: 50%;
-      border: 2.5px solid #ffffff;
+      border: 3px solid #ffffff;
       background: #141418;
       padding: 0;
       overflow: hidden;
@@ -100,12 +118,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
+      transition: transform 0.12s ease, box-shadow 0.14s ease;
     }
 
-    .tonuc-circle-btn:active {
-      transform: scale(0.95);
+    .tonuc-circle-btn:active,
+    .tonuc-circle-btn.tap-pulse {
+      transform: scale(0.94);
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.18);
     }
 
     .tonuc-circle-img {
@@ -122,6 +142,17 @@
       overflow: hidden;
       clip: rect(0 0 0 0);
       white-space: nowrap;
+    }
+
+    .tonuc-gain-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #15151a;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-variant-numeric: tabular-nums;
     }
 
     /* PREMIUM HARAKATLANUVCHI OQ SVG GALOCHKA VA SVG STIKERLAR */
@@ -835,18 +866,20 @@
 
   <!-- Asosiy sahna -->
   <div class="app-stage" id="appStage">
-    <!-- TONUC BO'LIMI: SAL TEPADA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TADI, NIKI KO'RINMAYDI) -->
-    <section class="page-view active" id="view-tonuc">
+    <!-- TONUC BO'LIMI: O'RTADA KATTA DUMOLOQ RASM (LICHKAGA OLIB O'TMAYDI, +0.00001 UC BERADI) -->
+    <section class="page-view active" id="view-tonuc" data-target-username="darenkrosa">
       <div class="tonuc-stage">
+        <div class="tonuc-uc-counter" id="tonucUcCounter">0.00000 UC</div>
         <button
           type="button"
           class="tonuc-circle-btn"
           id="tonucDarenCircleBtn"
-          aria-label="@darenkrosa"
+          aria-label="darenkrosa"
         >
           <img class="tonuc-circle-img" id="tonucCirclePhoto" src="{photo}" alt="{name}" />
           <span class="tonuc-circle-name-hidden" id="tonucCircleName">{name}</span>
         </button>
+        <div class="tonuc-gain-pill" id="tonucGainPill">+0,00001 UC</div>
       </div>
     </section>
 
@@ -1036,6 +1069,9 @@
     }, 1800);
 
     const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
+    const TONUC_UC_STORAGE_KEY = "pubg_mobile_tonuc_uc_v1";
+    const UC_STEP_MICRO = 1; // 1 micro-UC = 0.00001 UC
+
     const profileNameEl = document.getElementById("profileName");
     const profilePhotoEl = document.getElementById("profilePhoto");
     const profileBadgeSlot = document.getElementById("profileBadgeSlot");
@@ -1043,6 +1079,8 @@
     const tonucDarenCircleBtn = document.getElementById("tonucDarenCircleBtn");
     const tonucCirclePhotoEl = document.getElementById("tonucCirclePhoto");
     const tonucCircleNameEl = document.getElementById("tonucCircleName");
+    const tonucUcCounterEl = document.getElementById("tonucUcCounter");
+    const tonucGainPillEl = document.getElementById("tonucGainPill");
 
     const premiumGateNotice = document.getElementById("premiumGateNotice");
     const premiumGateText = document.getElementById("premiumGateText");
@@ -1059,6 +1097,32 @@
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
       );
+
+    function loadUcMicroUnits() {
+      try {
+        const raw = localStorage.getItem(TONUC_UC_STORAGE_KEY);
+        const val = parseInt(raw || "0", 10);
+        return Number.isFinite(val) && val >= 0 ? val : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function saveUcMicroUnits(units) {
+      try {
+        localStorage.setItem(TONUC_UC_STORAGE_KEY, String(Math.max(0, units)));
+      } catch (_) {}
+    }
+
+    function formatUcFromMicro(units) {
+      const safeUnits = Math.max(0, Math.floor(Number(units) || 0));
+      const whole = Math.floor(safeUnits / 100000);
+      const frac = String(safeUnits % 100000).padStart(5, "0");
+      return `${whole}.${frac} UC`;
+    }
+
+    let currentUcMicro = loadUcMicroUnits();
+    tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
 
     // OQ RANGDAGI QIMIRLOVCHI SVG PREMIUM GALOCHKA
     function createPremiumBadgeSvg() {
@@ -1209,13 +1273,25 @@
       profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
 
-    // TONUC DUMOLOQ TUGMASI BOSILGANDA @darenkrosa LICHKASIGA OLIB O'TISH
-    tonucDarenCircleBtn.addEventListener("click", () => {
-      const targetUrl = "https://t.me/darenkrosa";
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(targetUrl);
-      } else {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
+    // TONUC DUMOLOQ TUGMASI: LICHKAGA OLIB O'TMAYDI, HAR 1 BOSGANDA +0,00001 UC BERADI
+    tonucDarenCircleBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      currentUcMicro += UC_STEP_MICRO;
+      saveUcMicroUnits(currentUcMicro);
+      tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
+      tonucGainPillEl.textContent = "+0,00001 UC";
+
+      tonucDarenCircleBtn.classList.remove("tap-pulse");
+      void tonucDarenCircleBtn.offsetWidth;
+      tonucDarenCircleBtn.classList.add("tap-pulse");
+      setTimeout(() => {
+        tonucDarenCircleBtn.classList.remove("tap-pulse");
+      }, 130);
+
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
+        tg.HapticFeedback.impactOccurred("light");
       }
     });
 
@@ -1257,15 +1333,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v7";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v7";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v8";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v8";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v7")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v8")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -1994,6 +2070,9 @@
       } else if (e.key === PROFILE_STORAGE_KEY) {
         syncTelegramProfile();
         renderMessages();
+      } else if (e.key === TONUC_UC_STORAGE_KEY) {
+        currentUcMicro = loadUcMicroUnits();
+        tonucUcCounterEl.textContent = formatUcFromMicro(currentUcMicro);
       }
     });
 
