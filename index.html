@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PUBG MOBILE</title>
+  <title>MERGE CORE</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -15,7 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #09090b;
+      background: #09090b;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -23,7 +23,7 @@
       overflow: hidden;
     }
 
-    /* KIRISH QISMI: FAQAT KATTA, QIYIQ VA QALIN YOZUV, STIKERSIZ */
+    /* KIRISH QISMI: RASMDAGI LAVANDA FON VA MUSHUK-GEYMPAD DETALLARI */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -31,8 +31,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #09090b;
-      padding: 24px 16px;
+      background-color: #b2a4f5;
+      padding: 24px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -42,1252 +42,339 @@
       pointer-events: none;
     }
 
-    .pubg-hero-text {
-      color: #ffffff;
-      font-size: clamp(38px, 11.5vw, 62px);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-      line-height: 1.05;
-      transform: skewX(-10deg);
-      -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 8px 28px rgba(255, 255, 255, 0.22);
+    .cat-gamepad-splash {
+      width: min(76vw, 340px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 24px rgba(42, 24, 104, 0.22));
+      animation: catPadBounce 1.4s ease-in-out infinite;
     }
 
-    /* ASOSIY KONTEYNER: QORA FON */
-    .app-stage {
+    @keyframes catPadBounce {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-7px) scale(1.025);
+      }
+    }
+
+    /* ASOSIY O'YIN QISMI (O'ZGARMAS) */
+    .app {
       width: 100%;
       height: 100dvh;
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      background-color: #09090b;
-      position: relative;
       display: flex;
       flex-direction: column;
-    }
-
-    .page-view {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px 16px 116px;
-      display: none;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    /* TONUC BO'LIMI: DUMOLOQ RASM + TEPADA RASM IKONKA */
-    #view-tonuc.active {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 120px;
-    }
-
-    .tonuc-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    .tonuc-uc-counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tonuc-top-thumb {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: none;
-      display: block;
-      flex-shrink: 0;
-      background: #18181f;
-    }
-
-    .tonuc-circle-btn {
-      width: 188px;
-      height: 188px;
-      border-radius: 50%;
-      border: none;
-      background: #141418;
-      padding: 0;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
-      transition: transform 0.12s ease, box-shadow 0.14s ease;
-    }
-
-    .tonuc-circle-btn:active,
-    .tonuc-circle-btn.tap-pulse {
-      transform: scale(0.94);
-      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14);
-    }
-
-    .tonuc-circle-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .tonuc-circle-name-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    /* PREMIUM HARAKATLANUVCHI OQ SVG GALOCHKA VA SVG STIKERLAR */
-    .premium-verified-svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
-      transform-origin: center;
-      animation: verifiedMotion 2.1s ease-in-out infinite;
-    }
-
-    .profile-name-row .premium-verified-svg {
-      width: 25px;
-      height: 25px;
-    }
-
-    .premium-sticker-svg {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-      display: inline-block;
-      transform-origin: center;
-      animation: stickerFloat 2.3s ease-in-out infinite;
-    }
-
-    .premium-sticker-lg {
-      width: 36px;
-      height: 36px;
-    }
-
-    @keyframes verifiedMotion {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-      }
-      25% {
-        transform: scale(1.16) rotate(-9deg);
-      }
-      50% {
-        transform: scale(1.07) rotate(8deg);
-      }
-      75% {
-        transform: scale(1.13) rotate(-4deg);
-      }
-    }
-
-    @keyframes stickerFloat {
-      0%, 100% {
-        transform: translateY(0px) scale(1) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-2.5px) scale(1.08) rotate(5deg);
-      }
-    }
-
-    /* PROFILE BO'LIMI */
-    .profile-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      padding: 24px 18px;
-      border-radius: 24px;
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .profile-avatar-wrap {
-      width: 102px;
-      height: 102px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid #ffffff;
-      background: #1f1f26;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .profile-name-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 100%;
-    }
-
-    .profile-name-text {
-      font-size: 21px;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wallet-trigger-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 16px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: #1b1b22;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.18s ease;
-    }
-
-    .wallet-trigger-btn:active {
-      transform: scale(0.97);
-      background: #25252f;
-    }
-
-    .wallet-icon-img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: none;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .wallet-balance-panel {
-      display: none;
-      width: 100%;
-      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px 14px;
       gap: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      background: #111116;
-      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    .wallet-balance-panel.open {
-      display: flex;
-    }
-
-    .wallet-tap-readout {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      padding: 4px 0;
-    }
-
-    .wallet-actions-row {
+    .top-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .wallet-sub-btn {
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: #1d1d26;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 11px 10px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .wallet-sub-btn.active {
-      background: #ffffff;
-      color: #09090b;
-      border-color: #ffffff;
-    }
-
-    .withdraw-box {
-      display: none;
+    .stat-card {
+      background: #141419;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 4px;
+      gap: 4px;
     }
 
-    .withdraw-box.open {
-      display: flex;
-    }
-
-    .withdraw-input {
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: #191920;
-      color: #ffffff;
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 14px;
+    .stat-label {
+      font-size: 11px;
       font-weight: 700;
-      outline: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .withdraw-input::placeholder {
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .withdraw-amount-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: #191920;
-      border-radius: 13px;
-      padding: 4px 10px 4px 12px;
-    }
-
-    .withdraw-amount-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 6px 0;
-      outline: none;
-    }
-
-    .withdraw-amount-input::placeholder {
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .withdraw-badge-img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: none;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .withdraw-min-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .withdraw-submit-btn {
-      width: 100%;
-      border: none;
-      background: #ffffff;
-      color: #09090b;
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 14px;
+    .stat-value {
+      font-size: 20px;
       font-weight: 900;
-      cursor: pointer;
-    }
-
-    .withdraw-status-msg {
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      min-height: 16px;
-    }
-
-    .transfer-info-box {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 13px;
-      background: #191920;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 13px;
-      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: #ffffff;
     }
 
-    .transfer-info-box.open {
-      display: block;
-    }
-
-    /* CHAT BO'LIMI: COMPOSER PASTKI PANEL CHIZIG'IDAN SAL BALANDROQDA */
-    #view-chat {
-      display: none;
-      flex-direction: column;
-      padding: 12px 12px 108px;
-      gap: 8px;
-      overflow: hidden;
-    }
-
-    #view-chat.active {
-      display: flex;
-    }
-
-    .chat-feed {
+    .game-zone {
       flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-bottom: 4px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
     }
 
-    .msg-bubble {
-      background: #15151a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .board {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #121217;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cell {
+      background: #1a1a22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
-      padding: 9px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      word-break: break-word;
-      cursor: pointer;
-    }
-
-    .msg-bubble:active {
-      background: #1e1e26;
-    }
-
-    .msg-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .msg-sender-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .msg-sender-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      background: #24242d;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .msg-sender {
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .msg-reply-tag {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #24242d;
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 2px 7px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .msg-quoted-box {
-      border-left: 3px solid #ffffff;
-      background: #202028;
-      border-radius: 8px;
-      padding: 5px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .msg-quoted-author {
-      font-size: 10px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .msg-quoted-text {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .msg-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-    }
-
-    .msg-media-img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      background: #1f1f26;
-    }
-
-    .msg-media-video {
-      width: 100%;
-      max-height: 250px;
-      border-radius: 12px;
-      display: block;
-      background: #1f1f26;
-    }
-
-    .voice-card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .voice-controls-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .voice-play-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: #262630;
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-    }
-
-    .voice-play-btn.playing {
-      background: #16a34a;
-      border-color: #ffffff;
-    }
-
-    .voice-play-btn:active {
-      transform: scale(0.96);
-    }
-
-    .voice-time-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .voice-player {
-      width: 100%;
-      max-width: 290px;
-      height: 34px;
-      border-radius: 10px;
-      outline: none;
-    }
-
-    /* PREMIUM CHEKLOV XABARI (SVG STIKERLAR BILAN) */
-    .premium-gate-notice {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 15px;
-      background: #1d1d24;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      flex-shrink: 0;
-    }
-
-    .premium-gate-notice.show {
-      display: flex;
-    }
-
-    .premium-gate-text {
-      flex: 1;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #ffffff;
-    }
-
-    .premium-gate-close {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: #2a2a35;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ATMETKA (REPLY) PANELI */
-    .reply-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 14px;
-      background: #191920;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      flex-shrink: 0;
-    }
-
-    .reply-banner.active {
-      display: flex;
-    }
-
-    .reply-banner-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .reply-banner-user {
-      font-size: 11px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .reply-banner-snippet {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .reply-cancel-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #262630;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* CHAT COMPOSER */
-    .chat-composer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      flex-shrink: 0;
-    }
-
-    .chat-media-btn {
-      width: 42px;
-      height: 44px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: #18181f;
-      color: #ffffff;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      position: relative;
     }
 
-    .chat-media-btn:active {
+    .cell:active {
       transform: scale(0.95);
     }
 
-    .chat-input-box {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      background: #18181f;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 18px;
-      padding: 5px 6px 5px 11px;
-      gap: 5px;
-    }
-
-    .chat-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .chat-input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .chat-send-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      border: none;
+    .cell.has-unit {
       background: #ffffff;
       color: #09090b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .chat-mic-btn {
-      width: 42px;
-      height: 44px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: #18181f;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .chat-mic-btn.recording {
-      background: #dc2626;
       border-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14);
     }
 
-    .chat-mic-btn.uploading,
-    .chat-media-btn.uploading {
-      opacity: 0.65;
-      pointer-events: none;
+    .cell.selected {
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
+      transform: scale(1.04);
     }
 
-    /* RASM / VIDEO TANLASH MODAL INTERFEYSI */
-    .media-picker-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .media-picker-modal.open {
-      display: flex;
-    }
-
-    .media-picker-sheet {
-      width: 100%;
-      max-width: 460px;
-      background: #141419;
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-      border-radius: 24px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .media-picker-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .media-picker-title {
-      font-size: 15px;
+    .unit-lv {
+      font-size: 18px;
       font-weight: 900;
-      color: #ffffff;
+      line-height: 1;
     }
 
-    .media-close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: #24242d;
-      color: #ffffff;
-      font-size: 14px;
+    .unit-tag {
+      font-size: 10px;
       font-weight: 800;
-      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.78;
     }
 
-    .media-choice-grid {
+    .controls-row {
+      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .media-choice-btn {
+    .action-btn {
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #1f1f27;
+      background: #16161d;
       color: #ffffff;
       border-radius: 16px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      padding: 13px 12px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .media-choice-btn:active {
+    .action-btn.primary {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+
+    .action-btn:active {
       transform: scale(0.97);
     }
 
-    .media-preview-box {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
+    .hint-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+      min-height: 16px;
     }
 
-    .media-preview-box.active {
-      display: flex;
-    }
-
-    .media-preview-frame {
-      width: 100%;
-      max-height: 210px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #0e0e12;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .media-preview-frame img,
-    .media-preview-frame video {
-      width: 100%;
-      max-height: 210px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .media-caption-input {
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #1f1f27;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .media-caption-input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .media-send-btn {
-      width: 100%;
-      border: none;
-      background: #ffffff;
-      color: #09090b;
-      border-radius: 15px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    /* PASTKI 5 TA IKONKA PANELI: OQ IKONKA + OQ YOZUV + QIMIRLOVCHI HARAKAT */
-    .bottom-dock {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      padding: 10px 12px 14px;
-      background-color: #09090b;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      z-index: 50;
-    }
-
-    .dock-grid {
+    .bottom-nav {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 22px;
+      background: #141419;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
       padding: 6px;
     }
 
-    .dock-btn {
+    .nav-btn {
       border: none;
       background: transparent;
-      color: #ffffff;
-      border-radius: 15px;
-      padding: 8px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
-    }
-
-    .dock-btn:active {
-      transform: scale(0.94);
-    }
-
-    .dock-btn.active {
-      background: #25252e;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-    }
-
-    .dock-icon-anim {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transform-origin: center;
-      animation: dockIconWiggle 2.2s ease-in-out infinite;
-    }
-
-    .dock-btn:nth-child(2) .dock-icon-anim {
-      animation-delay: 0.22s;
-    }
-    .dock-btn:nth-child(3) .dock-icon-anim {
-      animation-delay: 0.44s;
-    }
-    .dock-btn:nth-child(4) .dock-icon-anim {
-      animation-delay: 0.66s;
-    }
-    .dock-btn:nth-child(5) .dock-icon-anim {
-      animation-delay: 0.88s;
-    }
-
-    @keyframes dockIconWiggle {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg) scale(1);
-      }
-      25% {
-        transform: translateY(-2.5px) rotate(-6deg) scale(1.07);
-      }
-      50% {
-        transform: translateY(0px) rotate(6deg) scale(1.04);
-      }
-      75% {
-        transform: translateY(-1.5px) rotate(-3deg) scale(1.06);
-      }
-    }
-
-    .dock-btn svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .dock-label {
-      font-size: 10px;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      padding: 10px 4px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: lowercase;
-      line-height: 1.1;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: #262632;
       color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <!-- Kirish qismi -->
+  <!-- Kirish qismi: rasmdagi mushuk-geympad va lavanda fon -->
   <div class="splash-screen" id="splash">
-    <div class="pubg-hero-text">PUBG MOBILE</div>
+    <svg class="cat-gamepad-splash" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="padClip">
+          <path d="M88 86
+                   C74 62 78 32 94 26
+                   C108 21 124 44 134 68
+                   C152 62 208 62 226 68
+                   C236 44 252 21 266 26
+                   C282 32 286 62 272 86
+                   C304 102 320 142 316 188
+                   C312 228 286 244 260 236
+                   C238 228 224 202 204 198
+                   L156 198
+                   C136 202 122 228 100 236
+                   C74 244 48 228 44 188
+                   C40 142 56 102 88 86 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- Orqa dum (egilgan zarg'aldoq dum, uchi oq) -->
+      <path d="M168 192
+               C162 228 164 262 184 278
+               C204 294 236 286 246 264
+               L234 256
+               C226 270 206 274 192 262
+               C180 250 180 222 185 194 Z"
+            fill="#f79c38" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
+      <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
+            fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
+
+      <!-- Geympadning ichki ranglari (chap/o'rta zarg'aldoq, o'ng qismi oq) -->
+      <g clip-path="url(#padClip)">
+        <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
+        <!-- O'ng quloq va o'ng tomon oq bo'lagi -->
+        <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
+              fill="#ffffff" />
+        <!-- Pastki soya chizig'i -->
+        <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
+              fill="#e37c1e" />
+      </g>
+
+      <!-- Geympad tashqi qalin to'q binafsha konturi -->
+      <path d="M88 86
+               C74 62 78 32 94 26
+               C108 21 124 44 134 68
+               C152 62 208 62 226 68
+               C236 44 252 21 266 26
+               C282 32 286 62 272 86
+               C304 102 320 142 316 188
+               C312 228 286 244 260 236
+               C238 228 224 202 204 198
+               L156 198
+               C136 202 122 228 100 236
+               C74 244 48 228 44 188
+               C40 142 56 102 88 86 Z"
+            fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
+
+      <!-- Chap va o'ng quloq ichki chiziqlari -->
+      <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
+            fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+      <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
+            fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Mushuk qoshlari, ko'zlari, burni va og'zi -->
+      <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
+      <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Chap ko'z -->
+      <ellipse cx="144" cy="112" rx="13" ry="16" fill="#2a1868" />
+      <circle cx="148" cy="105" r="4.5" fill="#ffffff" />
+
+      <!-- O'ng ko'z -->
+      <ellipse cx="216" cy="112" rx="13" ry="16" fill="#2a1868" />
+      <circle cx="220" cy="105" r="4.5" fill="#ffffff" />
+
+      <!-- Burun va mushukcha "w" og'zi -->
+      <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
+      <path d="M180 127 V133
+               M164 132 C164 139 175 140 180 133
+               C185 140 196 139 196 132"
+            stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Chap D-pad (plyus tugmasi) -->
+      <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
+            fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
+      <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
+
+      <!-- Ikkita kulrang analog stik -->
+      <g>
+        <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
+        <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
+      </g>
+      <g>
+        <circle cx="216" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
+        <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
+      </g>
+
+      <!-- O'ng tomondagi 4 ta rangli tugma (yuqori qizil, chap ko'k, o'ng sariq, pastki yashil) -->
+      <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
+      <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
+      <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
+      <circle cx="256" cy="155" r="11.5" fill="#52b788" stroke="#2a1868" stroke-width="6" />
+    </svg>
   </div>
 
   <!-- Asosiy sahna -->
-  <div class="app-stage" id="appStage">
-    <!-- TONUC BO'LIMI -->
-    <section class="page-view active" id="view-tonuc" data-target-username="darenkrosa">
-      <div class="tonuc-stage">
-        <div class="tonuc-uc-counter" id="tonucUcCounter">
-          <span id="tonucUcValue">0.00000</span>
-          <img class="tonuc-top-thumb" id="tonucTopThumb" src="" alt="@darenkrosa" />
-        </div>
-        <button
-          type="button"
-          class="tonuc-circle-btn"
-          id="tonucDarenCircleBtn"
-          aria-label="darenkrosa"
-        >
-          <img class="tonuc-circle-img" id="tonucCirclePhoto" src="" alt="@darenkrosa" />
-          <span class="tonuc-circle-name-hidden" id="tonucCircleName">@darenkrosa</span>
-        </button>
+  <div class="app" id="appStage">
+    <div class="top-bar">
+      <div class="stat-card">
+        <span class="stat-label">Balans</span>
+        <span class="stat-value" id="balanceEl">0</span>
       </div>
-    </section>
-
-    <section class="page-view" id="view-boost"></section>
-    <section class="page-view" id="view-support"></section>
-
-    <!-- Chat bo'limi -->
-    <section class="page-view" id="view-chat">
-      <div class="chat-feed" id="chatFeed"></div>
-
-      <!-- Telegram Premium cheklovi xabari (SVG stikerlar bilan) -->
-      <div class="premium-gate-notice" id="premiumGateNotice">
-        <span id="premiumStickerLeftSlot"></span>
-        <div class="premium-gate-text" id="premiumGateText">
-          Telegram premium azo boʻlgan insonga ovozli habar va rasm yokida video tashlash mumkun boʻlsin.
-        </div>
-        <span id="premiumStickerRightSlot"></span>
-        <button type="button" class="premium-gate-close" id="premiumGateCloseBtn" aria-label="Yopish">✕</button>
-      </div>
-
-      <!-- Atmetka / javob berish paneli -->
-      <div class="reply-banner" id="replyBanner">
-        <div class="reply-banner-info">
-          <div class="reply-banner-user" id="replyBannerUser"></div>
-          <div class="reply-banner-snippet" id="replyBannerSnippet"></div>
-        </div>
-        <button type="button" class="reply-cancel-btn" id="replyCancelBtn" aria-label="Bekor qilish">✕</button>
-      </div>
-
-      <div class="chat-composer">
-        <button type="button" class="chat-media-btn" id="openMediaPickerBtn" aria-label="Rasm yoki video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#ffffff" stroke-width="2" />
-            <circle cx="8.5" cy="10" r="1.5" fill="#ffffff" />
-            <path d="M5 17L10 12.5L13.5 15.5L16.5 12.5L19 15" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <form class="chat-input-box" id="chatTextForm" autocomplete="off">
-          <input
-            type="text"
-            class="chat-input"
-            id="chatTextInput"
-            maxlength="300"
-            placeholder="Xabar..."
-          />
-          <button type="submit" class="chat-send-btn" aria-label="Yuborish">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M4 12L20 4L13 20L11 13L4 12Z" fill="currentColor" />
-            </svg>
-          </button>
-        </form>
-
-        <button type="button" class="chat-mic-btn" id="chatMicBtn" aria-label="Ovozli xabar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="9" y="3.5" width="6" height="10.5" rx="3" fill="#ffffff" />
-            <path d="M6.2 11.5C6.2 14.7 8.8 17.3 12 17.3C15.2 17.3 17.8 14.7 17.8 11.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-            <path d="M12 17.3V20.5M9 20.5H15" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Profile bo'limi -->
-    <section class="page-view" id="view-profile">
-      <div class="profile-box">
-        <div class="profile-avatar-wrap">
-          <img class="profile-avatar-img" id="profilePhoto" src="" alt="@darenkrosa" />
-        </div>
-        <div class="profile-name-row">
-          <span class="profile-name-text" id="profileName">@darenkrosa</span>
-          <span id="profileBadgeSlot"></span>
-        </div>
-
-        <button type="button" class="wallet-trigger-btn" id="walletTriggerBtn">
-          <img class="wallet-icon-img" id="walletIconPhoto" src="" alt="@darenkrosa" />
-          <span>wallet</span>
-        </button>
-
-        <div class="wallet-balance-panel" id="walletBalancePanel">
-          <div class="wallet-tap-readout" id="walletTapReadout">0.00000</div>
-
-          <div class="wallet-actions-row">
-            <button type="button" class="wallet-sub-btn" id="walletWithdrawBtn">yechish</button>
-            <button type="button" class="wallet-sub-btn" id="walletTransferBtn">oʻtqazish</button>
-          </div>
-
-          <div class="withdraw-box" id="withdrawBox">
-            <input
-              type="text"
-              class="withdraw-input"
-              id="withdrawIdInput"
-              maxlength="40"
-              placeholder="ID: kiriting"
-            />
-            <div class="withdraw-amount-row">
-              <input
-                type="number"
-                class="withdraw-amount-input"
-                id="withdrawAmountInput"
-                min="60"
-                step="any"
-                placeholder="Miqdor..."
-              />
-              <img class="withdraw-badge-img" id="withdrawBadgePhoto" src="" alt="@darenkrosa" />
-              <span class="withdraw-min-label">minimal 60 uc</span>
-            </div>
-            <button type="button" class="withdraw-submit-btn" id="withdrawSubmitBtn">Yechish</button>
-            <div class="withdraw-status-msg" id="withdrawStatusMsg"></div>
-          </div>
-
-          <div class="transfer-info-box" id="transferInfoBox">
-            oʻtqazish boʻlimi
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pastki 5 ta ikonka -->
-    <nav class="bottom-dock">
-      <div class="dock-grid">
-        <button type="button" class="dock-btn active" data-target="view-tonuc">
-          <span class="dock-icon-anim">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3L20 9.5L12 21L4 9.5L12 3Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
-              <path d="M12 3V21M4 9.5H20" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="dock-label">tonuc</span>
-        </button>
-
-        <button type="button" class="dock-btn" data-target="view-boost">
-          <span class="dock-icon-anim">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="dock-label">boost</span>
-        </button>
-
-        <button type="button" class="dock-btn" data-target="view-support">
-          <span class="dock-icon-anim">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
-              <rect x="3" y="12" width="4" height="7" rx="2" fill="#ffffff" />
-              <rect x="17" y="12" width="4" height="7" rx="2" fill="#ffffff" />
-            </svg>
-          </span>
-          <span class="dock-label">support</span>
-        </button>
-
-        <button type="button" class="dock-btn" data-target="view-chat">
-          <span class="dock-icon-anim">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H9.5L5.5 20.5V17H6.5C5.12 17 4 15.88 4 14.5V6.5Z" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="dock-label">chat</span>
-        </button>
-
-        <button type="button" class="dock-btn" data-target="view-profile">
-          <span class="dock-icon-anim">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8.5" r="3.5" stroke="#ffffff" stroke-width="2.1" />
-              <path d="M5.5 19.5C6.2 16.4 8.8 14.5 12 14.5C15.2 14.5 17.8 16.4 18.5 19.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="dock-label">profile</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- Rasm va Video tanlash uchun oyna -->
-  <div class="media-picker-modal" id="mediaPickerModal">
-    <div class="media-picker-sheet">
-      <div class="media-picker-top">
-        <div class="media-picker-title">Rasm / Video</div>
-        <button type="button" class="media-close-btn" id="mediaCloseBtn">✕</button>
-      </div>
-
-      <div class="media-choice-grid" id="mediaChoiceGrid">
-        <button type="button" class="media-choice-btn" id="pickPhotoBtn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#ffffff" stroke-width="2" />
-            <circle cx="8.5" cy="10" r="1.5" fill="#ffffff" />
-            <path d="M5 17L10 12.5L13.5 15.5L16.5 12.5L19 15" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Rasm</span>
-        </button>
-
-        <button type="button" class="media-choice-btn" id="pickVideoBtn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="6" width="13" height="12" rx="2.5" stroke="#ffffff" stroke-width="2" />
-            <path d="M16 10L21 7.5V16.5L16 14V10Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
-          </svg>
-          <span>Video</span>
-        </button>
-      </div>
-
-      <input type="file" id="photoFileInput" accept="image/*" hidden />
-      <input type="file" id="videoFileInput" accept="video/*" hidden />
-
-      <div class="media-preview-box" id="mediaPreviewBox">
-        <div class="media-preview-frame" id="mediaPreviewFrame"></div>
-        <input
-          type="text"
-          class="media-caption-input"
-          id="mediaCaptionInput"
-          maxlength="200"
-          placeholder="Izoh..."
-        />
-        <button type="button" class="media-send-btn" id="mediaSendBtn">Yuborish</button>
+      <div class="stat-card">
+        <span class="stat-label">Sekundiga</span>
+        <span class="stat-value" id="incomeEl">+0/s</span>
       </div>
     </div>
+
+    <div class="game-zone">
+      <div class="board" id="board"></div>
+
+      <div class="controls-row">
+        <button type="button" class="action-btn primary" id="spawnBtn">+ Yangi Blok (10)</button>
+        <button type="button" class="action-btn" id="autoMergeBtn">Auto Birlashtirish</button>
+      </div>
+
+      <div class="hint-text" id="hintEl">Bir xil raqamli ikkita blokni ketma-ket bosing</div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active">Oʻyin</button>
+      <button type="button" class="nav-btn" id="boostQuickBtn">Tezlik +1</button>
+      <button type="button" class="nav-btn" id="maxLvBtn">Max: L1</button>
+      <button type="button" class="nav-btn" id="resetBtn">Nolga</button>
+    </nav>
   </div>
 
   <script>
@@ -1295,1162 +382,223 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#09090b");
+      tg.setHeaderColor("#b2a4f5");
       tg.setBackgroundColor("#09090b");
     }
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
+      if (tg) {
+        tg.setHeaderColor("#09090b");
+      }
     }, 1800);
 
-    const TARGET_HANDLE = "@darenkrosa";
-    const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
-    const TONUC_UC_STORAGE_KEY = "pubg_mobile_tonuc_uc_v1";
-    const SHARED_DAREN_PHOTO_STORAGE_KEY = "pubg_mobile_shared_darenkrosa_photo_v1";
-    const SHARED_DAREN_TOPIC = "gilosbank_pubg_mobile_darenkrosa_avatar_v12";
-    const SHARED_DAREN_SSE_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}/sse`;
-    const SHARED_DAREN_JSON_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}/json?poll=1&since=24h`;
-    const SHARED_DAREN_PUB_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}`;
+    const STORAGE_KEY = "merge_core_v1_state";
+    const GRID_SIZE = 16;
 
-    const UC_STEP_MICRO = 1; // 1 micro-UC = 0.00001 UC
+    let state = {
+      balance: 50,
+      grid: Array(GRID_SIZE).fill(null),
+      boostMult: 1,
+      spawnCost: 10
+    };
 
-    const profileNameEl = document.getElementById("profileName");
-    const profilePhotoEl = document.getElementById("profilePhoto");
-    const profileBadgeSlot = document.getElementById("profileBadgeSlot");
+    let selectedIndex = null;
 
-    const tonucDarenCircleBtn = document.getElementById("tonucDarenCircleBtn");
-    const tonucCirclePhotoEl = document.getElementById("tonucCirclePhoto");
-    const tonucCircleNameEl = document.getElementById("tonucCircleName");
-    const tonucUcValueEl = document.getElementById("tonucUcValue");
-    const tonucTopThumbEl = document.getElementById("tonucTopThumb");
-
-    const walletTriggerBtn = document.getElementById("walletTriggerBtn");
-    const walletIconPhotoEl = document.getElementById("walletIconPhoto");
-    const walletBalancePanel = document.getElementById("walletBalancePanel");
-    const walletTapReadoutEl = document.getElementById("walletTapReadout");
-    const walletWithdrawBtn = document.getElementById("walletWithdrawBtn");
-    const walletTransferBtn = document.getElementById("walletTransferBtn");
-    const withdrawBox = document.getElementById("withdrawBox");
-    const withdrawIdInput = document.getElementById("withdrawIdInput");
-    const withdrawAmountInput = document.getElementById("withdrawAmountInput");
-    const withdrawBadgePhotoEl = document.getElementById("withdrawBadgePhoto");
-    const withdrawSubmitBtn = document.getElementById("withdrawSubmitBtn");
-    const withdrawStatusMsg = document.getElementById("withdrawStatusMsg");
-    const transferInfoBox = document.getElementById("transferInfoBox");
-
-    const premiumGateNotice = document.getElementById("premiumGateNotice");
-    const premiumGateText = document.getElementById("premiumGateText");
-    const premiumStickerLeftSlot = document.getElementById("premiumStickerLeftSlot");
-    const premiumStickerRightSlot = document.getElementById("premiumStickerRightSlot");
-    const premiumGateCloseBtn = document.getElementById("premiumGateCloseBtn");
-
-    // @darenkrosa uchun oq-qora minimal profil rasmi (hech qachon bo'sh qolmaydi)
-    const darenkrosaFallbackSvg =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-          <rect width="240" height="240" fill="#141419"/>
-          <circle cx="120" cy="90" r="40" fill="#ffffff"/>
-          <path d="M46 202C54 156 82 136 120 136C158 136 186 156 194 202" fill="#ffffff"/>
-        </svg>`
-      );
-
-    function isValidPhotoSrc(val) {
-      if (typeof val !== "string") return false;
-      const trimmed = val.trim();
-      if (!trimmed || trimmed === "{photo}") return false;
-      return /^https?:\/\//i.test(trimmed) || /^data:image\//i.test(trimmed);
-    }
-
-    function loadSharedDarenPhoto() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem(SHARED_DAREN_PHOTO_STORAGE_KEY);
-        if (isValidPhotoSrc(raw)) return raw.trim();
-      } catch (_) {}
-      return darenkrosaFallbackSvg;
-    }
-
-    function saveSharedDarenPhoto(src) {
-      if (!isValidPhotoSrc(src)) return;
-      try {
-        localStorage.setItem(SHARED_DAREN_PHOTO_STORAGE_KEY, src.trim());
-      } catch (_) {}
-    }
-
-    let sharedDarenPhotoSrc = loadSharedDarenPhoto();
-
-    function applyDarenkrosaPhotoEverywhere(src) {
-      const safeSrc = isValidPhotoSrc(src) ? src.trim() : darenkrosaFallbackSvg;
-      sharedDarenPhotoSrc = safeSrc;
-      saveSharedDarenPhoto(safeSrc);
-
-      tonucTopThumbEl.src = safeSrc;
-      tonucCirclePhotoEl.src = safeSrc;
-      walletIconPhotoEl.src = safeSrc;
-      withdrawBadgePhotoEl.src = safeSrc;
-      profilePhotoEl.src = safeSrc;
-    }
-
-    function publishSharedDarenPhoto(src) {
-      if (!isValidPhotoSrc(src) || src.length > 850000) return;
-      try {
-        fetch(SHARED_DAREN_PUB_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8"
-          },
-          body: JSON.stringify({ type: "daren_photo", handle: TARGET_HANDLE, photo: src.trim(), ts: Date.now() })
-        }).catch(() => {});
-      } catch (_) {}
-    }
-
-    function pollSharedDarenPhoto() {
-      fetch(SHARED_DAREN_JSON_URL, { cache: "no-store" })
-        .then((res) => (res.ok ? res.text() : ""))
-        .then((text) => {
-          if (!text) return;
-          const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          for (let i = lines.length - 1; i >= 0; i--) {
-            try {
-              const outer = JSON.parse(lines[i]);
-              const rawMsg = outer && typeof outer.message === "string" ? outer.message : lines[i];
-              const parsed = JSON.parse(rawMsg);
-              if (parsed && parsed.type === "daren_photo" && isValidPhotoSrc(parsed.photo)) {
-                applyDarenkrosaPhotoEverywhere(parsed.photo);
-                break;
-              }
-            } catch (_) {}
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.grid) && parsed.grid.length === GRID_SIZE) {
+            state = { ...state, ...parsed };
           }
-        })
-        .catch(() => {});
-    }
-
-    function connectSharedDarenStream() {
-      pollSharedDarenPhoto();
-      setInterval(pollSharedDarenPhoto, 4000);
-      if (typeof EventSource === "undefined") return;
-      try {
-        const es = new EventSource(SHARED_DAREN_SSE_URL);
-        es.onmessage = (event) => {
-          if (!event || !event.data) return;
-          try {
-            const outer = JSON.parse(event.data);
-            const rawMsg = outer && typeof outer.message === "string" ? outer.message : event.data;
-            const parsed = JSON.parse(rawMsg);
-            if (parsed && parsed.type === "daren_photo" && isValidPhotoSrc(parsed.photo)) {
-              applyDarenkrosaPhotoEverywhere(parsed.photo);
-            }
-          } catch (_) {}
-        };
+        }
       } catch (_) {}
-    }
-
-    // Telegram foydalanuvchi tTelegram profilidagi @darenkrosa rasmi bo'lsa, uni hamma uchun ulashadi, lekin foydalanuvchi o'ziga lichkasiga o'tmaydi
-    function syncTelegramProfile() {
-      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-      const username = u && u.username ? String(u.username).toLowerCase() : "";
-      const livePhoto = u && u.photo_url ? String(u.photo_url) : "";
-      const displayName = u && u.username ? `@${u.username}` : TARGET_HANDLE;
-
-      profileNameEl.textContent = displayName;
-      tonucCircleNameEl.textContent = displayName;
-      profilePhotoEl.alt = displayName;
-      tonucCirclePhotoEl.alt = displayName;
-      tonucTopThumbEl.alt = displayName;
-      walletIconPhotoEl.alt = displayName;
-      withdrawBadgePhotoEl.alt = displayName;
-
-      if (username === "darenkrosa" && isValidPhotoSrc(livePhoto)) {
-        const cleanLive = livePhoto.includes("?") ? livePhoto : `${livePhoto}?v=darenkrosa`;
-        applyDarenkrosaPhotoEverywhere(cleanLive);
-        publishSharedDarenPhoto(cleanLive);
-      } else {
-        applyDarenkrosaPhotoEverywhere(sharedDarenPhotoSrc || loadSharedDarenPhoto());
-      }
-
-      try {
-        localStorage.setItem(
-          PROFILE_STORAGE_KEY,
-          JSON.stringify({
-            name: displayName,
-            username: username || "darenkrosa",
-            photo: sharedDarenPhotoSrc
-          })
-        );
-      } catch (_) {}
-
-      profileBadgeSlot.innerHTML = "";
-      profileBadgeSlot.appendChild(createPremiumBadgeSvg());
-    }
-
-    function loadUcMicroUnits() {
-      try {
-        const raw = localStorage.getItem(TONUC_UC_STORAGE_KEY);
-        const val = parseInt(raw || "0", 10);
-        return Number.isFinite(val) && val >= 0 ? val : 0;
-      } catch (_) {
-        return 0;
+      if (!state.grid.some(Boolean)) {
+        state.grid[0] = { lv: 1 };
+        state.grid[1] = { lv: 1 };
       }
     }
 
-    function saveUcMicroUnits(units) {
+    function saveState() {
       try {
-        localStorage.setItem(TONUC_UC_STORAGE_KEY, String(Math.max(0, units)));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (_) {}
     }
 
-    function formatUcNumberFromMicro(units) {
-      const safeUnits = Math.max(0, Math.floor(Number(units) || 0));
-      const whole = Math.floor(safeUnits / 100000);
-      const frac = String(safeUnits % 100000).padStart(5, "0");
-      return `${whole}.${frac}`;
+    function calcIncomePerSec() {
+      let sum = 0;
+      for (const item of state.grid) {
+        if (item && item.lv) {
+          sum += Math.pow(2, item.lv - 1);
+        }
+      }
+      return sum * state.boostMult;
     }
 
-    function refreshAllUcDisplays() {
-      const formatted = formatUcNumberFromMicro(currentUcMicro);
-      tonucUcValueEl.textContent = formatted;
-      walletTapReadoutEl.textContent = formatted;
+    function getMaxLevel() {
+      let max = 1;
+      for (const item of state.grid) {
+        if (item && item.lv > max) max = item.lv;
+      }
+      return max;
     }
 
-    let currentUcMicro = loadUcMicroUnits();
-    refreshAllUcDisplays();
-
-    walletTriggerBtn.addEventListener("click", () => {
-      refreshAllUcDisplays();
-      walletBalancePanel.classList.toggle("open");
-    });
-
-    walletWithdrawBtn.addEventListener("click", () => {
-      walletWithdrawBtn.classList.add("active");
-      walletTransferBtn.classList.remove("active");
-      withdrawBox.classList.add("open");
-      transferInfoBox.classList.remove("open");
-      withdrawStatusMsg.textContent = "";
-    });
-
-    walletTransferBtn.addEventListener("click", () => {
-      walletTransferBtn.classList.add("active");
-      walletWithdrawBtn.classList.remove("active");
-      transferInfoBox.classList.add("open");
-      withdrawBox.classList.remove("open");
-    });
-
-    withdrawSubmitBtn.addEventListener("click", () => {
-      const playerId = withdrawIdInput.value.trim();
-      const amountVal = parseFloat(withdrawAmountInput.value);
-
-      if (!playerId) {
-        withdrawStatusMsg.textContent = "ID: kiriting";
+    function spawnUnit() {
+      if (state.balance < state.spawnCost) {
+        document.getElementById("hintEl").textContent = `Yetarli balans yoʻq (${state.spawnCost} kerak)`;
         return;
       }
-      if (!Number.isFinite(amountVal) || amountVal < 60) {
-        withdrawStatusMsg.textContent = "minimal 60 uc";
+      const emptyIndices = [];
+      for (let i = 0; i < GRID_SIZE; i++) {
+        if (!state.grid[i]) emptyIndices.push(i);
+      }
+      if (!emptyIndices.length) {
+        document.getElementById("hintEl").textContent = "Maydon toʻla — bloklarni birlashtiring";
+        return;
+      }
+      state.balance -= state.spawnCost;
+      const randIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+      state.grid[randIdx] = { lv: 1 };
+      document.getElementById("hintEl").textContent = "Yangi L1 blok qoʻshildi";
+      saveState();
+      render();
+    }
+
+    function handleCellClick(idx) {
+      const clicked = state.grid[idx];
+
+      if (selectedIndex === null) {
+        if (!clicked) return;
+        selectedIndex = idx;
+        render();
         return;
       }
 
-      const requiredMicro = Math.round(amountVal * 100000);
-      if (requiredMicro > currentUcMicro) {
-        withdrawStatusMsg.textContent = "minimal 60 uc";
+      if (selectedIndex === idx) {
+        selectedIndex = null;
+        render();
         return;
       }
 
-      currentUcMicro -= requiredMicro;
-      saveUcMicroUnits(currentUcMicro);
-      refreshAllUcDisplays();
-      withdrawIdInput.value = "";
-      withdrawAmountInput.value = "";
-      withdrawStatusMsg.textContent = `ID ${playerId} — ${amountVal} uc`;
-    });
-
-    // OQ RANGDAGI QIMIRLOVCHI SVG PREMIUM GALOCHKA
-    function createPremiumBadgeSvg() {
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("class", "premium-verified-svg");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", "none");
-
-      const badge = document.createElementNS(svgNS, "path");
-      badge.setAttribute(
-        "d",
-        "M12 2.2L14.6 4.1L17.8 3.9L19.1 6.9L21.8 8.7L21.1 11.9L22.2 14.9L19.9 17.1L19.3 20.3L16.1 20.8L13.8 23L10.8 21.8L7.6 22.4L5.8 19.7L2.8 18.6L3.2 15.4L1.5 12.6L3.4 10L3.5 6.8L6.6 5.6L8.3 2.9L11.4 3.5L12 2.2Z"
-      );
-      badge.setAttribute("fill", "#ffffff");
-
-      const check = document.createElementNS(svgNS, "path");
-      check.setAttribute("d", "M8.3 12.3L10.8 14.8L15.9 9.6");
-      check.setAttribute("stroke", "#09090b");
-      check.setAttribute("stroke-width", "2.4");
-      check.setAttribute("stroke-linecap", "round");
-      check.setAttribute("stroke-linejoin", "round");
-
-      svg.appendChild(badge);
-      svg.appendChild(check);
-      return svg;
-    }
-
-    // OQ RANGDAGI SVG PREMIUM STIKERLAR (ODDIY EMOJISIZ)
-    function createPremiumStickerSvg(variant, large) {
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("class", large ? "premium-sticker-svg premium-sticker-lg" : "premium-sticker-svg");
-      svg.setAttribute("viewBox", "0 0 32 32");
-      svg.setAttribute("fill", "none");
-
-      const bgCircle = document.createElementNS(svgNS, "circle");
-      bgCircle.setAttribute("cx", "16");
-      bgCircle.setAttribute("cy", "16");
-      bgCircle.setAttribute("r", "13.5");
-      bgCircle.setAttribute("fill", "#ffffff");
-      svg.appendChild(bgCircle);
-
-      if (variant === "crown") {
-        const crown = document.createElementNS(svgNS, "path");
-        crown.setAttribute("d", "M7.5 20.5L9.2 11.5L13.5 15.8L16 10.2L18.5 15.8L22.8 11.5L24.5 20.5H7.5Z");
-        crown.setAttribute("fill", "#09090b");
-        crown.setAttribute("stroke", "#09090b");
-        crown.setAttribute("stroke-width", "1.1");
-        crown.setAttribute("stroke-linejoin", "round");
-        svg.appendChild(crown);
-
-        const baseBar = document.createElementNS(svgNS, "rect");
-        baseBar.setAttribute("x", "8");
-        baseBar.setAttribute("y", "22");
-        baseBar.setAttribute("width", "16");
-        baseBar.setAttribute("height", "2.2");
-        baseBar.setAttribute("rx", "1.1");
-        baseBar.setAttribute("fill", "#09090b");
-        svg.appendChild(baseBar);
-      } else {
-        const star = document.createElementNS(svgNS, "path");
-        star.setAttribute("d", "M16 7.5L18.4 12.8L24.2 13.5L19.9 17.5L21.1 23.2L16 20.3L10.9 23.2L12.1 17.5L7.8 13.5L13.6 12.8L16 7.5Z");
-        star.setAttribute("fill", "#09090b");
-        svg.appendChild(star);
-      }
-
-      return svg;
-    }
-
-    premiumStickerLeftSlot.appendChild(createPremiumStickerSvg("crown", true));
-    premiumStickerRightSlot.appendChild(createPremiumStickerSvg("star", true));
-
-    // TONUC DUMOLOQ TUGMASI: LICHKAGA OLIB O'TMAYDI, HAR 1 BOSGANDA +0,00001 UC BERADI
-    tonucDarenCircleBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      currentUcMicro += UC_STEP_MICRO;
-      saveUcMicroUnits(currentUcMicro);
-      refreshAllUcDisplays();
-
-      tonucDarenCircleBtn.classList.remove("tap-pulse");
-      void tonucDarenCircleBtn.offsetWidth;
-      tonucDarenCircleBtn.classList.add("tap-pulse");
-      setTimeout(() => {
-        tonucDarenCircleBtn.classList.remove("tap-pulse");
-      }, 130);
-
-      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
-        tg.HapticFeedback.impactOccurred("light");
-      }
-    });
-
-    syncTelegramProfile();
-    connectSharedDarenStream();
-    window.addEventListener("focus", syncTelegramProfile);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        syncTelegramProfile();
-        pollSharedDarenPhoto();
-      }
-    });
-    if (tg && typeof tg.onEvent === "function") {
-      tg.onEvent("viewportChanged", syncTelegramProfile);
-      tg.onEvent("themeChanged", syncTelegramProfile);
-    }
-
-    const dockButtons = document.querySelectorAll(".dock-btn");
-    const pageViews = document.querySelectorAll(".page-view");
-
-    dockButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.target;
-        dockButtons.forEach((item) => item.classList.remove("active"));
-        btn.classList.add("active");
-        pageViews.forEach((view) => {
-          view.classList.toggle("active", view.id === targetId);
-        });
-        if (targetId === "view-profile" || targetId === "view-tonuc") {
-          syncTelegramProfile();
-          refreshAllUcDisplays();
-        }
-      });
-    });
-
-    function getCurrentTelegramUser() {
-      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    }
-
-    function isTelegramPremiumUser() {
-      const u = getCurrentTelegramUser();
-      if (!u) return false;
-      return Boolean(u.is_premium);
-    }
-
-    function getSenderName() {
-      const u = getCurrentTelegramUser();
-      if (u && u.username) return `@${u.username}`;
-      const full = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
-      return full || TARGET_HANDLE;
-    }
-
-    function getSenderPhoto() {
-      return sharedDarenPhotoSrc || darenkrosaFallbackSvg;
-    }
-
-    function showPremiumRestrictionNotice() {
-      premiumGateText.textContent =
-        "Telegram premium azo boʻlgan insonga ovozli habar va rasm yokida video tashlash mumkun boʻlsin.";
-      premiumGateNotice.classList.add("show");
-    }
-
-    premiumGateCloseBtn.addEventListener("click", () => {
-      premiumGateNotice.classList.remove("show");
-    });
-
-    // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v12";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v12";
-    const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
-    const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
-    const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
-
-    const chatChannel =
-      typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v12")
-        : null;
-
-    const chatFeed = document.getElementById("chatFeed");
-    const chatTextForm = document.getElementById("chatTextForm");
-    const chatTextInput = document.getElementById("chatTextInput");
-    const chatMicBtn = document.getElementById("chatMicBtn");
-
-    const replyBanner = document.getElementById("replyBanner");
-    const replyBannerUser = document.getElementById("replyBannerUser");
-    const replyBannerSnippet = document.getElementById("replyBannerSnippet");
-    const replyCancelBtn = document.getElementById("replyCancelBtn");
-
-    const openMediaPickerBtn = document.getElementById("openMediaPickerBtn");
-    const mediaPickerModal = document.getElementById("mediaPickerModal");
-    const mediaCloseBtn = document.getElementById("mediaCloseBtn");
-    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
-    const pickVideoBtn = document.getElementById("pickVideoBtn");
-    const photoFileInput = document.getElementById("photoFileInput");
-    const videoFileInput = document.getElementById("videoFileInput");
-    const mediaPreviewBox = document.getElementById("mediaPreviewBox");
-    const mediaPreviewFrame = document.getElementById("mediaPreviewFrame");
-    const mediaCaptionInput = document.getElementById("mediaCaptionInput");
-    const mediaSendBtn = document.getElementById("mediaSendBtn");
-
-    let activeReplyTarget = null;
-    let pendingMediaBlob = null;
-    let pendingMediaKind = null;
-    let pendingMediaPreviewUrl = "";
-
-    let currentAudioEl = null;
-    let currentBtnEl = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let isUploadingVoice = false;
-    let isUploadingMedia = false;
-    let seenMessageIds = new Set();
-
-    function getMessageSnippet(msg) {
-      if (!msg) return "";
-      if (msg.type === "voice") return `Ovoz (${msg.duration || "0:01"})`;
-      if (msg.type === "image") return msg.text ? `Rasm: ${msg.text}` : "Rasm";
-      if (msg.type === "video") return msg.text ? `Video: ${msg.text}` : "Video";
-      return msg.text || "";
-    }
-
-    function setReplyTarget(msg) {
-      if (!msg) {
-        activeReplyTarget = null;
-        replyBanner.classList.remove("active");
-        replyBannerUser.textContent = "";
-        replyBannerSnippet.textContent = "";
+      const source = state.grid[selectedIndex];
+      if (!source) {
+        selectedIndex = null;
+        render();
         return;
       }
-      activeReplyTarget = {
-        id: msg.id,
-        sender: msg.sender || TARGET_HANDLE,
-        snippet: getMessageSnippet(msg)
-      };
-      replyBannerUser.textContent = activeReplyTarget.sender;
-      replyBannerSnippet.textContent = activeReplyTarget.snippet;
-      replyBanner.classList.add("active");
-      chatTextInput.focus();
-    }
 
-    replyCancelBtn.addEventListener("click", () => setReplyTarget(null));
-
-    function loadMessages() {
-      try {
-        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveMessages(list) {
-      try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list.slice(-100)));
-      } catch (_) {}
-    }
-
-    function isValidMediaSrc(val) {
-      if (typeof val !== "string" || !val.trim()) return false;
-      return /^https?:\/\//i.test(val) || /^data:(audio|image|video)\//i.test(val);
-    }
-
-    function isValidChatMessage(msgObj) {
-      if (!msgObj || !msgObj.id || typeof msgObj.id !== "string") return false;
-      if (msgObj.type === "text" && typeof msgObj.text === "string" && msgObj.text.trim()) {
-        return true;
-      }
-      if (msgObj.type === "voice" && isValidMediaSrc(msgObj.audioSrc)) {
-        return true;
-      }
-      if ((msgObj.type === "image" || msgObj.type === "video") && isValidMediaSrc(msgObj.mediaSrc)) {
-        return true;
-      }
-      return false;
-    }
-
-    function integrateIncomingMessage(msgObj, broadcastRemote) {
-      if (!isValidChatMessage(msgObj)) return;
-      if (seenMessageIds.has(msgObj.id)) return;
-      seenMessageIds.add(msgObj.id);
-
-      const currentList = loadMessages();
-      if (!currentList.some((item) => item.id === msgObj.id)) {
-        currentList.push(msgObj);
-        saveMessages(currentList);
+      if (!clicked) {
+        state.grid[idx] = source;
+        state.grid[selectedIndex] = null;
+        selectedIndex = null;
+        document.getElementById("hintEl").textContent = "Blok koʻchirildi";
+        saveState();
+        render();
+        return;
       }
 
-      renderMessages();
+      if (clicked.lv === source.lv) {
+        const nextLv = source.lv + 1;
+        state.grid[idx] = { lv: nextLv };
+        state.grid[selectedIndex] = null;
+        selectedIndex = null;
+        const bonus = nextLv * 15;
+        state.balance += bonus;
+        document.getElementById("hintEl").textContent = `Merge! L${nextLv} ochildi (+${bonus} bonus)`;
+        saveState();
+        render();
+        return;
+      }
 
-      if (broadcastRemote) {
-        if (chatChannel) {
-          chatChannel.postMessage({ type: "new_msg", payload: msgObj });
+      selectedIndex = idx;
+      render();
+    }
+
+    function autoMergeOnce() {
+      const byLv = new Map();
+      for (let i = 0; i < GRID_SIZE; i++) {
+        const unit = state.grid[i];
+        if (!unit) continue;
+        if (byLv.has(unit.lv)) {
+          const firstIdx = byLv.get(unit.lv);
+          const nextLv = unit.lv + 1;
+          state.grid[firstIdx] = { lv: nextLv };
+          state.grid[i] = null;
+          selectedIndex = null;
+          state.balance += nextLv * 10;
+          document.getElementById("hintEl").textContent = `Auto-merge: L${nextLv} yaratildi`;
+          saveState();
+          render();
+          return;
         }
-        publishRealtimeMessage(msgObj);
+        byLv.set(unit.lv, i);
       }
+      document.getElementById("hintEl").textContent = "Qoʻshiladigan bir xil blok topilmadi";
     }
 
-    function publishRealtimeMessage(msgObj) {
-      try {
-        const payloadStr = JSON.stringify(msgObj);
-        if (payloadStr.length > 900000) return;
-        fetch(REALTIME_PUB_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8"
-          },
-          body: payloadStr
-        }).catch(() => {});
-      } catch (_) {}
-    }
+    function render() {
+      document.getElementById("balanceEl").textContent = Math.floor(state.balance).toLocaleString("en-US");
+      document.getElementById("incomeEl").textContent = `+${calcIncomePerSec()}/s`;
+      document.getElementById("spawnBtn").textContent = `+ Yangi Blok (${state.spawnCost})`;
+      document.getElementById("maxLvBtn").textContent = `Max: L${getMaxLevel()}`;
 
-    function parseAndApplyRealtimePayload(rawText) {
-      if (!rawText) return;
-      try {
-        const outer = JSON.parse(rawText);
-        if (outer && outer.event && outer.event !== "message") return;
-        const innerRaw = outer && typeof outer.message === "string" ? outer.message : rawText;
-        const parsedMsg = JSON.parse(innerRaw);
-        if (isValidChatMessage(parsedMsg)) {
-          integrateIncomingMessage(parsedMsg, false);
-        }
-      } catch (_) {}
-    }
+      const boardEl = document.getElementById("board");
+      boardEl.innerHTML = "";
 
-    function pollRealtimeHistory() {
-      fetch(REALTIME_JSON_URL, { cache: "no-store" })
-        .then((res) => (res.ok ? res.text() : ""))
-        .then((text) => {
-          if (!text) return;
-          text
-            .split(/\r?\n/)
-            .map((line) => line.trim())
-            .filter(Boolean)
-            .forEach((line) => parseAndApplyRealtimePayload(line));
-        })
-        .catch(() => {});
-    }
-
-    function connectRealtimeStream() {
-      pollRealtimeHistory();
-      setInterval(pollRealtimeHistory, 3500);
-
-      if (typeof EventSource === "undefined") return;
-      try {
-        const es = new EventSource(REALTIME_SSE_URL);
-        es.onmessage = (event) => {
-          if (event && event.data) {
-            parseAndApplyRealtimePayload(event.data);
-          }
-        };
-      } catch (_) {}
-    }
-
-    function formatClock(sec) {
-      const s = Math.max(0, Math.floor(Number(sec) || 0));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? "0" + r : r}`;
-    }
-
-    function toggleVoicePlayback(audioEl, btnEl, timeEl, fallbackLabel) {
-      if (!audioEl) return;
-
-      if (currentAudioEl && currentAudioEl !== audioEl) {
-        currentAudioEl.pause();
-        currentAudioEl.currentTime = 0;
-        if (currentBtnEl) currentBtnEl.classList.remove("playing");
-      }
-
-      currentAudioEl = audioEl;
-      currentBtnEl = btnEl;
-
-      if (audioEl.paused) {
-        const p = audioEl.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            if (timeEl && !timeEl.textContent) {
-              timeEl.textContent = fallbackLabel || "0:01";
-            }
-          });
-        }
-      } else {
-        audioEl.pause();
-      }
-    }
-
-    function renderMessages() {
-      const messages = loadMessages();
-      const activeAvatar = getSenderPhoto();
-
-      messages.forEach((m) => {
-        if (m && m.id) seenMessageIds.add(m.id);
-      });
-
-      chatFeed.innerHTML = "";
-
-      messages.forEach((m) => {
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble";
-        bubble.addEventListener("click", (ev) => {
-          if (ev.target.closest("audio, video, button")) return;
-          setReplyTarget(m);
-        });
-
-        const header = document.createElement("div");
-        header.className = "msg-header";
-
-        const senderWrap = document.createElement("div");
-        senderWrap.className = "msg-sender-wrap";
-
-        const avatarImg = document.createElement("img");
-        avatarImg.className = "msg-sender-avatar";
-        avatarImg.src = activeAvatar;
-        avatarImg.alt = m.sender || TARGET_HANDLE;
-
-        const sender = document.createElement("span");
-        sender.className = "msg-sender";
-        sender.textContent = m.sender || TARGET_HANDLE;
-
-        senderWrap.appendChild(avatarImg);
-        senderWrap.appendChild(sender);
-        if (m.senderPremium) {
-          senderWrap.appendChild(createPremiumBadgeSvg());
-        }
-
-        const replyBtn = document.createElement("button");
-        replyBtn.type = "button";
-        replyBtn.className = "msg-reply-tag";
-        replyBtn.textContent = "@";
-        replyBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          setReplyTarget(m);
-        });
-
-        header.appendChild(senderWrap);
-        header.appendChild(replyBtn);
-        bubble.appendChild(header);
-
-        if (m.replyTo && (m.replyTo.sender || m.replyTo.snippet)) {
-          const quoteBox = document.createElement("div");
-          quoteBox.className = "msg-quoted-box";
-
-          const qAuthor = document.createElement("div");
-          qAuthor.className = "msg-quoted-author";
-          qAuthor.textContent = m.replyTo.sender || TARGET_HANDLE;
-
-          const qText = document.createElement("div");
-          qText.className = "msg-quoted-text";
-          qText.textContent = m.replyTo.snippet || "";
-
-          quoteBox.appendChild(qAuthor);
-          quoteBox.appendChild(qText);
-          bubble.appendChild(quoteBox);
-        }
-
-        if (m.type === "voice" && m.audioSrc) {
-          const voiceCard = document.createElement("div");
-          voiceCard.className = "voice-card";
-
-          const controlsRow = document.createElement("div");
-          controlsRow.className = "voice-controls-row";
-
-          const playBtn = document.createElement("button");
-          playBtn.type = "button";
-          playBtn.className = "voice-play-btn";
-          playBtn.innerHTML = `
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <polygon points="6,4 20,12 6,20" fill="#ffffff" />
-            </svg>
-            <span>${m.duration || "0:01"}</span>
+      for (let i = 0; i < GRID_SIZE; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        if (state.grid[i]) {
+          cell.classList.add("has-unit");
+          if (selectedIndex === i) cell.classList.add("selected");
+          cell.innerHTML = `
+            <span class="unit-lv">L${state.grid[i].lv}</span>
+            <span class="unit-tag">CORE</span>
           `;
-
-          const timeLabel = document.createElement("span");
-          timeLabel.className = "voice-time-label";
-          timeLabel.textContent = m.duration || "0:01";
-
-          const audioEl = document.createElement("audio");
-          audioEl.className = "voice-player";
-          audioEl.controls = true;
-          audioEl.preload = "auto";
-          audioEl.src = m.audioSrc;
-
-          audioEl.addEventListener("loadedmetadata", () => {
-            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-              timeLabel.textContent = formatClock(audioEl.duration);
-            }
-          });
-
-          audioEl.addEventListener("timeupdate", () => {
-            if (!audioEl.paused && isFinite(audioEl.duration) && audioEl.duration > 0) {
-              timeLabel.textContent = `${formatClock(audioEl.currentTime)} / ${formatClock(audioEl.duration)}`;
-            }
-          });
-
-          playBtn.addEventListener("click", () => {
-            toggleVoicePlayback(audioEl, playBtn, timeLabel, m.duration);
-          });
-
-          audioEl.addEventListener("play", () => {
-            if (currentAudioEl && currentAudioEl !== audioEl) {
-              currentAudioEl.pause();
-              currentAudioEl.currentTime = 0;
-              if (currentBtnEl) currentBtnEl.classList.remove("playing");
-            }
-            currentAudioEl = audioEl;
-            currentBtnEl = playBtn;
-            playBtn.classList.add("playing");
-          });
-
-          audioEl.addEventListener("pause", () => {
-            playBtn.classList.remove("playing");
-          });
-
-          audioEl.addEventListener("ended", () => {
-            playBtn.classList.remove("playing");
-            if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-              timeLabel.textContent = formatClock(audioEl.duration);
-            } else {
-              timeLabel.textContent = m.duration || "0:01";
-            }
-          });
-
-          controlsRow.appendChild(playBtn);
-          controlsRow.appendChild(timeLabel);
-          voiceCard.appendChild(controlsRow);
-          voiceCard.appendChild(audioEl);
-          bubble.appendChild(voiceCard);
-        } else if (m.type === "image" && m.mediaSrc) {
-          const img = document.createElement("img");
-          img.className = "msg-media-img";
-          img.src = m.mediaSrc;
-          img.alt = m.text || "Rasm";
-          bubble.appendChild(img);
-
-          if (m.text && m.text.trim()) {
-            const cap = document.createElement("div");
-            cap.className = "msg-text";
-            cap.textContent = m.text.trim();
-            bubble.appendChild(cap);
-          }
-        } else if (m.type === "video" && m.mediaSrc) {
-          const vid = document.createElement("video");
-          vid.className = "msg-media-video";
-          vid.controls = true;
-          vid.playsInline = true;
-          vid.preload = "metadata";
-          vid.src = m.mediaSrc;
-          bubble.appendChild(vid);
-
-          if (m.text && m.text.trim()) {
-            const cap = document.createElement("div");
-            cap.className = "msg-text";
-            cap.textContent = m.text.trim();
-            bubble.appendChild(cap);
-          }
-        } else {
-          const body = document.createElement("div");
-          body.className = "msg-text";
-          body.textContent = m.text || "";
-          bubble.appendChild(body);
         }
-
-        chatFeed.appendChild(bubble);
-      });
-
-      chatFeed.scrollTop = chatFeed.scrollHeight;
-    }
-
-    function buildSenderMeta() {
-      const u = getCurrentTelegramUser();
-      return {
-        sender: getSenderName(),
-        senderId: u && u.id ? String(u.id) : "",
-        senderPhoto: getSenderPhoto(),
-        senderPremium: isTelegramPremiumUser()
-      };
-    }
-
-    chatTextForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = chatTextInput.value.trim();
-      if (!text) return;
-
-      const meta = buildSenderMeta();
-      const msgObj = {
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-        type: "text",
-        ...meta,
-        text,
-        replyTo: activeReplyTarget ? { ...activeReplyTarget } : null
-      };
-
-      chatTextInput.value = "";
-      setReplyTarget(null);
-      integrateIncomingMessage(msgObj, true);
-    });
-
-    function blobToDataUrl(blob) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => resolve("");
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    async function uploadBlobToHost(blob, filename) {
-      try {
-        const fd = new FormData();
-        fd.append("reqtype", "fileupload");
-        fd.append("fileToUpload", blob, filename);
-        const res = await fetch("https://catbox.moe/user/api.php", {
-          method: "POST",
-          body: fd
-        });
-        if (res.ok) {
-          const url = (await res.text()).trim();
-          if (/^https?:\/\//i.test(url)) {
-            return url;
-          }
-        }
-      } catch (_) {}
-
-      try {
-        const fd2 = new FormData();
-        fd2.append("file", blob, filename);
-        const res2 = await fetch("https://0x0.st", {
-          method: "POST",
-          body: fd2
-        });
-        if (res2.ok) {
-          const url2 = (await res2.text()).trim();
-          if (/^https?:\/\//i.test(url2)) {
-            return url2;
-          }
-        }
-      } catch (_) {}
-
-      return "";
-    }
-
-    // RASM VA VIDEO TANLASH INTERFEYSI (FAQAT TELEGRAM PREMIUM)
-    function resetMediaPicker() {
-      pendingMediaBlob = null;
-      pendingMediaKind = null;
-      if (pendingMediaPreviewUrl) {
-        URL.revokeObjectURL(pendingMediaPreviewUrl);
-        pendingMediaPreviewUrl = "";
+        cell.addEventListener("click", () => handleCellClick(i));
+        boardEl.appendChild(cell);
       }
-      mediaPreviewFrame.innerHTML = "";
-      mediaCaptionInput.value = "";
-      mediaPreviewBox.classList.remove("active");
-      mediaChoiceGrid.style.display = "grid";
-      photoFileInput.value = "";
-      videoFileInput.value = "";
     }
 
-    function openMediaPicker() {
-      if (!isTelegramPremiumUser()) {
-        showPremiumRestrictionNotice();
-        return;
-      }
-      resetMediaPicker();
-      mediaPickerModal.classList.add("open");
-    }
-
-    function closeMediaPicker() {
-      mediaPickerModal.classList.remove("open");
-      resetMediaPicker();
-    }
-
-    openMediaPickerBtn.addEventListener("click", openMediaPicker);
-    mediaCloseBtn.addEventListener("click", closeMediaPicker);
-    mediaPickerModal.addEventListener("click", (e) => {
-      if (e.target === mediaPickerModal) closeMediaPicker();
-    });
-
-    pickPhotoBtn.addEventListener("click", () => {
-      if (!isTelegramPremiumUser()) {
-        closeMediaPicker();
-        showPremiumRestrictionNotice();
-        return;
-      }
-      photoFileInput.click();
-    });
-
-    pickVideoBtn.addEventListener("click", () => {
-      if (!isTelegramPremiumUser()) {
-        closeMediaPicker();
-        showPremiumRestrictionNotice();
-        return;
-      }
-      videoFileInput.click();
-    });
-
-    function handleSelectedMediaFile(file, kind) {
-      if (!file) return;
-      pendingMediaBlob = file;
-      pendingMediaKind = kind;
-      if (pendingMediaPreviewUrl) {
-        URL.revokeObjectURL(pendingMediaPreviewUrl);
-      }
-      pendingMediaPreviewUrl = URL.createObjectURL(file);
-      mediaPreviewFrame.innerHTML = "";
-
-      if (kind === "image") {
-        const img = document.createElement("img");
-        img.src = pendingMediaPreviewUrl;
-        img.alt = "Preview";
-        mediaPreviewFrame.appendChild(img);
+    document.getElementById("spawnBtn").addEventListener("click", spawnUnit);
+    document.getElementById("autoMergeBtn").addEventListener("click", autoMergeOnce);
+    document.getElementById("boostQuickBtn").addEventListener("click", () => {
+      const cost = state.boostMult * 100;
+      if (state.balance >= cost) {
+        state.balance -= cost;
+        state.boostMult += 1;
+        document.getElementById("hintEl").textContent = `Tezlik oshdi! Koʻpaytma: x${state.boostMult}`;
+        saveState();
+        render();
       } else {
-        const vid = document.createElement("video");
-        vid.src = pendingMediaPreviewUrl;
-        vid.controls = true;
-        vid.playsInline = true;
-        mediaPreviewFrame.appendChild(vid);
+        document.getElementById("hintEl").textContent = `Tezlik uchun ${cost} balans kerak`;
       }
-
-      mediaChoiceGrid.style.display = "none";
-      mediaPreviewBox.classList.add("active");
-    }
-
-    photoFileInput.addEventListener("change", () => {
-      const f = photoFileInput.files && photoFileInput.files[0];
-      if (f) handleSelectedMediaFile(f, "image");
     });
 
-    videoFileInput.addEventListener("change", () => {
-      const f = videoFileInput.files && videoFileInput.files[0];
-      if (f) handleSelectedMediaFile(f, "video");
-    });
-
-    mediaSendBtn.addEventListener("click", async () => {
-      if (!isTelegramPremiumUser()) {
-        closeMediaPicker();
-        showPremiumRestrictionNotice();
-        return;
-      }
-      if (!pendingMediaBlob || !pendingMediaKind || isUploadingMedia) return;
-
-      isUploadingMedia = true;
-      openMediaPickerBtn.classList.add("uploading");
-      mediaSendBtn.disabled = true;
-
-      const ext = pendingMediaKind === "image"
-        ? ((pendingMediaBlob.type && pendingMediaBlob.type.split("/")[1]) || "jpg").split(";")[0]
-        : ((pendingMediaBlob.type && pendingMediaBlob.type.split("/")[1]) || "mp4").split(";")[0];
-      const fileName = `${pendingMediaKind}_${Date.now()}.${ext}`;
-
-      let mediaSrc = await uploadBlobToHost(pendingMediaBlob, fileName);
-      if (!mediaSrc && pendingMediaBlob.size <= 1600000) {
-        mediaSrc = await blobToDataUrl(pendingMediaBlob);
-      }
-
-      const caption = mediaCaptionInput.value.trim();
-      const replySnapshot = activeReplyTarget ? { ...activeReplyTarget } : null;
-      const kindSnapshot = pendingMediaKind;
-
-      isUploadingMedia = false;
-      openMediaPickerBtn.classList.remove("uploading");
-      mediaSendBtn.disabled = false;
-      closeMediaPicker();
-
-      if (!mediaSrc) return;
-
-      const meta = buildSenderMeta();
-      const msgObj = {
-        id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-        type: kindSnapshot,
-        ...meta,
-        mediaSrc,
-        text: caption,
-        replyTo: replySnapshot
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = {
+        balance: 50,
+        grid: [{ lv: 1 }, { lv: 1 }, ...Array(GRID_SIZE - 2).fill(null)],
+        boostMult: 1,
+        spawnCost: 10
       };
-
-      setReplyTarget(null);
-      integrateIncomingMessage(msgObj, true);
+      selectedIndex = null;
+      saveState();
+      render();
+      document.getElementById("hintEl").textContent = "Oʻyin yangidan boshlandi";
     });
 
-    // OVOZLI XABAR YOZISH VA YUBORISH (FAQAT TELEGRAM PREMIUM)
-    async function startVoiceRecording() {
-      if (!isTelegramPremiumUser()) {
-        showPremiumRestrictionNotice();
-        return;
-      }
-      if (isUploadingVoice) return;
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        const startedAt = Date.now();
-        mediaRecorder = new MediaRecorder(stream);
+    setInterval(() => {
+      state.balance += calcIncomePerSec();
+      saveState();
+      document.getElementById("balanceEl").textContent = Math.floor(state.balance).toLocaleString("en-US");
+    }, 1000);
 
-        mediaRecorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) {
-            audioChunks.push(ev.data);
-          }
-        };
-
-        mediaRecorder.onstop = async () => {
-          stream.getTracks().forEach((track) => track.stop());
-          const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-          const durationLabel = formatClock(elapsedSec);
-          const replySnapshot = activeReplyTarget ? { ...activeReplyTarget } : null;
-
-          if (!audioChunks.length) return;
-          const mimeType = mediaRecorder.mimeType || "audio/webm";
-          const blob = new Blob(audioChunks, { type: mimeType });
-          const ext = mimeType.includes("ogg")
-            ? "ogg"
-            : mimeType.includes("mp4") || mimeType.includes("m4a")
-            ? "m4a"
-            : "webm";
-
-          isUploadingVoice = true;
-          chatMicBtn.classList.add("uploading");
-
-          let audioSrc = await uploadBlobToHost(blob, `voice_${Date.now()}.${ext}`);
-          if (!audioSrc && blob.size <= 1500000) {
-            audioSrc = await blobToDataUrl(blob);
-          }
-
-          isUploadingVoice = false;
-          chatMicBtn.classList.remove("uploading");
-
-          if (!audioSrc) return;
-
-          const meta = buildSenderMeta();
-          const msgObj = {
-            id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-            type: "voice",
-            ...meta,
-            audioSrc,
-            duration: durationLabel,
-            replyTo: replySnapshot
-          };
-
-          setReplyTarget(null);
-          integrateIncomingMessage(msgObj, true);
-        };
-
-        mediaRecorder.start();
-        isRecording = true;
-        chatMicBtn.classList.add("recording");
-      } catch (_) {
-        isRecording = false;
-        chatMicBtn.classList.remove("recording");
-      }
-    }
-
-    function stopVoiceRecording() {
-      if (mediaRecorder && isRecording) {
-        isRecording = false;
-        chatMicBtn.classList.remove("recording");
-        mediaRecorder.stop();
-      }
-    }
-
-    chatMicBtn.addEventListener("click", () => {
-      if (!isTelegramPremiumUser()) {
-        showPremiumRestrictionNotice();
-        return;
-      }
-      if (!isRecording) {
-        startVoiceRecording();
-      } else {
-        stopVoiceRecording();
-      }
-    });
-
-    if (chatChannel) {
-      chatChannel.onmessage = (ev) => {
-        if (ev && ev.data && ev.data.type === "new_msg" && ev.data.payload) {
-          integrateIncomingMessage(ev.data.payload, false);
-        } else {
-          renderMessages();
-        }
-      };
-    }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === CHAT_STORAGE_KEY) {
-        renderMessages();
-      } else if (e.key === PROFILE_STORAGE_KEY || e.key === SHARED_DAREN_PHOTO_STORAGE_KEY) {
-        syncTelegramProfile();
-        renderMessages();
-      } else if (e.key === TONUC_UC_STORAGE_KEY) {
-        currentUcMicro = loadUcMicroUnits();
-        refreshAllUcDisplays();
-      }
-    });
-
-    renderMessages();
-    connectSharedDarenStream();
-    connectRealtimeStream();
+    loadState();
+    render();
   </script>
 </body>
 </html>
