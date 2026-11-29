@@ -15,8 +15,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #090b12;
-      color: #ffffff;
+      background-color: #fef9e7;
+      color: #1c1917;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -31,7 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #090b12;
+      background-color: #fef9e7;
       padding: 24px 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -43,7 +43,7 @@
     }
 
     .pubg-hero-text {
-      color: #ffffff;
+      color: #dc2626;
       font-size: clamp(38px, 11.5vw, 62px);
       font-weight: 900;
       font-style: italic;
@@ -52,8 +52,8 @@
       text-align: center;
       line-height: 1.05;
       transform: skewX(-10deg);
-      -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 6px 26px rgba(255, 255, 255, 0.22);
+      -webkit-text-stroke: 1.5px #dc2626;
+      text-shadow: 0 6px 24px rgba(220, 38, 38, 0.22);
     }
 
     /* ASOSIY KONTEYNER */
@@ -62,7 +62,7 @@
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #090b12;
+      background-color: #fef9e7;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -88,8 +88,8 @@
       width: 100%;
       max-width: 480px;
       padding: 10px 12px 14px;
-      background-color: #090b12;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #fef9e7;
+      border-top: 1px solid rgba(220, 38, 38, 0.16);
       z-index: 50;
     }
 
@@ -97,8 +97,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: #111522;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #fdf3cf;
+      border: 1px solid rgba(220, 38, 38, 0.22);
       border-radius: 20px;
       padding: 6px;
     }
@@ -106,7 +106,7 @@
     .dock-btn {
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.68);
+      color: #dc2626;
       border-radius: 14px;
       padding: 7px 2px;
       display: flex;
@@ -115,10 +115,15 @@
       justify-content: center;
       gap: 4px;
       cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.95);
     }
 
     .dock-btn.active {
-      background: rgba(255, 255, 255, 0.14);
+      background: #dc2626;
       color: #ffffff;
     }
 
@@ -201,8 +206,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#090b12");
-      tg.setBackgroundColor("#090b12");
+      tg.setHeaderColor("#fef9e7");
+      tg.setBackgroundColor("#fef9e7");
     }
 
     setTimeout(() => {
