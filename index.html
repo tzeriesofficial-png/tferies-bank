@@ -71,12 +71,57 @@
     .page-view {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 116px;
+      padding: 28px 16px 116px;
       display: none;
     }
 
     .page-view.active {
       display: block;
+    }
+
+    /* TONUC BO'LIMI: SAL TEPADA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TADI) */
+    .tonuc-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .tonuc-circle-btn {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      background: #141418;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tonuc-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tonuc-circle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tonuc-circle-name-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     /* PREMIUM HARAKATLANUVCHI OQ SVG GALOCHKA VA SVG STIKERLAR */
@@ -790,7 +835,21 @@
 
   <!-- Asosiy sahna -->
   <div class="app-stage" id="appStage">
-    <section class="page-view active" id="view-tonuc"></section>
+    <!-- TONUC BO'LIMI: SAL TEPADA DUMOLOQ RASM (@darenkrosa LICHKASIGA OLIB O'TADI, NIKI KO'RINMAYDI) -->
+    <section class="page-view active" id="view-tonuc">
+      <div class="tonuc-stage">
+        <button
+          type="button"
+          class="tonuc-circle-btn"
+          id="tonucDarenCircleBtn"
+          aria-label="@darenkrosa"
+        >
+          <img class="tonuc-circle-img" id="tonucCirclePhoto" src="{photo}" alt="{name}" />
+          <span class="tonuc-circle-name-hidden" id="tonucCircleName">{name}</span>
+        </button>
+      </div>
+    </section>
+
     <section class="page-view" id="view-boost"></section>
     <section class="page-view" id="view-support"></section>
 
@@ -981,6 +1040,10 @@
     const profilePhotoEl = document.getElementById("profilePhoto");
     const profileBadgeSlot = document.getElementById("profileBadgeSlot");
 
+    const tonucDarenCircleBtn = document.getElementById("tonucDarenCircleBtn");
+    const tonucCirclePhotoEl = document.getElementById("tonucCirclePhoto");
+    const tonucCircleNameEl = document.getElementById("tonucCircleName");
+
     const premiumGateNotice = document.getElementById("premiumGateNotice");
     const premiumGateText = document.getElementById("premiumGateText");
     const premiumStickerLeftSlot = document.getElementById("premiumStickerLeftSlot");
@@ -1136,9 +1199,25 @@
         profilePhotoEl.src = resolvedPhoto;
       }
 
+      tonucCircleNameEl.textContent = resolvedName;
+      tonucCirclePhotoEl.alt = resolvedName;
+      if (tonucCirclePhotoEl.getAttribute("src") !== resolvedPhoto) {
+        tonucCirclePhotoEl.src = resolvedPhoto;
+      }
+
       profileBadgeSlot.innerHTML = "";
       profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
+
+    // TONUC DUMOLOQ TUGMASI BOSILGANDA @darenkrosa LICHKASIGA OLIB O'TISH
+    tonucDarenCircleBtn.addEventListener("click", () => {
+      const targetUrl = "https://t.me/darenkrosa";
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(targetUrl);
+      } else {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
+    });
 
     syncTelegramProfile();
     window.addEventListener("focus", syncTelegramProfile);
@@ -1161,7 +1240,7 @@
         pageViews.forEach((view) => {
           view.classList.toggle("active", view.id === targetId);
         });
-        if (targetId === "view-profile") {
+        if (targetId === "view-profile" || targetId === "view-tonuc") {
           syncTelegramProfile();
         }
       });
@@ -1178,15 +1257,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v6";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v6";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v7";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v7";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v6")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v7")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
