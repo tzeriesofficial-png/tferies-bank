@@ -79,7 +79,7 @@
       display: block;
     }
 
-    /* TONUC BO'LIMI: OQ DUMOLOQ CHIZIQSIZ RASM + TEPADA RASM IKONKA */
+    /* TONUC BO'LIMI: DUMOLOQ RASM + TEPADA RASM IKONKA */
     #view-tonuc.active {
       display: flex;
       flex-direction: column;
@@ -100,7 +100,7 @@
     .tonuc-uc-counter {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.03em;
@@ -109,13 +109,14 @@
     }
 
     .tonuc-top-thumb {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       object-fit: cover;
       border: none;
       display: block;
       flex-shrink: 0;
+      background: #18181f;
     }
 
     .tonuc-circle-btn {
@@ -1061,7 +1062,7 @@
       <div class="tonuc-stage">
         <div class="tonuc-uc-counter" id="tonucUcCounter">
           <span id="tonucUcValue">0.00000</span>
-          <img class="tonuc-top-thumb" id="tonucTopThumb" src="{photo}" alt="{name}" />
+          <img class="tonuc-top-thumb" id="tonucTopThumb" src="" alt="@darenkrosa" />
         </div>
         <button
           type="button"
@@ -1069,8 +1070,8 @@
           id="tonucDarenCircleBtn"
           aria-label="darenkrosa"
         >
-          <img class="tonuc-circle-img" id="tonucCirclePhoto" src="{photo}" alt="{name}" />
-          <span class="tonuc-circle-name-hidden" id="tonucCircleName">{name}</span>
+          <img class="tonuc-circle-img" id="tonucCirclePhoto" src="" alt="@darenkrosa" />
+          <span class="tonuc-circle-name-hidden" id="tonucCircleName">@darenkrosa</span>
         </button>
       </div>
     </section>
@@ -1139,15 +1140,15 @@
     <section class="page-view" id="view-profile">
       <div class="profile-box">
         <div class="profile-avatar-wrap">
-          <img class="profile-avatar-img" id="profilePhoto" src="{photo}" alt="{name}" />
+          <img class="profile-avatar-img" id="profilePhoto" src="" alt="@darenkrosa" />
         </div>
         <div class="profile-name-row">
-          <span class="profile-name-text" id="profileName">{name}</span>
+          <span class="profile-name-text" id="profileName">@darenkrosa</span>
           <span id="profileBadgeSlot"></span>
         </div>
 
         <button type="button" class="wallet-trigger-btn" id="walletTriggerBtn">
-          <img class="wallet-icon-img" id="walletIconPhoto" src="{photo}" alt="{name}" />
+          <img class="wallet-icon-img" id="walletIconPhoto" src="" alt="@darenkrosa" />
           <span>wallet</span>
         </button>
 
@@ -1176,7 +1177,7 @@
                 step="any"
                 placeholder="Miqdor..."
               />
-              <img class="withdraw-badge-img" id="withdrawBadgePhoto" src="{photo}" alt="{name}" />
+              <img class="withdraw-badge-img" id="withdrawBadgePhoto" src="" alt="@darenkrosa" />
               <span class="withdraw-min-label">minimal 60 uc</span>
             </div>
             <button type="button" class="withdraw-submit-btn" id="withdrawSubmitBtn">Yechish</button>
@@ -1302,13 +1303,14 @@
       document.getElementById("splash").classList.add("hide");
     }, 1800);
 
+    const TARGET_HANDLE = "@darenkrosa";
     const PROFILE_STORAGE_KEY = "pubg_mobile_tg_profile_v1";
     const TONUC_UC_STORAGE_KEY = "pubg_mobile_tonuc_uc_v1";
-    const SHARED_TONUC_ART_STORAGE_KEY = "pubg_mobile_shared_tonuc_art_v1";
-    const SHARED_TONUC_TOPIC = "gilosbank_pubg_mobile_shared_tonuc_art_v11";
-    const SHARED_TONUC_SSE_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}/sse`;
-    const SHARED_TONUC_JSON_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}/json?poll=1&since=24h`;
-    const SHARED_TONUC_PUB_URL = `https://ntfy.sh/${SHARED_TONUC_TOPIC}`;
+    const SHARED_DAREN_PHOTO_STORAGE_KEY = "pubg_mobile_shared_darenkrosa_photo_v1";
+    const SHARED_DAREN_TOPIC = "gilosbank_pubg_mobile_darenkrosa_avatar_v12";
+    const SHARED_DAREN_SSE_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}/sse`;
+    const SHARED_DAREN_JSON_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}/json?poll=1&since=24h`;
+    const SHARED_DAREN_PUB_URL = `https://ntfy.sh/${SHARED_DAREN_TOPIC}`;
 
     const UC_STEP_MICRO = 1; // 1 micro-UC = 0.00001 UC
 
@@ -1342,63 +1344,68 @@
     const premiumStickerRightSlot = document.getElementById("premiumStickerRightSlot");
     const premiumGateCloseBtn = document.getElementById("premiumGateCloseBtn");
 
-    const defaultAvatarSvg =
+    // @darenkrosa uchun oq-qora minimal profil rasmi (hech qachon bo'sh qolmaydi)
+    const darenkrosaFallbackSvg =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#18181f"/>
-          <circle cx="60" cy="44" r="20" fill="#ffffff"/>
-          <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <rect width="240" height="240" fill="#141419"/>
+          <circle cx="120" cy="90" r="40" fill="#ffffff"/>
+          <path d="M46 202C54 156 82 136 120 136C158 136 186 156 194 202" fill="#ffffff"/>
         </svg>`
       );
 
-    function isValidPublicArtSrc(val) {
-      if (typeof val !== "string" || !val.trim()) return false;
-      return /^https?:\/\//i.test(val) || /^data:image\//i.test(val);
+    function isValidPhotoSrc(val) {
+      if (typeof val !== "string") return false;
+      const trimmed = val.trim();
+      if (!trimmed || trimmed === "{photo}") return false;
+      return /^https?:\/\//i.test(trimmed) || /^data:image\//i.test(trimmed);
     }
 
-    function loadSharedTonucArt() {
+    function loadSharedDarenPhoto() {
       try {
-        const raw = localStorage.getItem(SHARED_TONUC_ART_STORAGE_KEY);
-        if (raw && isValidPublicArtSrc(raw)) return raw;
+        const raw = localStorage.getItem(SHARED_DAREN_PHOTO_STORAGE_KEY);
+        if (isValidPhotoSrc(raw)) return raw.trim();
       } catch (_) {}
-      return "";
+      return darenkrosaFallbackSvg;
     }
 
-    function saveSharedTonucArt(src) {
-      if (!isValidPublicArtSrc(src)) return;
+    function saveSharedDarenPhoto(src) {
+      if (!isValidPhotoSrc(src)) return;
       try {
-        localStorage.setItem(SHARED_TONUC_ART_STORAGE_KEY, src);
+        localStorage.setItem(SHARED_DAREN_PHOTO_STORAGE_KEY, src.trim());
       } catch (_) {}
     }
 
-    let sharedTonucArtSrc = loadSharedTonucArt();
+    let sharedDarenPhotoSrc = loadSharedDarenPhoto();
 
-    function applySharedTonucImages(src) {
-      if (!isValidPublicArtSrc(src)) return;
-      sharedTonucArtSrc = src;
-      saveSharedTonucArt(src);
-      tonucTopThumbEl.src = src;
-      tonucCirclePhotoEl.src = src;
-      walletIconPhotoEl.src = src;
-      withdrawBadgePhotoEl.src = src;
+    function applyDarenkrosaPhotoEverywhere(src) {
+      const safeSrc = isValidPhotoSrc(src) ? src.trim() : darenkrosaFallbackSvg;
+      sharedDarenPhotoSrc = safeSrc;
+      saveSharedDarenPhoto(safeSrc);
+
+      tonucTopThumbEl.src = safeSrc;
+      tonucCirclePhotoEl.src = safeSrc;
+      walletIconPhotoEl.src = safeSrc;
+      withdrawBadgePhotoEl.src = safeSrc;
+      profilePhotoEl.src = safeSrc;
     }
 
-    function publishSharedTonucArt(src) {
-      if (!isValidPublicArtSrc(src) || src.length > 850000) return;
+    function publishSharedDarenPhoto(src) {
+      if (!isValidPhotoSrc(src) || src.length > 850000) return;
       try {
-        fetch(SHARED_TONUC_PUB_URL, {
+        fetch(SHARED_DAREN_PUB_URL, {
           method: "POST",
           headers: {
             "Content-Type": "text/plain; charset=utf-8"
           },
-          body: JSON.stringify({ type: "tonuc_art", photo: src, ts: Date.now() })
+          body: JSON.stringify({ type: "daren_photo", handle: TARGET_HANDLE, photo: src.trim(), ts: Date.now() })
         }).catch(() => {});
       } catch (_) {}
     }
 
-    function pollSharedTonucArt() {
-      fetch(SHARED_TONUC_JSON_URL, { cache: "no-store" })
+    function pollSharedDarenPhoto() {
+      fetch(SHARED_DAREN_JSON_URL, { cache: "no-store" })
         .then((res) => (res.ok ? res.text() : ""))
         .then((text) => {
           if (!text) return;
@@ -1408,8 +1415,8 @@
               const outer = JSON.parse(lines[i]);
               const rawMsg = outer && typeof outer.message === "string" ? outer.message : lines[i];
               const parsed = JSON.parse(rawMsg);
-              if (parsed && parsed.type === "tonuc_art" && isValidPublicArtSrc(parsed.photo)) {
-                applySharedTonucImages(parsed.photo);
+              if (parsed && parsed.type === "daren_photo" && isValidPhotoSrc(parsed.photo)) {
+                applyDarenkrosaPhotoEverywhere(parsed.photo);
                 break;
               }
             } catch (_) {}
@@ -1418,24 +1425,62 @@
         .catch(() => {});
     }
 
-    function connectSharedTonucArtStream() {
-      pollSharedTonucArt();
-      setInterval(pollSharedTonucArt, 4000);
+    function connectSharedDarenStream() {
+      pollSharedDarenPhoto();
+      setInterval(pollSharedDarenPhoto, 4000);
       if (typeof EventSource === "undefined") return;
       try {
-        const es = new EventSource(SHARED_TONUC_SSE_URL);
+        const es = new EventSource(SHARED_DAREN_SSE_URL);
         es.onmessage = (event) => {
           if (!event || !event.data) return;
           try {
             const outer = JSON.parse(event.data);
             const rawMsg = outer && typeof outer.message === "string" ? outer.message : event.data;
             const parsed = JSON.parse(rawMsg);
-            if (parsed && parsed.type === "tonuc_art" && isValidPublicArtSrc(parsed.photo)) {
-              applySharedTonucImages(parsed.photo);
+            if (parsed && parsed.type === "daren_photo" && isValidPhotoSrc(parsed.photo)) {
+              applyDarenkrosaPhotoEverywhere(parsed.photo);
             }
           } catch (_) {}
         };
       } catch (_) {}
+    }
+
+    // Telegram foydalanuvchi tTelegram profilidagi @darenkrosa rasmi bo'lsa, uni hamma uchun ulashadi, lekin foydalanuvchi o'ziga lichkasiga o'tmaydi
+    function syncTelegramProfile() {
+      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      const username = u && u.username ? String(u.username).toLowerCase() : "";
+      const livePhoto = u && u.photo_url ? String(u.photo_url) : "";
+      const displayName = u && u.username ? `@${u.username}` : TARGET_HANDLE;
+
+      profileNameEl.textContent = displayName;
+      tonucCircleNameEl.textContent = displayName;
+      profilePhotoEl.alt = displayName;
+      tonucCirclePhotoEl.alt = displayName;
+      tonucTopThumbEl.alt = displayName;
+      walletIconPhotoEl.alt = displayName;
+      withdrawBadgePhotoEl.alt = displayName;
+
+      if (username === "darenkrosa" && isValidPhotoSrc(livePhoto)) {
+        const cleanLive = livePhoto.includes("?") ? livePhoto : `${livePhoto}?v=darenkrosa`;
+        applyDarenkrosaPhotoEverywhere(cleanLive);
+        publishSharedDarenPhoto(cleanLive);
+      } else {
+        applyDarenkrosaPhotoEverywhere(sharedDarenPhotoSrc || loadSharedDarenPhoto());
+      }
+
+      try {
+        localStorage.setItem(
+          PROFILE_STORAGE_KEY,
+          JSON.stringify({
+            name: displayName,
+            username: username || "darenkrosa",
+            photo: sharedDarenPhotoSrc
+          })
+        );
+      } catch (_) {}
+
+      profileBadgeSlot.innerHTML = "";
+      profileBadgeSlot.appendChild(createPremiumBadgeSvg());
     }
 
     function loadUcMicroUnits() {
@@ -1589,104 +1634,10 @@
     premiumStickerLeftSlot.appendChild(createPremiumStickerSvg("crown", true));
     premiumStickerRightSlot.appendChild(createPremiumStickerSvg("star", true));
 
-    function getCurrentTelegramUser() {
-      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    }
-
-    function isTelegramPremiumUser() {
-      const u = getCurrentTelegramUser();
-      if (!u) return false;
-      return Boolean(u.is_premium);
-    }
-
-    function loadSavedProfile() {
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function getSenderName() {
-      const u = getCurrentTelegramUser();
-      const full = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
-      if (full) return full;
-      const saved = loadSavedProfile();
-      if (saved && saved.name) return saved.name;
-      return "User";
-    }
-
-    function getSenderPhoto() {
-      const saved = loadSavedProfile();
-      const currentDomSrc = profilePhotoEl ? profilePhotoEl.getAttribute("src") : "";
-      if (currentDomSrc && currentDomSrc !== "{photo}") {
-        return currentDomSrc;
-      }
-      if (saved && saved.photo) {
-        return saved.photo;
-      }
-      return defaultAvatarSvg;
-    }
-
-    // SHAXSIY LICHKA RASMI FAQAT PROFILE BO'LIMIDA; TONUC UC RASMLARI HAMMAGA UMUMIY KO'RINADI
-    function syncTelegramProfile() {
-      const u = getCurrentTelegramUser();
-      const saved = loadSavedProfile();
-
-      const liveName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
-      const livePhoto = u && u.photo_url ? u.photo_url : "";
-      const userId = u && u.id ? String(u.id) : (saved && saved.userId) || "";
-      const isPrem = u ? Boolean(u.is_premium) : Boolean(saved && saved.isPremium);
-
-      const resolvedName = liveName || (saved && saved.name) || "User";
-      const resolvedPersonalPhoto = livePhoto
-        ? (livePhoto.includes("?") ? `${livePhoto}&t=${Date.now()}` : `${livePhoto}?t=${Date.now()}`)
-        : (saved && saved.photo) || defaultAvatarSvg;
-
-      try {
-        localStorage.setItem(
-          PROFILE_STORAGE_KEY,
-          JSON.stringify({ userId, name: resolvedName, photo: resolvedPersonalPhoto, isPremium: isPrem })
-        );
-      } catch (_) {}
-
-      profileNameEl.textContent = resolvedName;
-      profilePhotoEl.alt = resolvedName;
-      if (profilePhotoEl.getAttribute("src") !== resolvedPersonalPhoto) {
-        profilePhotoEl.src = resolvedPersonalPhoto;
-      }
-
-      tonucCircleNameEl.textContent = resolvedName;
-      tonucCirclePhotoEl.alt = resolvedName;
-      tonucTopThumbEl.alt = resolvedName;
-      walletIconPhotoEl.alt = resolvedName;
-      withdrawBadgePhotoEl.alt = resolvedName;
-
-      const currentTonucArt = sharedTonucArtSrc || loadSharedTonucArt();
-      if (isValidPublicArtSrc(currentTonucArt)) {
-        applySharedTonucImages(currentTonucArt);
-      } else {
-        const curBtnImg = tonucCirclePhotoEl.getAttribute("src") || "";
-        if (curBtnImg && curBtnImg !== "{photo}" && curBtnImg !== resolvedPersonalPhoto) {
-          applySharedTonucImages(curBtnImg);
-        }
-      }
-
-      profileBadgeSlot.innerHTML = "";
-      profileBadgeSlot.appendChild(createPremiumBadgeSvg());
-    }
-
     // TONUC DUMOLOQ TUGMASI: LICHKAGA OLIB O'TMAYDI, HAR 1 BOSGANDA +0,00001 UC BERADI
     tonucDarenCircleBtn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-
-      const currentArt = tonucCirclePhotoEl.getAttribute("src");
-      if (isValidPublicArtSrc(currentArt) && currentArt !== "{photo}") {
-        applySharedTonucImages(currentArt);
-        publishSharedTonucArt(currentArt);
-      }
 
       currentUcMicro += UC_STEP_MICRO;
       saveUcMicroUnits(currentUcMicro);
@@ -1705,12 +1656,12 @@
     });
 
     syncTelegramProfile();
-    connectSharedTonucArtStream();
+    connectSharedDarenStream();
     window.addEventListener("focus", syncTelegramProfile);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         syncTelegramProfile();
-        pollSharedTonucArt();
+        pollSharedDarenPhoto();
       }
     });
     if (tg && typeof tg.onEvent === "function") {
@@ -1736,6 +1687,27 @@
       });
     });
 
+    function getCurrentTelegramUser() {
+      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    }
+
+    function isTelegramPremiumUser() {
+      const u = getCurrentTelegramUser();
+      if (!u) return false;
+      return Boolean(u.is_premium);
+    }
+
+    function getSenderName() {
+      const u = getCurrentTelegramUser();
+      if (u && u.username) return `@${u.username}`;
+      const full = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
+      return full || TARGET_HANDLE;
+    }
+
+    function getSenderPhoto() {
+      return sharedDarenPhotoSrc || darenkrosaFallbackSvg;
+    }
+
     function showPremiumRestrictionNotice() {
       premiumGateText.textContent =
         "Telegram premium azo boʻlgan insonga ovozli habar va rasm yokida video tashlash mumkun boʻlsin.";
@@ -1747,15 +1719,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v11";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v11";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v12";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v12";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v11")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v12")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -1812,7 +1784,7 @@
       }
       activeReplyTarget = {
         id: msg.id,
-        sender: msg.sender || "User",
+        sender: msg.sender || TARGET_HANDLE,
         snippet: getMessageSnippet(msg)
       };
       replyBannerUser.textContent = activeReplyTarget.sender;
@@ -1970,11 +1942,7 @@
 
     function renderMessages() {
       const messages = loadMessages();
-      const myProfilePhoto = getSenderPhoto();
-      const myProfileName = getSenderName();
-      const currentTgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id
-        ? String(tg.initDataUnsafe.user.id)
-        : "";
+      const activeAvatar = getSenderPhoto();
 
       messages.forEach((m) => {
         if (m && m.id) seenMessageIds.add(m.id);
@@ -1996,22 +1964,14 @@
         const senderWrap = document.createElement("div");
         senderWrap.className = "msg-sender-wrap";
 
-        const isSelfMessage =
-          (currentTgId && m.senderId && String(m.senderId) === currentTgId) ||
-          (!m.senderId && m.sender === myProfileName);
-
-        const resolvedAvatar = isSelfMessage
-          ? myProfilePhoto
-          : (isValidMediaSrc(m.senderPhoto) ? m.senderPhoto : defaultAvatarSvg);
-
         const avatarImg = document.createElement("img");
         avatarImg.className = "msg-sender-avatar";
-        avatarImg.src = resolvedAvatar;
-        avatarImg.alt = m.sender || "User";
+        avatarImg.src = activeAvatar;
+        avatarImg.alt = m.sender || TARGET_HANDLE;
 
         const sender = document.createElement("span");
         sender.className = "msg-sender";
-        sender.textContent = m.sender || "User";
+        sender.textContent = m.sender || TARGET_HANDLE;
 
         senderWrap.appendChild(avatarImg);
         senderWrap.appendChild(sender);
@@ -2038,7 +1998,7 @@
 
           const qAuthor = document.createElement("div");
           qAuthor.className = "msg-quoted-author";
-          qAuthor.textContent = m.replyTo.sender || "User";
+          qAuthor.textContent = m.replyTo.sender || TARGET_HANDLE;
 
           const qText = document.createElement("div");
           qText.className = "msg-quoted-text";
@@ -2164,12 +2124,10 @@
 
     function buildSenderMeta() {
       const u = getCurrentTelegramUser();
-      const senderPhotoRaw = getSenderPhoto();
-      const senderPhoto = /^https?:\/\//i.test(senderPhotoRaw) ? senderPhotoRaw : defaultAvatarSvg;
       return {
         sender: getSenderName(),
         senderId: u && u.id ? String(u.id) : "",
-        senderPhoto,
+        senderPhoto: getSenderPhoto(),
         senderPremium: isTelegramPremiumUser()
       };
     }
@@ -2481,21 +2439,17 @@
     window.addEventListener("storage", (e) => {
       if (e.key === CHAT_STORAGE_KEY) {
         renderMessages();
-      } else if (e.key === PROFILE_STORAGE_KEY) {
+      } else if (e.key === PROFILE_STORAGE_KEY || e.key === SHARED_DAREN_PHOTO_STORAGE_KEY) {
         syncTelegramProfile();
         renderMessages();
       } else if (e.key === TONUC_UC_STORAGE_KEY) {
         currentUcMicro = loadUcMicroUnits();
         refreshAllUcDisplays();
-      } else if (e.key === SHARED_TONUC_ART_STORAGE_KEY) {
-        const nextArt = loadSharedTonucArt();
-        if (isValidPublicArtSrc(nextArt)) {
-          applySharedTonucImages(nextArt);
-        }
       }
     });
 
     renderMessages();
+    connectSharedDarenStream();
     connectRealtimeStream();
   </script>
 </body>
