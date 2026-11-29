@@ -188,15 +188,15 @@
       }
     }
 
-    /* PASTKI PANEL: 3 TA RANGLI IKONKA (tapcat, boost va support) */
+    /* PASTKI PANEL: 4 TA RANGLI IKONKA (tapcat, boost, support, profile) */
     .bottom-dock {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       background: #14141c;
       border: 2.5px solid #2a1868;
       border-radius: 24px;
-      padding: 8px;
+      padding: 7px;
       box-shadow: 0 8px 0 #2a1868;
     }
 
@@ -204,13 +204,13 @@
       border: 1.5px solid transparent;
       background: #1b1b26;
       color: #ffffff;
-      border-radius: 18px;
-      padding: 8px 6px;
+      border-radius: 17px;
+      padding: 7px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
@@ -226,8 +226,8 @@
     }
 
     .dock-icon-wrap {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #b2a4f5;
       border: 2.5px solid #2a1868;
@@ -243,15 +243,15 @@
     }
 
     .dock-icon-svg {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       display: block;
     }
 
     .dock-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: lowercase;
       line-height: 1;
     }
@@ -266,6 +266,10 @@
 
     .dock-item[data-tab="support"] .dock-label {
       color: #4ea8de;
+    }
+
+    .dock-item[data-tab="profile"] .dock-label {
+      color: #52b788;
     }
   </style>
 </head>
@@ -491,7 +495,10 @@
     <!-- SUPPORT BO'LIMI -->
     <section class="tab-panel" id="panel-support"></section>
 
-    <!-- PASTKI 3 TA IKONKA: tapcat, boost va support -->
+    <!-- PROFILE BO'LIMI -->
+    <section class="tab-panel" id="panel-profile"></section>
+
+    <!-- PASTKI 4 TA IKONKA: tapcat, boost, support va profile -->
     <nav class="bottom-dock">
       <button type="button" class="dock-item active" data-tab="tapcat">
         <span class="dock-icon-wrap">
@@ -606,25 +613,41 @@
         <span class="dock-icon-wrap">
           <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="52" fill="#4ea8de" stroke="#2a1868" stroke-width="8" />
-            <!-- Mushuk quloqli o'yin quloqchinlari (headset) -->
             <path d="M31 44 L36 22 L50 35 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
             <path d="M89 44 L84 22 L70 35 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
             <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
                   stroke="#2a1868" stroke-width="9" stroke-linecap="round" />
             <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
                   stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-            <!-- Chap va o'ng quloqchin yostiqchalari -->
             <rect x="21" y="55" width="17" height="28" rx="8.5" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
             <rect x="82" y="55" width="17" height="28" rx="8.5" fill="#ffd166" stroke="#2a1868" stroke-width="6.5" />
-            <!-- Mikrofon tayoqchasi va uchi -->
             <path d="M88 80 C86 92 76 97 64 97" stroke="#2a1868" stroke-width="6.5" stroke-linecap="round" />
             <rect x="52" y="91" width="15" height="11" rx="5.5" fill="#ef476f" stroke="#2a1868" stroke-width="5.5" />
-            <!-- Markaziy kichik yurak/yordam belgisi -->
             <path d="M60 72 C55 67 48 62 48 56 C48 52 51 49 55 49 C57.5 49 59.2 50.3 60 52 C60.8 50.3 62.5 49 65 49 C69 49 72 52 72 56 C72 62 65 67 60 72 Z"
                   fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
           </svg>
         </span>
         <span class="dock-label">support</span>
+      </button>
+
+      <button type="button" class="dock-item" data-tab="profile">
+        <span class="dock-icon-wrap">
+          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="52" fill="#52b788" stroke="#2a1868" stroke-width="8" />
+            <!-- Mushuk quloqli profil bosh qismi -->
+            <path d="M36 42 L41 21 L54 34 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+            <path d="M84 42 L79 21 L66 34 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="60" cy="48" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
+            <circle cx="53.5" cy="46.5" r="2.6" fill="#2a1868" />
+            <circle cx="66.5" cy="46.5" r="2.6" fill="#2a1868" />
+            <path d="M56.5 53.5 C58 56 62 56 63.5 53.5" stroke="#2a1868" stroke-width="3.2" stroke-linecap="round" />
+            <!-- Yelkalari va zarg'aldoq-oq badge -->
+            <path d="M27 94 C31 74 44 66 60 66 C76 66 89 74 93 94 Z"
+                  fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
+            <circle cx="82" cy="83" r="9.5" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
+          </svg>
+        </span>
+        <span class="dock-label">profile</span>
       </button>
     </nav>
   </div>
