@@ -15,7 +15,12 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #fbcfe8;
+      background-color: #3b0916;
+      background-image:
+        radial-gradient(circle at 18% 16%, rgba(255, 78, 122, 0.34), transparent 44%),
+        radial-gradient(circle at 84% 24%, rgba(220, 20, 60, 0.36), transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(168, 12, 48, 0.42), transparent 52%),
+        linear-gradient(160deg, #580c20 0%, #380714 55%, #23040c 100%);
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -31,7 +36,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #fbcfe8;
+      background-color: #3b0916;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 72, 118, 0.32), transparent 48%),
+        radial-gradient(circle at 75% 75%, rgba(190, 18, 60, 0.38), transparent 52%),
+        linear-gradient(160deg, #580c20 0%, #380714 60%, #23040c 100%);
       padding: 24px 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -53,16 +62,21 @@
       line-height: 1.05;
       transform: skewX(-10deg);
       -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 6px 24px rgba(190, 24, 93, 0.25);
+      text-shadow: 0 8px 28px rgba(255, 56, 100, 0.45);
     }
 
-    /* ASOSIY KONTEYNER: PUM PUSHTI RANG (#fbcfe8) */
+    /* ASOSIY KONTEYNER: QIZIL IZUMRUDNAYA YALTROQ SHISHA FON */
     .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #fbcfe8;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 86, 128, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(225, 29, 72, 0.32), transparent 50%),
+        linear-gradient(165deg, rgba(110, 14, 40, 0.88) 0%, rgba(56, 7, 20, 0.94) 55%, rgba(33, 4, 11, 0.98) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -71,7 +85,7 @@
     .page-view {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 96px;
+      padding: 18px 16px 102px;
       display: none;
     }
 
@@ -96,8 +110,8 @@
     }
 
     .premium-sticker-svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
       display: inline-block;
       transform-origin: center;
@@ -105,8 +119,8 @@
     }
 
     .premium-sticker-lg {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
     }
 
     @keyframes verifiedMotion {
@@ -141,8 +155,11 @@
       gap: 14px;
       padding: 24px 16px;
       border-radius: 22px;
-      background: rgba(244, 114, 182, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.34), rgba(127, 13, 41, 0.42));
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 138, 168, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 28px rgba(15, 2, 6, 0.4);
     }
 
     .profile-avatar-wrap {
@@ -150,8 +167,8 @@
       height: 96px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid #ffffff;
-      background: rgba(219, 39, 119, 0.35);
+      border: 2px solid rgba(255, 165, 188, 0.9);
+      background: rgba(159, 18, 57, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -186,8 +203,8 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(219, 39, 119, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.45), rgba(136, 19, 55, 0.55));
+      border: 1px solid rgba(255, 148, 175, 0.5);
       font-size: 12px;
       font-weight: 800;
       color: #ffffff;
@@ -197,7 +214,7 @@
     #view-chat {
       display: none;
       flex-direction: column;
-      padding: 12px 12px 86px;
+      padding: 12px 12px 92px;
       gap: 8px;
       overflow: hidden;
     }
@@ -216,8 +233,11 @@
     }
 
     .msg-bubble {
-      background: rgba(244, 114, 182, 0.44);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(145deg, rgba(215, 25, 68, 0.34), rgba(110, 11, 36, 0.44));
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 132, 162, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(18, 2, 7, 0.32);
       border-radius: 16px;
       padding: 9px 12px;
       display: flex;
@@ -228,7 +248,7 @@
     }
 
     .msg-bubble:active {
-      background: rgba(236, 72, 153, 0.54);
+      background: linear-gradient(145deg, rgba(235, 35, 80, 0.44), rgba(130, 14, 43, 0.52));
     }
 
     .msg-header {
@@ -241,8 +261,19 @@
     .msg-sender-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
+    }
+
+    .msg-sender-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 165, 188, 0.88);
+      background: rgba(159, 18, 57, 0.5);
+      flex-shrink: 0;
+      display: block;
     }
 
     .msg-sender {
@@ -255,8 +286,8 @@
     }
 
     .msg-reply-tag {
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(219, 39, 119, 0.45);
+      border: 1px solid rgba(255, 152, 178, 0.5);
+      background: rgba(190, 18, 60, 0.45);
       color: #ffffff;
       border-radius: 8px;
       padding: 2px 7px;
@@ -267,8 +298,8 @@
     }
 
     .msg-quoted-box {
-      border-left: 3px solid #ffffff;
-      background: rgba(219, 39, 119, 0.35);
+      border-left: 3px solid #ff8aa8;
+      background: rgba(120, 10, 38, 0.45);
       border-radius: 8px;
       padding: 5px 8px;
       display: flex;
@@ -285,7 +316,7 @@
     .msg-quoted-text {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 228, 236, 0.88);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -304,7 +335,7 @@
       object-fit: cover;
       border-radius: 12px;
       display: block;
-      background: rgba(219, 39, 119, 0.25);
+      background: rgba(120, 10, 38, 0.35);
     }
 
     .msg-media-video {
@@ -312,7 +343,7 @@
       max-height: 250px;
       border-radius: 12px;
       display: block;
-      background: rgba(219, 39, 119, 0.25);
+      background: rgba(120, 10, 38, 0.35);
     }
 
     .voice-card {
@@ -330,8 +361,8 @@
     }
 
     .voice-play-btn {
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(219, 39, 119, 0.52);
+      border: 1px solid rgba(255, 152, 178, 0.55);
+      background: rgba(190, 18, 60, 0.52);
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 12px;
@@ -373,8 +404,9 @@
       gap: 10px;
       padding: 9px 12px;
       border-radius: 15px;
-      background: rgba(219, 39, 119, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(140deg, rgba(225, 29, 72, 0.58), rgba(136, 19, 55, 0.66));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 165, 188, 0.65);
       flex-shrink: 0;
     }
 
@@ -394,8 +426,8 @@
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 175, 195, 0.6);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       font-size: 12px;
       font-weight: 900;
@@ -411,8 +443,9 @@
       gap: 8px;
       padding: 7px 11px;
       border-radius: 14px;
-      background: rgba(219, 39, 119, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(140deg, rgba(215, 25, 68, 0.45), rgba(110, 11, 36, 0.55));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 148, 175, 0.5);
       flex-shrink: 0;
     }
 
@@ -436,7 +469,7 @@
     .reply-banner-snippet {
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 228, 236, 0.88);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -446,8 +479,8 @@
       width: 26px;
       height: 26px;
       border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: rgba(244, 114, 182, 0.55);
+      border: 1px solid rgba(255, 165, 188, 0.55);
+      background: rgba(190, 18, 60, 0.5);
       color: #ffffff;
       font-size: 13px;
       font-weight: 800;
@@ -467,8 +500,9 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      background: rgba(244, 114, 182, 0.48);
+      border: 1px solid rgba(255, 148, 175, 0.52);
+      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
+      backdrop-filter: blur(14px);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -486,8 +520,9 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      background: rgba(244, 114, 182, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 148, 175, 0.52);
       border-radius: 18px;
       padding: 5px 6px 5px 11px;
       gap: 5px;
@@ -505,7 +540,7 @@
     }
 
     .chat-input::placeholder {
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 224, 234, 0.78);
     }
 
     .chat-send-btn {
@@ -514,7 +549,7 @@
       border-radius: 12px;
       border: none;
       background: #ffffff;
-      color: #db2777;
+      color: #be123c;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -526,8 +561,9 @@
       width: 42px;
       height: 44px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      background: rgba(244, 114, 182, 0.48);
+      border: 1px solid rgba(255, 148, 175, 0.52);
+      background: linear-gradient(145deg, rgba(215, 25, 68, 0.42), rgba(110, 11, 36, 0.52));
+      backdrop-filter: blur(14px);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -552,8 +588,8 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(219, 39, 119, 0.35);
-      backdrop-filter: blur(6px);
+      background: rgba(24, 2, 8, 0.68);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -567,14 +603,15 @@
     .media-picker-sheet {
       width: 100%;
       max-width: 460px;
-      background: #f9a8d4;
-      border: 1.5px solid #ffffff;
+      background: linear-gradient(155deg, rgba(168, 15, 52, 0.92), rgba(74, 7, 24, 0.96));
+      backdrop-filter: blur(18px) saturate(165%);
+      border: 1.5px solid rgba(255, 158, 184, 0.6);
       border-radius: 24px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.35);
+      box-shadow: 0 18px 40px rgba(15, 2, 6, 0.6);
     }
 
     .media-picker-top {
@@ -593,8 +630,8 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      border: 1px solid #ffffff;
-      background: rgba(219, 39, 119, 0.45);
+      border: 1px solid rgba(255, 165, 188, 0.6);
+      background: rgba(190, 18, 60, 0.48);
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
@@ -608,8 +645,8 @@
     }
 
     .media-choice-btn {
-      border: 1px solid #ffffff;
-      background: rgba(219, 39, 119, 0.42);
+      border: 1px solid rgba(255, 165, 188, 0.55);
+      background: rgba(190, 18, 60, 0.42);
       color: #ffffff;
       border-radius: 16px;
       padding: 14px 10px;
@@ -641,7 +678,7 @@
       max-height: 210px;
       border-radius: 16px;
       overflow: hidden;
-      background: rgba(219, 39, 119, 0.35);
+      background: rgba(110, 11, 36, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -657,8 +694,8 @@
 
     .media-caption-input {
       width: 100%;
-      border: 1px solid #ffffff;
-      background: rgba(219, 39, 119, 0.38);
+      border: 1px solid rgba(255, 165, 188, 0.55);
+      background: rgba(120, 10, 38, 0.52);
       color: #ffffff;
       border-radius: 14px;
       padding: 10px 12px;
@@ -668,14 +705,14 @@
     }
 
     .media-caption-input::placeholder {
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 224, 234, 0.8);
     }
 
     .media-send-btn {
       width: 100%;
       border: none;
       background: #ffffff;
-      color: #db2777;
+      color: #be123c;
       border-radius: 15px;
       padding: 11px 14px;
       font-size: 14px;
@@ -683,7 +720,7 @@
       cursor: pointer;
     }
 
-    /* PASTKI 5 TA IKONKA PANELI */
+    /* PASTKI 5 TA IKONKA PANELI: QIZIL IZUMRUDNAYA SHISHA + QIMIRLOVCHI IKONKALAR & KATTA EMOJI */
     .bottom-dock {
       position: fixed;
       bottom: 0;
@@ -692,8 +729,9 @@
       width: 100%;
       max-width: 480px;
       padding: 10px 12px 14px;
-      background-color: #fbcfe8;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, rgba(88, 12, 32, 0.25) 0%, rgba(45, 5, 16, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 140, 170, 0.35);
       z-index: 50;
     }
 
@@ -701,41 +739,88 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: rgba(244, 114, 182, 0.5);
-      border: 1px solid #ffffff;
-      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(215, 25, 68, 0.36), rgba(102, 10, 34, 0.52));
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 152, 178, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(15, 2, 6, 0.45);
+      border-radius: 22px;
       padding: 6px;
     }
 
     .dock-btn {
       border: none;
       background: transparent;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 7px 2px;
+      color: #ff6b8b;
+      border-radius: 15px;
+      padding: 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
     }
 
     .dock-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .dock-btn.active {
-      background: rgba(255, 255, 255, 0.34);
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 59, 107, 0.48), rgba(190, 18, 60, 0.62));
+      color: #ff9eb5;
+      box-shadow: inset 0 0 0 1px rgba(255, 175, 195, 0.72), 0 0 14px rgba(255, 59, 107, 0.35);
+    }
+
+    .dock-icon-anim {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      animation: dockIconWiggle 2.3s ease-in-out infinite;
+    }
+
+    .dock-btn:nth-child(2) .dock-icon-anim {
+      animation-delay: 0.22s;
+    }
+    .dock-btn:nth-child(3) .dock-icon-anim {
+      animation-delay: 0.44s;
+    }
+    .dock-btn:nth-child(4) .dock-icon-anim {
+      animation-delay: 0.66s;
+    }
+    .dock-btn:nth-child(5) .dock-icon-anim {
+      animation-delay: 0.88s;
+    }
+
+    @keyframes dockIconWiggle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-2.5px) rotate(-6deg) scale(1.07);
+      }
+      50% {
+        transform: translateY(0px) rotate(6deg) scale(1.04);
+      }
+      75% {
+        transform: translateY(-1.5px) rotate(-3deg) scale(1.06);
+      }
     }
 
     .dock-btn svg {
       width: 22px;
       height: 22px;
       display: block;
+    }
+
+    .dock-emoji-lg {
+      font-size: 16px;
+      line-height: 1;
+      display: inline-block;
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 6px rgba(255, 72, 118, 0.55));
     }
 
     .dock-label {
@@ -834,45 +919,60 @@
       </div>
     </section>
 
-    <!-- Pastki 5 ta ikonka -->
+    <!-- Pastki 5 ta ikonka: qizil izumrudnaya shisha + qimirlab turadigan + sal kattaroq emoji -->
     <nav class="bottom-dock">
       <div class="dock-grid">
         <button type="button" class="dock-btn active" data-target="view-tonuc">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L20 9.5L12 21L4 9.5L12 3Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
-            <path d="M12 3V21M4 9.5H20" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-          </svg>
+          <span class="dock-icon-anim">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L20 9.5L12 21L4 9.5L12 3Z" fill="rgba(255, 59, 107, 0.28)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M12 3V21M4 9.5H20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="dock-emoji-lg" aria-hidden="true">💎</span>
           <span class="dock-label">tonuc</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-boost">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
-          </svg>
+          <span class="dock-icon-anim">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" fill="rgba(255, 59, 107, 0.28)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="dock-emoji-lg" aria-hidden="true">⚡</span>
           <span class="dock-label">boost</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-support">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-            <rect x="3" y="12" width="4" height="7" rx="2" fill="#ffffff" />
-            <rect x="17" y="12" width="4" height="7" rx="2" fill="#ffffff" />
-          </svg>
+          <span class="dock-icon-anim">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              <rect x="3" y="12" width="4" height="7" rx="2" fill="currentColor" />
+              <rect x="17" y="12" width="4" height="7" rx="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="dock-emoji-lg" aria-hidden="true">🎧</span>
           <span class="dock-label">support</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-chat">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H9.5L5.5 20.5V17H6.5C5.12 17 4 15.88 4 14.5V6.5Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
-          </svg>
+          <span class="dock-icon-anim">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 6.5C4 5.12 5.12 4 6.5 4H17.5C18.88 4 20 5.12 20 6.5V14.5C20 15.88 18.88 17 17.5 17H9.5L5.5 20.5V17H6.5C5.12 17 4 15.88 4 14.5V6.5Z" fill="rgba(255, 59, 107, 0.25)" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="dock-emoji-lg" aria-hidden="true">💬</span>
           <span class="dock-label">chat</span>
         </button>
 
         <button type="button" class="dock-btn" data-target="view-profile">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="8.5" r="3.5" stroke="#ffffff" stroke-width="2" />
-            <path d="M5.5 19.5C6.2 16.4 8.8 14.5 12 14.5C15.2 14.5 17.8 16.4 18.5 19.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-          </svg>
+          <span class="dock-icon-anim">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8.5" r="3.5" fill="rgba(255, 59, 107, 0.25)" stroke="currentColor" stroke-width="2.1" />
+              <path d="M5.5 19.5C6.2 16.4 8.8 14.5 12 14.5C15.2 14.5 17.8 16.4 18.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="dock-emoji-lg" aria-hidden="true">👤</span>
           <span class="dock-label">profile</span>
         </button>
       </div>
@@ -928,8 +1028,8 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#fbcfe8");
-      tg.setBackgroundColor("#fbcfe8");
+      tg.setHeaderColor("#580c20");
+      tg.setBackgroundColor("#380714");
     }
 
     setTimeout(() => {
@@ -953,7 +1053,7 @@
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#f472b6"/>
+          <rect width="120" height="120" fill="#881337"/>
           <circle cx="60" cy="44" r="20" fill="#ffffff"/>
           <path d="M24 102C28 80 42 70 60 70C78 70 92 80 96 102" fill="#ffffff"/>
         </svg>`
@@ -1034,13 +1134,13 @@
 
       const c1 = document.createElementNS(svgNS, "stop");
       c1.setAttribute("offset", "0%");
-      c1.setAttribute("stop-color", variant === "crown" ? "#fde047" : "#ec4899");
+      c1.setAttribute("stop-color", variant === "crown" ? "#fde047" : "#fb7185");
       const c2 = document.createElementNS(svgNS, "stop");
       c2.setAttribute("offset", "55%");
-      c2.setAttribute("stop-color", variant === "crown" ? "#f59e0b" : "#a855f7");
+      c2.setAttribute("stop-color", variant === "crown" ? "#f59e0b" : "#e11d48");
       const c3 = document.createElementNS(svgNS, "stop");
       c3.setAttribute("offset", "100%");
-      c3.setAttribute("stop-color", variant === "crown" ? "#ea580c" : "#38bdf8");
+      c3.setAttribute("stop-color", variant === "crown" ? "#ea580c" : "#a855f7");
 
       grad.appendChild(c1);
       grad.appendChild(c2);
@@ -1098,25 +1198,39 @@
       return Boolean(u.is_premium);
     }
 
+    function loadSavedProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
     function getSenderName() {
       const u = getCurrentTelegramUser();
       const full = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
       if (full) return full;
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        const saved = raw ? JSON.parse(raw) : null;
-        if (saved && saved.name) return saved.name;
-      } catch (_) {}
+      const saved = loadSavedProfile();
+      if (saved && saved.name) return saved.name;
       return "User";
+    }
+
+    function getSenderPhoto() {
+      const saved = loadSavedProfile();
+      const currentDomSrc = profilePhotoEl ? profilePhotoEl.getAttribute("src") : "";
+      if (currentDomSrc && currentDomSrc !== "{photo}") {
+        return currentDomSrc;
+      }
+      if (saved && saved.photo) {
+        return saved.photo;
+      }
+      return defaultAvatarSvg;
     }
 
     function syncTelegramProfile() {
       const u = getCurrentTelegramUser();
-      let saved = null;
-      try {
-        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-        saved = raw ? JSON.parse(raw) : null;
-      } catch (_) {}
+      const saved = loadSavedProfile();
 
       const liveName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "";
       const livePhoto = u && u.photo_url ? u.photo_url : "";
@@ -1188,15 +1302,15 @@
     });
 
     // CHAT: MATN, OVOZ, RASM, VIDEO, ATMETKA VA REAL-TIME SYNC
-    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v4";
-    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v4";
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v5";
+    const REALTIME_ROOM_TOPIC = "gilosbank_pubg_mobile_live_chat_room_v5";
     const REALTIME_SSE_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/sse`;
     const REALTIME_JSON_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}/json?poll=1&since=10m`;
     const REALTIME_PUB_URL = `https://ntfy.sh/${REALTIME_ROOM_TOPIC}`;
 
     const chatChannel =
       typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v4")
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel_v5")
         : null;
 
     const chatFeed = document.getElementById("chatFeed");
@@ -1411,6 +1525,12 @@
 
     function renderMessages() {
       const messages = loadMessages();
+      const myProfilePhoto = getSenderPhoto();
+      const myProfileName = getSenderName();
+      const currentTgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id
+        ? String(tg.initDataUnsafe.user.id)
+        : "";
+
       messages.forEach((m) => {
         if (m && m.id) seenMessageIds.add(m.id);
       });
@@ -1431,10 +1551,24 @@
         const senderWrap = document.createElement("div");
         senderWrap.className = "msg-sender-wrap";
 
+        const isSelfMessage =
+          (currentTgId && m.senderId && String(m.senderId) === currentTgId) ||
+          (!m.senderId && m.sender === myProfileName);
+
+        const resolvedAvatar = isSelfMessage
+          ? myProfilePhoto
+          : (isValidMediaSrc(m.senderPhoto) ? m.senderPhoto : defaultAvatarSvg);
+
+        const avatarImg = document.createElement("img");
+        avatarImg.className = "msg-sender-avatar";
+        avatarImg.src = resolvedAvatar;
+        avatarImg.alt = m.sender || "User";
+
         const sender = document.createElement("span");
         sender.className = "msg-sender";
         sender.textContent = m.sender || "User";
 
+        senderWrap.appendChild(avatarImg);
         senderWrap.appendChild(sender);
         if (m.senderPremium) {
           senderWrap.appendChild(createPremiumBadgeSvg());
@@ -1583,16 +1717,28 @@
       chatFeed.scrollTop = chatFeed.scrollHeight;
     }
 
+    function buildSenderMeta() {
+      const u = getCurrentTelegramUser();
+      const senderPhotoRaw = getSenderPhoto();
+      const senderPhoto = /^https?:\/\//i.test(senderPhotoRaw) ? senderPhotoRaw : defaultAvatarSvg;
+      return {
+        sender: getSenderName(),
+        senderId: u && u.id ? String(u.id) : "",
+        senderPhoto,
+        senderPremium: isTelegramPremiumUser()
+      };
+    }
+
     chatTextForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const text = chatTextInput.value.trim();
       if (!text) return;
 
+      const meta = buildSenderMeta();
       const msgObj = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: "text",
-        sender: getSenderName(),
-        senderPremium: isTelegramPremiumUser(),
+        ...meta,
         text,
         replyTo: activeReplyTarget ? { ...activeReplyTarget } : null
       };
@@ -1770,11 +1916,11 @@
 
       if (!mediaSrc) return;
 
+      const meta = buildSenderMeta();
       const msgObj = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         type: kindSnapshot,
-        sender: getSenderName(),
-        senderPremium: true,
+        ...meta,
         mediaSrc,
         text: caption,
         replyTo: replySnapshot
@@ -1834,11 +1980,11 @@
 
           if (!audioSrc) return;
 
+          const meta = buildSenderMeta();
           const msgObj = {
             id: Date.now() + "_" + Math.random().toString(36).slice(2, 8),
             type: "voice",
-            sender: getSenderName(),
-            senderPremium: true,
+            ...meta,
             audioSrc,
             duration: durationLabel,
             replyTo: replySnapshot
@@ -1889,6 +2035,9 @@
 
     window.addEventListener("storage", (e) => {
       if (e.key === CHAT_STORAGE_KEY) {
+        renderMessages();
+      } else if (e.key === PROFILE_STORAGE_KEY) {
+        syncTelegramProfile();
         renderMessages();
       }
     });
