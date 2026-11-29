@@ -15,7 +15,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, #b8b8b8 0%, #b8b8b8 50%, #636363 50%, #636363 100%);
+      background-color: #969696;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       user-select: none;
@@ -31,7 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #b8b8b8 0%, #b8b8b8 50%, #636363 50%, #636363 100%);
+      background-color: #969696;
       padding: 24px 16px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
@@ -53,16 +53,16 @@
       line-height: 1.05;
       transform: skewX(-10deg);
       -webkit-text-stroke: 1.5px #ffffff;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
     }
 
-    /* ASOSIY KONTEYNER: 50% O'RTA-OCH, 50% O'RTA-TO'Q */
+    /* ASOSIY KONTEYNER: NORMAL SUYOQ RANG (#969696) */
     .app-stage {
       width: 100%;
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #b8b8b8 0%, #b8b8b8 50%, #636363 50%, #636363 100%);
+      background-color: #969696;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -79,6 +79,138 @@
       display: block;
     }
 
+    /* CHAT BO'LIMI */
+    #view-chat {
+      display: none;
+      flex-direction: column;
+      padding: 14px 14px 86px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    #view-chat.active {
+      display: flex;
+    }
+
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+
+    .msg-bubble {
+      background: rgba(68, 68, 68, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      word-break: break-word;
+    }
+
+    .msg-sender {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .msg-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .voice-play-btn {
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(45, 45, 45, 0.78);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .voice-play-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-input-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: rgba(68, 68, 68, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 5px 6px 5px 12px;
+      gap: 6px;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .chat-input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .chat-send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: #666666;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-mic-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(68, 68, 68, 0.78);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-mic-btn.recording {
+      background: #dc2626;
+      border-color: #ffffff;
+    }
+
     /* PASTKI 5 TA IKONKA PANELI */
     .bottom-dock {
       position: fixed;
@@ -88,8 +220,8 @@
       width: 100%;
       max-width: 480px;
       padding: 10px 12px 14px;
-      background: linear-gradient(180deg, #b8b8b8 0%, #636363 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: #969696;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       z-index: 50;
     }
 
@@ -97,8 +229,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: linear-gradient(180deg, rgba(184, 184, 184, 0.72) 0%, rgba(184, 184, 184, 0.72) 50%, rgba(99, 99, 99, 0.78) 50%, rgba(99, 99, 99, 0.78) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(112, 112, 112, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 20px;
       padding: 6px;
     }
@@ -125,7 +257,7 @@
     .dock-btn.active {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
     }
 
     .dock-btn svg {
@@ -155,7 +287,37 @@
     <section class="page-view active" id="view-tonuc"></section>
     <section class="page-view" id="view-boost"></section>
     <section class="page-view" id="view-support"></section>
-    <section class="page-view" id="view-chat"></section>
+
+    <!-- Chat bo'limi -->
+    <section class="page-view" id="view-chat">
+      <div class="chat-feed" id="chatFeed"></div>
+
+      <div class="chat-composer">
+        <form class="chat-input-box" id="chatTextForm" autocomplete="off">
+          <input
+            type="text"
+            class="chat-input"
+            id="chatTextInput"
+            maxlength="300"
+            placeholder="Xabar..."
+          />
+          <button type="submit" class="chat-send-btn" aria-label="Yuborish">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M4 12L20 4L13 20L11 13L4 12Z" fill="currentColor" />
+            </svg>
+          </button>
+        </form>
+
+        <button type="button" class="chat-mic-btn" id="chatMicBtn" aria-label="Ovozli xabar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="3.5" width="6" height="10.5" rx="3" fill="#ffffff" />
+            <path d="M6.2 11.5C6.2 14.7 8.8 17.3 12 17.3C15.2 17.3 17.8 14.7 17.8 11.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <path d="M12 17.3V20.5M9 20.5H15" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
     <section class="page-view" id="view-profile"></section>
 
     <!-- Pastki 5 ta ikonka -->
@@ -208,13 +370,18 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#b8b8b8");
-      tg.setBackgroundColor("#8e8e8e");
+      tg.setHeaderColor("#969696");
+      tg.setBackgroundColor("#969696");
     }
 
     setTimeout(() => {
       document.getElementById("splash").classList.add("hide");
     }, 1800);
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const senderName =
+      (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "") ||
+      "User";
 
     const dockButtons = document.querySelectorAll(".dock-btn");
     const pageViews = document.querySelectorAll(".page-view");
@@ -229,6 +396,199 @@
         });
       });
     });
+
+    const CHAT_STORAGE_KEY = "pubg_mobile_global_chat_v1";
+    const chatChannel =
+      typeof BroadcastChannel !== "undefined"
+        ? new BroadcastChannel("pubg_mobile_global_chat_channel")
+        : null;
+
+    const chatFeed = document.getElementById("chatFeed");
+    const chatTextForm = document.getElementById("chatTextForm");
+    const chatTextInput = document.getElementById("chatTextInput");
+    const chatMicBtn = document.getElementById("chatMicBtn");
+
+    let currentAudio = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveMessages(list) {
+      try {
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
+      if (chatChannel) {
+        chatChannel.postMessage({ type: "chat_sync" });
+      }
+    }
+
+    function appendMessage(msgObj) {
+      const list = loadMessages();
+      list.push(msgObj);
+      saveMessages(list.slice(-120));
+      renderMessages();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function playVoiceDataUrl(dataUrl, btnEl) {
+      if (!dataUrl) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      const audio = new Audio(dataUrl);
+      currentAudio = audio;
+      btnEl.classList.add("playing");
+      audio.onended = () => {
+        btnEl.classList.remove("playing");
+      };
+      audio.onerror = () => {
+        btnEl.classList.remove("playing");
+      };
+      audio.play().catch(() => {
+        btnEl.classList.remove("playing");
+      });
+    }
+
+    function renderMessages() {
+      const messages = loadMessages();
+      chatFeed.innerHTML = "";
+
+      messages.forEach((m) => {
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+
+        const sender = document.createElement("div");
+        sender.className = "msg-sender";
+        sender.textContent = m.sender || "User";
+        bubble.appendChild(sender);
+
+        if (m.type === "voice" && m.audioData) {
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "voice-play-btn";
+          playBtn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <polygon points="6,4 20,12 6,20" fill="#ffffff" />
+            </svg>
+            <span>${escapeHtml(m.duration || "0:01")}</span>
+          `;
+          playBtn.addEventListener("click", () => playVoiceDataUrl(m.audioData, playBtn));
+          bubble.appendChild(playBtn);
+        } else {
+          const body = document.createElement("div");
+          body.className = "msg-text";
+          body.textContent = m.text || "";
+          bubble.appendChild(body);
+        }
+
+        chatFeed.appendChild(bubble);
+      });
+
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    chatTextForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatTextInput.value.trim();
+      if (!text) return;
+      appendMessage({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        type: "text",
+        sender: senderName,
+        text
+      });
+      chatTextInput.value = "";
+    });
+
+    async function startVoiceRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        const startedAt = Date.now();
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) {
+            audioChunks.push(ev.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((track) => track.stop());
+          const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+          const mins = Math.floor(elapsedSec / 60);
+          const secs = elapsedSec % 60;
+          const durationLabel = `${mins}:${secs < 10 ? "0" + secs : secs}`;
+
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => {
+            appendMessage({
+              id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+              type: "voice",
+              sender: senderName,
+              audioData: String(reader.result || ""),
+              duration: durationLabel
+            });
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        chatMicBtn.classList.add("recording");
+      } catch (_) {
+        isRecording = false;
+        chatMicBtn.classList.remove("recording");
+      }
+    }
+
+    function stopVoiceRecording() {
+      if (mediaRecorder && isRecording) {
+        isRecording = false;
+        chatMicBtn.classList.remove("recording");
+        mediaRecorder.stop();
+      }
+    }
+
+    chatMicBtn.addEventListener("click", () => {
+      if (!isRecording) {
+        startVoiceRecording();
+      } else {
+        stopVoiceRecording();
+      }
+    });
+
+    if (chatChannel) {
+      chatChannel.onmessage = () => renderMessages();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === CHAT_STORAGE_KEY) {
+        renderMessages();
+      }
+    });
+
+    renderMessages();
   </script>
 </body>
 </html>
