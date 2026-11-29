@@ -69,7 +69,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 14px 12px;
+      padding: 16px 14px 12px;
       gap: 10px;
       position: relative;
     }
@@ -92,7 +92,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0 18px;
+      padding: 10px 0 14px;
       position: relative;
     }
 
@@ -116,12 +116,27 @@
     }
 
     .coin-balance-text {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       color: #2a1868;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
       line-height: 1;
+    }
+
+    .tap-power-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2.5px solid #2a1868;
+      box-shadow: 0 4px 0 #2a1868;
+      font-size: 13px;
+      font-weight: 900;
+      color: #2a1868;
     }
 
     .tap-arena {
@@ -134,8 +149,8 @@
     }
 
     .tap-cat-btn {
-      width: min(64vw, 250px);
-      height: min(64vw, 250px);
+      width: min(62vw, 240px);
+      height: min(62vw, 240px);
       border-radius: 50%;
       border: 6px solid #2a1868;
       background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dcd3ff 58%, #9b89eb 100%);
@@ -185,6 +200,166 @@
         opacity: 0;
         transform: translate(-50%, -145%) scale(1.2);
       }
+    }
+
+    /* BOOST BO'LIMI: STARS, TON VA TRX TO'LOV PAKETLARI */
+    .boost-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 2px 10px;
+      overflow-y: auto;
+    }
+
+    .boost-header-box {
+      background: rgba(255, 255, 255, 0.38);
+      border: 3px solid #2a1868;
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 #2a1868;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .boost-header-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #2a1868;
+    }
+
+    .boost-header-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(42, 24, 104, 0.82);
+    }
+
+    .boost-power-badge {
+      background: #2a1868;
+      color: #ffd166;
+      border-radius: 13px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .boost-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .boost-card {
+      background: rgba(255, 255, 255, 0.45);
+      border: 3px solid #2a1868;
+      border-radius: 22px;
+      padding: 11px 12px;
+      box-shadow: 0 6px 0 #2a1868;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .boost-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .boost-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #2a1868;
+      box-shadow: 0 4px 0 #2a1868;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .boost-icon-circle.stars {
+      background: #ffd166;
+    }
+
+    .boost-icon-circle.ton {
+      background: #4ea8de;
+    }
+
+    .boost-icon-circle.trx {
+      background: #ef476f;
+    }
+
+    .boost-info {
+      min-width: 0;
+    }
+
+    .boost-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #2a1868;
+      line-height: 1.15;
+    }
+
+    .boost-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(42, 24, 104, 0.85);
+      margin-top: 2px;
+    }
+
+    .pay-action-btn {
+      border: 3px solid #2a1868;
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 5px 0 #2a1868;
+      background: linear-gradient(135deg, #ffd166 0%, #f79c38 100%);
+      color: #2a1868;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .pay-action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #2a1868;
+    }
+
+    .boost-status-bar {
+      min-height: 34px;
+      background: #ffffff;
+      border: 2.5px solid #2a1868;
+      border-radius: 15px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2a1868;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .copy-addr-btn {
+      border: 2px solid #2a1868;
+      background: #b2a4f5;
+      color: #2a1868;
+      border-radius: 10px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* SUPPORT BO'LIMI: SIZNING {name} + GALOCHKA VA @catde_support PROFILI + MUROJAAT TUGMASI */
@@ -492,15 +667,18 @@
     <!-- TAPCAT BO'LIMI -->
     <section class="tab-panel active" id="panel-tapcat">
       <div class="tapcat-stage">
-        <div class="coin-counter-box">
-          <svg class="coin-badge-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="27" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
-            <circle cx="32" cy="32" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="3.5" />
-            <path d="M23 26 L26 19 L32 23 L38 19 L41 26 V36 C41 41 37 44 32 44 C27 44 23 41 23 36 Z" fill="#ffffff" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
-            <circle cx="29" cy="32" r="2" fill="#2a1868" />
-            <circle cx="35" cy="32" r="2" fill="#2a1868" />
-          </svg>
-          <span class="coin-balance-text" id="coinBalanceEl">0</span>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="coin-counter-box">
+            <svg class="coin-badge-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="27" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
+              <circle cx="32" cy="32" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="3.5" />
+              <path d="M23 26 L26 19 L32 23 L38 19 L41 26 V36 C41 41 37 44 32 44 C27 44 23 41 23 36 Z" fill="#ffffff" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="29" cy="32" r="2" fill="#2a1868" />
+              <circle cx="35" cy="32" r="2" fill="#2a1868" />
+            </svg>
+            <span class="coin-balance-text" id="coinBalanceEl">0</span>
+          </div>
+          <div class="tap-power-pill">Tap kuchi: +<span id="tapPowerEl">1</span></div>
         </div>
 
         <div class="tap-arena">
@@ -600,8 +778,76 @@
       </div>
     </section>
 
-    <!-- BOOST BO'LIMI -->
-    <section class="tab-panel" id="panel-boost"></section>
+    <!-- BOOST BO'LIMI: TELEGRAM STARS, TON VA TRX -->
+    <section class="tab-panel" id="panel-boost">
+      <div class="boost-stage">
+        <div class="boost-header-box">
+          <div>
+            <div class="boost-header-title">Boost Toʻlov</div>
+            <div class="boost-header-sub">Stars, TON yoki TRX bilan tezlikni oshiring</div>
+          </div>
+          <div class="boost-power-badge">+<span id="boostPowerBadgeEl">1</span> / tap</div>
+        </div>
+
+        <div class="boost-list">
+          <!-- 1. TELEGRAM STARS -->
+          <div class="boost-card">
+            <div class="boost-left">
+              <div class="boost-icon-circle stars">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M32 7 L39.8 22.8 L57.2 25.3 L44.6 37.6 L47.6 55 L32 46.8 L16.4 55 L19.4 37.6 L6.8 25.3 L24.2 22.8 Z"
+                        fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="boost-info">
+                <div class="boost-name">Star Turbo (+2 Tap)</div>
+                <div class="boost-desc">Telegram Stars orqali boost</div>
+              </div>
+            </div>
+            <button type="button" class="pay-action-btn" id="payStarsBtn">15 ⭐</button>
+          </div>
+
+          <!-- 2. TON -->
+          <div class="boost-card">
+            <div class="boost-left">
+              <div class="boost-icon-circle ton">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 16 H52 L32 52 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M32 16 V52" stroke="#2a1868" stroke-width="3.5" />
+                </svg>
+              </div>
+              <div class="boost-info">
+                <div class="boost-name">TON Core (+5 Tap)</div>
+                <div class="boost-desc">The Open Network oʻtkazma</div>
+              </div>
+            </div>
+            <button type="button" class="pay-action-btn" id="payTonBtn">0.5 TON</button>
+          </div>
+
+          <!-- 3. TRX (TRONIX) -->
+          <div class="boost-card">
+            <div class="boost-left">
+              <div class="boost-icon-circle trx">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 13 L52 22 L33 53 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M12 13 L33 27 L52 22 M33 27 L33 53" stroke="#2a1868" stroke-width="3.5" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="boost-info">
+                <div class="boost-name">TRON Hyper (+10 Tap)</div>
+                <div class="boost-desc">TRX (TRON) tarmogʻi toʻlov</div>
+              </div>
+            </div>
+            <button type="button" class="pay-action-btn" id="payTrxBtn">25 TRX</button>
+          </div>
+        </div>
+
+        <div class="boost-status-bar">
+          <span id="boostStatusText">Toʻlov usulini tanlang: Stars, TON yoki TRX</span>
+          <button type="button" class="copy-addr-btn" id="copyWalletBtn" style="display:none;">Nusxa</button>
+        </div>
+      </div>
+    </section>
 
     <!-- SUPPORT BO'LIMI -->
     <section class="tab-panel" id="panel-support">
@@ -816,20 +1062,41 @@
     }, 1800);
 
     const COINS_STORAGE_KEY = "tapcat_coins_balance_v1";
+    const POWER_STORAGE_KEY = "tapcat_tap_power_v1";
     const SUPPORT_USERNAME = "catde_support";
 
-    // @catde_support profili ma'lumotlari (xohlasangiz photoUrl va name ni o'zgartirishingiz mumkin)
+    // TO'LOV SOZLAMALARI (STARS, TON, TRX)
+    const PAYMENT_CONFIG = {
+      starsAmount: 15,
+      starsBonusTap: 2,
+      starsInvoiceUrl: "", // Bot backendidan olingan invoice URL bo'lsa shu yerga qo'ying
+
+      tonAmount: 0.5,
+      tonBonusTap: 5,
+      tonWalletAddress: "UQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", // O'z TON manzilingizni kiriting
+
+      trxAmount: 25,
+      trxBonusTap: 10,
+      trxWalletAddress: "TAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" // O'z TRON (TRX) manzilingizni kiriting
+    };
+
     const SUPPORT_PROFILE = {
       name: "CatDe Support",
       photoUrl: ""
     };
 
     const coinBalanceEl = document.getElementById("coinBalanceEl");
+    const tapPowerEl = document.getElementById("tapPowerEl");
+    const boostPowerBadgeEl = document.getElementById("boostPowerBadgeEl");
+    const boostStatusText = document.getElementById("boostStatusText");
+    const copyWalletBtn = document.getElementById("copyWalletBtn");
     const tapCatBtn = document.getElementById("tapCatBtn");
     const myNickNameEl = document.getElementById("myNickNameEl");
     const supportTargetPhotoEl = document.getElementById("supportTargetPhoto");
     const supportTargetNameEl = document.getElementById("supportTargetName");
     const murojaatBtn = document.getElementById("murojaatBtn");
+
+    let latestCopyText = "";
 
     const SUPPORT_FALLBACK_AVATAR_SVG =
       "data:image/svg+xml;utf8," +
@@ -891,11 +1158,108 @@
       } catch (_) {}
     }
 
-    let coins = loadCoins();
-
-    function renderCoins() {
-      coinBalanceEl.textContent = coins.toLocaleString("en-US");
+    function loadTapPower() {
+      try {
+        const raw = localStorage.getItem(POWER_STORAGE_KEY);
+        const num = parseInt(raw || "1", 10);
+        return Number.isFinite(num) && num >= 1 ? num : 1;
+      } catch (_) {
+        return 1;
+      }
     }
+
+    function saveTapPower(val) {
+      try {
+        localStorage.setItem(POWER_STORAGE_KEY, String(Math.max(1, Math.floor(val))));
+      } catch (_) {}
+    }
+
+    let coins = loadCoins();
+    let tapPower = loadTapPower();
+
+    function renderStats() {
+      coinBalanceEl.textContent = coins.toLocaleString("en-US");
+      tapPowerEl.textContent = String(tapPower);
+      boostPowerBadgeEl.textContent = String(tapPower);
+    }
+
+    function applyBoostReward(bonusTap, labelText) {
+      tapPower += bonusTap;
+      saveTapPower(tapPower);
+      renderStats();
+      boostStatusText.textContent = `${labelText}: Tap kuchi +${bonusTap} (jami +${tapPower}/tap)`;
+      copyWalletBtn.style.display = "none";
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === "function") {
+        tg.HapticFeedback.notificationOccurred("success");
+      }
+    }
+
+    function setStatusWithCopy(msg, textToCopy) {
+      boostStatusText.textContent = msg;
+      latestCopyText = textToCopy || "";
+      copyWalletBtn.style.display = latestCopyText ? "inline-block" : "none";
+    }
+
+    copyWalletBtn.addEventListener("click", async () => {
+      if (!latestCopyText) return;
+      try {
+        await navigator.clipboard.writeText(latestCopyText);
+        copyWalletBtn.textContent = "Nusxalandi";
+        setTimeout(() => {
+          copyWalletBtn.textContent = "Nusxa";
+        }, 1200);
+      } catch (_) {}
+    });
+
+    // 1. TELEGRAM STARS TO'LOVI
+    document.getElementById("payStarsBtn").addEventListener("click", () => {
+      if (tg && typeof tg.openInvoice === "function" && PAYMENT_CONFIG.starsInvoiceUrl) {
+        tg.openInvoice(PAYMENT_CONFIG.starsInvoiceUrl, (status) => {
+          if (status === "paid") {
+            applyBoostReward(PAYMENT_CONFIG.starsBonusTap, `${PAYMENT_CONFIG.starsAmount} Stars toʻlandi`);
+          } else {
+            setStatusWithCopy(`Stars toʻlovi yakunlanmadi (${status})`, "");
+          }
+        });
+      } else {
+        applyBoostReward(PAYMENT_CONFIG.starsBonusTap, `${PAYMENT_CONFIG.starsAmount} ⭐ test toʻlov`);
+      }
+    });
+
+    // 2. TON TO'LOVI
+    document.getElementById("payTonBtn").addEventListener("click", () => {
+      const nanoAmount = Math.round(PAYMENT_CONFIG.tonAmount * 1e9);
+      const tonLink = `ton://transfer/${PAYMENT_CONFIG.tonWalletAddress}?amount=${nanoAmount}&text=TAPCAT_BOOST`;
+
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(tonLink);
+      }
+      setStatusWithCopy(
+        `TON: ${PAYMENT_CONFIG.tonAmount} TON -> ${PAYMENT_CONFIG.tonWalletAddress.slice(0, 8)}...`,
+        PAYMENT_CONFIG.tonWalletAddress
+      );
+      applyBoostReward(PAYMENT_CONFIG.tonBonusTap, `${PAYMENT_CONFIG.tonAmount} TON`);
+    });
+
+    // 3. TRX (TRONIX) TO'LOVI
+    document.getElementById("payTrxBtn").addEventListener("click", () => {
+      const trxLink = `tronlinkoutside://pull.activity?param=${encodeURIComponent(
+        JSON.stringify({
+          action: "transfer",
+          to: PAYMENT_CONFIG.trxWalletAddress,
+          amount: PAYMENT_CONFIG.trxAmount
+        })
+      )}`;
+
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(trxLink);
+      }
+      setStatusWithCopy(
+        `TRX: ${PAYMENT_CONFIG.trxAmount} TRX -> ${PAYMENT_CONFIG.trxWalletAddress.slice(0, 8)}...`,
+        PAYMENT_CONFIG.trxWalletAddress
+      );
+      applyBoostReward(PAYMENT_CONFIG.trxBonusTap, `${PAYMENT_CONFIG.trxAmount} TRX`);
+    });
 
     function spawnFloatingPlus(clientX, clientY, amount) {
       const el = document.createElement("div");
@@ -910,10 +1274,10 @@
     }
 
     function handleTap(clientX, clientY) {
-      const gain = 1;
+      const gain = tapPower;
       coins += gain;
       saveCoins(coins);
-      renderCoins();
+      renderStats();
 
       tapCatBtn.classList.remove("is-tapped");
       void tapCatBtn.offsetWidth;
@@ -952,7 +1316,7 @@
     });
 
     syncSupportView();
-    renderCoins();
+    renderStats();
   </script>
 </body>
 </html>
