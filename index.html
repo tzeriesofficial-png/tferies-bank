@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TAPCAT</title>
+  <title>XIL</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -12,1086 +12,159 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
-      background-color: #b2a4f5;
-      color: #2a1868;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: #ffffff;
+      overflow: hidden;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      overflow: hidden;
     }
 
-    /* KIRISH QISMI */
     .splash-screen {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      width: 100vw;
+      height: 100dvh;
+      background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #b2a4f5;
       padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
-    .splash-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .cat-gamepad-splash {
-      width: min(76vw, 340px);
+    .x-coin-splash {
+      width: min(74vw, 340px);
       height: auto;
       display: block;
-      filter: drop-shadow(0 14px 24px rgba(42, 24, 104, 0.22));
-      animation: catPadBounce 1.4s ease-in-out infinite;
+      overflow: visible;
+      transform-origin: center center;
+      animation: xCoinMotion 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
     }
 
-    @keyframes catPadBounce {
+    @keyframes xCoinMotion {
       0%, 100% {
-        transform: translateY(0px) scale(1);
+        transform: translateY(0px) rotate(-2.5deg) scale(1);
+      }
+      25% {
+        transform: translateY(-7px) rotate(1.5deg) scale(1.018);
       }
       50% {
-        transform: translateY(-7px) scale(1.025);
+        transform: translateY(-2px) rotate(3deg) scale(1.006);
+      }
+      75% {
+        transform: translateY(-8px) rotate(-1deg) scale(1.02);
       }
     }
 
-    /* ASOSIY SAHNA */
-    .app {
-      width: 100%;
-      height: 100dvh;
-      max-width: 460px;
-      margin: 0 auto;
-      background-color: #b2a4f5;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 14px 12px;
-      gap: 10px;
-      position: relative;
+    .gloss-shimmer {
+      opacity: 0.28;
+      animation: glossPulse 2.6s ease-in-out infinite;
     }
 
-    .tab-panel {
-      flex: 1;
-      display: none;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    /* TAPCAT BO'LIMI */
-    .tapcat-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0 14px;
-      position: relative;
-    }
-
-    .coin-counter-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.38);
-      border: 3px solid #2a1868;
-      border-radius: 24px;
-      padding: 10px 22px;
-      box-shadow: 0 7px 0 #2a1868;
-    }
-
-    .coin-badge-svg {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .coin-balance-text {
-      font-size: 30px;
-      font-weight: 900;
-      color: #2a1868;
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .tap-power-pill {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 2.5px solid #2a1868;
-      box-shadow: 0 4px 0 #2a1868;
-      font-size: 13px;
-      font-weight: 900;
-      color: #2a1868;
-    }
-
-    .tap-arena {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .tap-cat-btn {
-      width: min(62vw, 240px);
-      height: min(62vw, 240px);
-      border-radius: 50%;
-      border: 6px solid #2a1868;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dcd3ff 58%, #9b89eb 100%);
-      box-shadow: 0 12px 0 #2a1868, 0 20px 34px rgba(42, 24, 104, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 18px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      position: relative;
-      touch-action: manipulation;
-    }
-
-    .tap-cat-btn:active,
-    .tap-cat-btn.is-tapped {
-      transform: translateY(6px) scale(0.95);
-      box-shadow: 0 5px 0 #2a1868, 0 10px 18px rgba(42, 24, 104, 0.24);
-    }
-
-    .tap-cat-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
-    }
-
-    .floating-plus {
-      position: fixed;
-      z-index: 80;
-      pointer-events: none;
-      font-size: 26px;
-      font-weight: 900;
-      color: #ffd166;
-      -webkit-text-stroke: 2px #2a1868;
-      text-shadow: 0 4px 0 #2a1868;
-      transform: translate(-50%, -50%);
-      animation: floatUpCoin 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes floatUpCoin {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.85);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -145%) scale(1.2);
-      }
-    }
-
-    /* BOOST BO'LIMI: YENGIL VA QISQA */
-    .boost-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-      padding: 4px 2px;
-      overflow-y: auto;
-    }
-
-    .boost-card {
-      background: rgba(255, 255, 255, 0.45);
-      border: 3px solid #2a1868;
-      border-radius: 22px;
-      padding: 11px 12px;
-      box-shadow: 0 6px 0 #2a1868;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .boost-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .boost-icon-circle {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 3px solid #2a1868;
-      box-shadow: 0 4px 0 #2a1868;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .boost-icon-circle.stars {
-      background: #ffd166;
-    }
-
-    .boost-icon-circle.ton {
-      background: #4ea8de;
-    }
-
-    .boost-icon-circle.trx {
-      background: #ef476f;
-    }
-
-    .boost-name {
-      font-size: 16px;
-      font-weight: 900;
-      color: #2a1868;
-      line-height: 1.15;
-    }
-
-    .pay-action-btn {
-      border: 3px solid #2a1868;
-      border-radius: 16px;
-      padding: 9px 14px;
-      box-shadow: 0 5px 0 #2a1868;
-      background: linear-gradient(135deg, #ffd166 0%, #f79c38 100%);
-      color: #2a1868;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-
-    .pay-action-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #2a1868;
-    }
-
-    /* STARS BOSILGANDA CHIQADIGAN PROFIL OYNASI */
-    .stars-profile-modal {
-      display: none;
-      background: #ffffff;
-      border: 3.5px solid #2a1868;
-      border-radius: 22px;
-      padding: 12px 14px;
-      box-shadow: 0 7px 0 #2a1868;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stars-profile-modal.open {
-      display: flex;
-    }
-
-    .stars-user-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .stars-avatar-sm {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 3px solid #2a1868;
-      object-fit: cover;
-      background: #4ea8de;
-      flex-shrink: 0;
-    }
-
-    .stars-name-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #2a1868;
-    }
-
-    .stars-balance-line {
-      font-size: 15px;
-      font-weight: 900;
-      color: #2a1868;
-      background: #ffd166;
-      border: 2.5px solid #2a1868;
-      border-radius: 14px;
-      padding: 6px 14px;
-    }
-
-    /* TON YOKI TRX BOSILGANDA CHIQADIGAN MANZIL + KOPY + @wallet BLOKI */
-    .wallet-transfer-box {
-      display: none;
-      background: #ffffff;
-      border: 3.5px solid #2a1868;
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: 0 7px 0 #2a1868;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .wallet-transfer-box.open {
-      display: flex;
-    }
-
-    .wallet-amount-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: #2a1868;
-    }
-
-    .wallet-address-text {
-      width: 100%;
-      background: #f1edff;
-      border: 2.5px solid #2a1868;
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #2a1868;
-      text-align: center;
-      word-break: break-all;
-    }
-
-    .wallet-btn-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .kopy-btn {
-      flex: 1;
-      border: 3px solid #2a1868;
-      border-radius: 15px;
-      padding: 8px 12px;
-      background: #ffd166;
-      color: #2a1868;
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: 0 4px 0 #2a1868;
-      cursor: pointer;
-    }
-
-    .kopy-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #2a1868;
-    }
-
-    .open-walt-btn {
-      flex: 1;
-      border: 3px solid #2a1868;
-      border-radius: 15px;
-      padding: 8px 12px;
-      background: #4ea8de;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: 0 4px 0 #2a1868;
-      cursor: pointer;
-    }
-
-    .open-walt-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #2a1868;
-    }
-
-    /* SUPPORT BO'LIMI */
-    .support-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 12px 8px;
-    }
-
-    .my-nick-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      max-width: 100%;
-      padding: 8px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.38);
-      border: 3px solid #2a1868;
-      box-shadow: 0 5px 0 #2a1868;
-    }
-
-    .my-nick-name {
-      font-size: 19px;
-      font-weight: 900;
-      color: #2a1868;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .premium-check-svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      display: inline-block;
-      animation: checkPop 2.2s ease-in-out infinite;
-    }
-
-    @keyframes checkPop {
+    @keyframes glossPulse {
       0%, 100% {
-        transform: scale(1) rotate(0deg);
+        opacity: 0.22;
       }
       50% {
-        transform: scale(1.12) rotate(6deg);
+        opacity: 0.46;
       }
-    }
-
-    .support-target-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .support-avatar-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 5px solid #2a1868;
-      background: #4ea8de;
-      box-shadow: 0 8px 0 #2a1868;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .support-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .support-target-name {
-      font-size: 20px;
-      font-weight: 900;
-      color: #2a1868;
-      text-align: center;
-    }
-
-    .support-handle-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 3px solid #2a1868;
-      box-shadow: 0 5px 0 #2a1868;
-      font-size: 15px;
-      font-weight: 900;
-      color: #2a1868;
-      letter-spacing: 0.02em;
-    }
-
-    .murojaat-svg-btn {
-      border: 3.5px solid #2a1868;
-      background: linear-gradient(135deg, #ffd166 0%, #f79c38 100%);
-      border-radius: 22px;
-      padding: 10px 22px;
-      box-shadow: 0 7px 0 #2a1868;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .murojaat-svg-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 3px 0 #2a1868;
-    }
-
-    .murojaat-btn-svg {
-      width: 34px;
-      height: 34px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .murojaat-btn-text {
-      font-size: 18px;
-      font-weight: 900;
-      color: #2a1868;
-      letter-spacing: 0.02em;
-    }
-
-    /* PASTKI 4 TA IKONKA */
-    .bottom-dock {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 4px 2px 6px;
-    }
-
-    .dock-item {
-      border: none;
-      background: transparent;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .dock-item:active {
-      transform: scale(0.92);
-    }
-
-    .dock-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #b2a4f5;
-      border: 3px solid #2a1868;
-      box-shadow: 0 4px 0 #2a1868;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .dock-item.active .dock-icon-wrap {
-      transform: translateY(-4px) scale(1.08);
-      box-shadow: 0 7px 0 #2a1868;
-    }
-
-    .dock-icon-svg {
-      width: 42px;
-      height: 42px;
-      display: block;
-    }
-
-    .dock-label {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      text-transform: lowercase;
-      line-height: 1.1;
-      color: #2a1868;
-      background: rgba(255, 255, 255, 0.42);
-      border: 1.5px solid #2a1868;
-      border-radius: 10px;
-      padding: 2px 7px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .dock-item.active .dock-label {
-      background: #2a1868;
-      color: #ffd166;
     }
   </style>
 </head>
 <body>
-  <!-- Kirish qismi -->
-  <div class="splash-screen" id="splash">
-    <svg class="cat-gamepad-splash" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="splash-screen" id="splashScreen">
+    <svg class="x-coin-splash" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <clipPath id="padClipSplash">
-          <path d="M88 86
-                   C74 62 78 32 94 26
-                   C108 21 124 44 134 68
-                   C152 62 208 62 226 68
-                   C236 44 252 21 266 26
-                   C282 32 286 62 272 86
-                   C304 102 320 142 316 188
-                   C312 228 286 244 260 236
-                   C238 228 224 202 204 198
-                   L156 198
-                   C136 202 122 228 100 236
-                   C74 244 48 228 44 188
-                   C40 142 56 102 88 86 Z" />
-        </clipPath>
+        <linearGradient id="rimDarkGrad" x1="110" y1="70" x2="400" y2="450" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2c2e33" />
+          <stop offset="55%" stop-color="#191a1d" />
+          <stop offset="100%" stop-color="#0f1012" />
+        </linearGradient>
+
+        <linearGradient id="faceDarkGrad" x1="145" y1="100" x2="375" y2="410" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#282a2e" />
+          <stop offset="50%" stop-color="#1e2024" />
+          <stop offset="100%" stop-color="#151619" />
+        </linearGradient>
+
+        <linearGradient id="xWhiteGrad" x1="185" y1="150" x2="335" y2="365" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#f3f4f6" />
+        </linearGradient>
+
+        <linearGradient id="topRimHighlight" x1="120" y1="55" x2="290" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
       </defs>
 
-      <path d="M168 192
-               C162 228 164 262 184 278
-               C204 294 236 286 246 264
-               L234 256
-               C226 270 206 274 192 262
-               C180 250 180 222 185 194 Z"
-            fill="#f79c38" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
-      <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
-            fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
+      <!-- Tanga orqa/yon qalin 3D qirrasi -->
+      <path d="M132 76
+               C218 24 338 56 396 154
+               C454 252 426 376 336 432
+               L314 446
+               C224 502 104 470 46 372
+               C-12 274 16 150 106 94 Z"
+            fill="url(#rimDarkGrad)"
+            stroke="#0b0c0e"
+            stroke-width="14"
+            stroke-linejoin="round" />
 
-      <g clip-path="url(#padClipSplash)">
-        <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
-        <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
-              fill="#ffffff" />
-        <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
-              fill="#e37c1e" />
-      </g>
+      <!-- Tanga yuqori va chap qirrasidagi yorug'lik nuri -->
+      <path class="gloss-shimmer"
+            d="M138 82
+               C218 35 328 65 383 154
+               L368 164
+               C316 82 214 55 142 98 Z"
+            fill="url(#topRimHighlight)" />
 
-      <path d="M88 86
-               C74 62 78 32 94 26
-               C108 21 124 44 134 68
-               C152 62 208 62 226 68
-               C236 44 252 21 266 26
-               C282 32 286 62 272 86
-               C304 102 320 142 316 188
-               C312 228 286 244 260 236
-               C238 228 224 202 204 198
-               L156 198
-               C136 202 122 228 100 236
-               C74 244 48 228 44 188
-               C40 142 56 102 88 86 Z"
-            fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
+      <!-- Tanga old qismi (qiyshiq aylana yuzasi) -->
+      <ellipse cx="268" cy="246" rx="156" ry="184"
+               transform="rotate(-31 268 246)"
+               fill="url(#faceDarkGrad)"
+               stroke="#0b0c0e"
+               stroke-width="13" />
 
-      <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
-            fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
-      <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
-            fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
+      <!-- Ichki chuqurcha (bevel halqa) -->
+      <ellipse cx="272" cy="249" rx="134" ry="159"
+               transform="rotate(-31 272 249)"
+               fill="#1b1c20"
+               stroke="#0b0c0e"
+               stroke-width="9" />
 
-      <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
-      <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
+      <!-- Ichki chuqurchadagi yuqori yaltiroq chiziq -->
+      <path class="gloss-shimmer"
+            d="M174 148
+               C232 104 316 122 356 196
+               L344 204
+               C308 138 232 122 180 160 Z"
+            fill="#ffffff" />
 
-      <ellipse cx="144" cy="112" rx="13" ry="16" fill="#2a1868" />
-      <circle cx="148" cy="105" r="4.5" fill="#ffffff" />
+      <!-- Markazdagi katta OQ "X" belgisi -->
+      <path d="M214 148
+               L264 214
+               L314 156
+               L356 184
+               L294 254
+               L350 328
+               L308 362
+               L260 296
+               L208 356
+               L166 328
+               L228 256
+               L172 182 Z"
+            fill="url(#xWhiteGrad)"
+            stroke="#0b0c0e"
+            stroke-width="11"
+            stroke-linejoin="round" />
 
-      <ellipse cx="216" cy="112" rx="13" ry="16" fill="#2a1868" />
-      <circle cx="220" cy="105" r="4.5" fill="#ffffff" />
-
-      <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
-      <path d="M180 127 V133
-               M164 132 C164 139 175 140 180 133
-               C185 140 196 139 196 132"
-            stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-
-      <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
-            fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
-      <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
-
-      <g>
-        <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
-        <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
-      </g>
-      <g>
-        <circle cx="216" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
-        <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
-      </g>
-
-      <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
-      <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
-      <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
-      <circle cx="256" cy="155" r="11.5" fill="#52b788" stroke="#2a1868" stroke-width="6" />
+      <!-- "X" ichidagi nozik yorug'lik urg'usi -->
+      <path class="gloss-shimmer"
+            d="M218 156 L262 214 L256 220 L212 162 Z"
+            fill="#ffffff" />
     </svg>
-  </div>
-
-  <!-- Asosiy sahna -->
-  <div class="app" id="appStage">
-    <!-- TAPCAT BO'LIMI -->
-    <section class="tab-panel active" id="panel-tapcat">
-      <div class="tapcat-stage">
-        <div style="display:flex; flex-direction:column; align-items:center;">
-          <div class="coin-counter-box">
-            <svg class="coin-badge-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="32" r="27" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
-              <circle cx="32" cy="32" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="3.5" />
-              <path d="M23 26 L26 19 L32 23 L38 19 L41 26 V36 C41 41 37 44 32 44 C27 44 23 41 23 36 Z" fill="#ffffff" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
-              <circle cx="29" cy="32" r="2" fill="#2a1868" />
-              <circle cx="35" cy="32" r="2" fill="#2a1868" />
-            </svg>
-            <span class="coin-balance-text" id="coinBalanceEl">0</span>
-          </div>
-          <div class="tap-power-pill">+<span id="tapPowerEl">1</span></div>
-        </div>
-
-        <div class="tap-arena">
-          <button type="button" class="tap-cat-btn" id="tapCatBtn" aria-label="TapCat">
-            <svg class="tap-cat-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <clipPath id="padClipTapBtn">
-                  <path d="M88 86
-                           C74 62 78 32 94 26
-                           C108 21 124 44 134 68
-                           C152 62 208 62 226 68
-                           C236 44 252 21 266 26
-                           C282 32 286 62 272 86
-                           C304 102 320 142 316 188
-                           C312 228 286 244 260 236
-                           C238 228 224 202 204 198
-                           L156 198
-                           C136 202 122 228 100 236
-                           C74 244 48 228 44 188
-                           C40 142 56 102 88 86 Z" />
-                </clipPath>
-              </defs>
-
-              <path d="M168 192
-                       C162 228 164 262 184 278
-                       C204 294 236 286 246 264
-                       L234 256
-                       C226 270 206 274 192 262
-                       C180 250 180 222 185 194 Z"
-                    fill="#f79c38" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
-              <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
-                    fill="#ffffff" stroke="#2a1868" stroke-width="7" stroke-linejoin="round" />
-
-              <g clip-path="url(#padClipTapBtn)">
-                <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
-                <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
-                      fill="#ffffff" />
-                <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
-                      fill="#e37c1e" />
-              </g>
-
-              <path d="M88 86
-                       C74 62 78 32 94 26
-                       C108 21 124 44 134 68
-                       C152 62 208 62 226 68
-                       C236 44 252 21 266 26
-                       C282 32 286 62 272 86
-                       C304 102 320 142 316 188
-                       C312 228 286 244 260 236
-                       C238 228 224 202 204 198
-                       L156 198
-                       C136 202 122 228 100 236
-                       C74 244 48 228 44 188
-                       C40 142 56 102 88 86 Z"
-                    fill="none" stroke="#2a1868" stroke-width="8.5" stroke-linejoin="round" />
-
-              <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
-                    fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
-              <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
-                    fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
-
-              <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
-              <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="6" stroke-linecap="round" />
-
-              <ellipse cx="144" cy="112" rx="13" ry="16" fill="#2a1868" />
-              <circle cx="148" cy="105" r="4.5" fill="#ffffff" />
-
-              <ellipse cx="216" cy="112" rx="13" ry="16" fill="#2a1868" />
-              <circle cx="220" cy="105" r="4.5" fill="#ffffff" />
-
-              <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3" stroke-linejoin="round" />
-              <path d="M180 127 V133
-                       M164 132 C164 139 175 140 180 133
-                       C185 140 196 139 196 132"
-                    stroke="#2a1868" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
-                    fill="#cbd2e1" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
-              <circle cx="108" cy="136" r="5" fill="#9aa5be" stroke="#2a1868" stroke-width="3.5" />
-
-              <g>
-                <circle cx="136" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
-                <circle cx="134" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
-              </g>
-              <g>
-                <circle cx="216" cy="171" r="17" fill="#9aa5be" stroke="#2a1868" stroke-width="6.5" />
-                <circle cx="214" cy="167" r="11.5" fill="#cbd2e1" stroke="#2a1868" stroke-width="4" />
-              </g>
-
-              <circle cx="256" cy="113" r="11.5" fill="#ef476f" stroke="#2a1868" stroke-width="6" />
-              <circle cx="235" cy="134" r="11.5" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
-              <circle cx="277" cy="134" r="11.5" fill="#ffd166" stroke="#2a1868" stroke-width="6" />
-              <circle cx="256" cy="155" r="11.5" fill="#52b788" stroke="#2a1868" stroke-width="6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOOST BO'LIMI -->
-    <section class="tab-panel" id="panel-boost">
-      <div class="boost-stage">
-        <div class="boost-card">
-          <div class="boost-left">
-            <div class="boost-icon-circle stars">
-              <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M32 7 L39.8 22.8 L57.2 25.3 L44.6 37.6 L47.6 55 L32 46.8 L16.4 55 L19.4 37.6 L6.8 25.3 L24.2 22.8 Z"
-                      fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <div class="boost-name">Star Turbo (+2)</div>
-          </div>
-          <button type="button" class="pay-action-btn" id="payStarsBtn">15 ⭐</button>
-        </div>
-
-        <div class="boost-card">
-          <div class="boost-left">
-            <div class="boost-icon-circle ton">
-              <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 16 H52 L32 52 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-                <path d="M32 16 V52" stroke="#2a1868" stroke-width="3.5" />
-              </svg>
-            </div>
-            <div class="boost-name">TON Core (+5)</div>
-          </div>
-          <button type="button" class="pay-action-btn" id="payTonBtn">0.5 TON</button>
-        </div>
-
-        <div class="boost-card">
-          <div class="boost-left">
-            <div class="boost-icon-circle trx">
-              <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 13 L52 22 L33 53 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-                <path d="M12 13 L33 27 L52 22 M33 27 L33 53" stroke="#2a1868" stroke-width="3.5" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <div class="boost-name">TRON Hyper (+10)</div>
-          </div>
-          <button type="button" class="pay-action-btn" id="payTrxBtn">25 TRX</button>
-        </div>
-
-        <!-- 15 ⭐ BOSILGANDA CHIQADIGAN PROFIL VA STARS BALANSI -->
-        <div class="stars-profile-modal" id="starsProfileModal">
-          <div class="stars-user-top">
-            <img class="stars-avatar-sm" id="starsProfilePhoto" src="" alt="Profile" />
-            <div class="stars-name-group">
-              <span id="starsProfileName">User</span>
-              <svg class="premium-check-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M32 5 L39 11 L48 10 L51 19 L59 24 L57 33 L60 42 L53 48 L51 57 L42 58 L36 63 L27 59 L18 61 L13 53 L4 50 L6 41 L1 33 L7 25 L7 16 L16 13 L21 5 L29 7 Z"
-                      fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-                <path d="M21 33 L29 41 L44 25" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
-          <div class="stars-balance-line">⭐ <span id="tgStarsCountEl">0</span> Stars</div>
-        </div>
-
-        <!-- TON YOKI TRX BOSILGANDA CHIQADIGAN MANZIL + KOPY + @wallet -->
-        <div class="wallet-transfer-box" id="walletTransferBox">
-          <div class="wallet-amount-title" id="walletAmountTitle">0.5 TON</div>
-          <div class="wallet-address-text" id="walletAddressText">UQB9o1AS0yQ9VPFubkTKkWtI6n648xh4L0Q5jH_cTLtrYXBp</div>
-          <div class="wallet-btn-row">
-            <button type="button" class="kopy-btn" id="kopyAddrBtn">Kopy</button>
-            <button type="button" class="open-walt-btn" id="openWaltBtn">@wallet</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUPPORT BO'LIMI -->
-    <section class="tab-panel" id="panel-support">
-      <div class="support-stage">
-        <div class="my-nick-pill">
-          <span class="my-nick-name" id="myNickNameEl">User</span>
-          <svg class="premium-check-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 5 L39 11 L48 10 L51 19 L59 24 L57 33 L60 42 L53 48 L51 57 L42 58 L36 63 L27 59 L18 61 L13 53 L4 50 L6 41 L1 33 L7 25 L7 16 L16 13 L21 5 L29 7 Z"
-                  fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-            <circle cx="48" cy="14" r="5" fill="#ffd166" stroke="#2a1868" stroke-width="3" />
-            <path d="M21 33 L29 41 L44 25" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M21 33 L29 41 L44 25" stroke="#2a1868" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <div class="support-target-card">
-          <div class="support-avatar-ring">
-            <img class="support-avatar-img" id="supportTargetPhoto" src="" alt="@catde_support" />
-          </div>
-          <div class="support-target-name" id="supportTargetName">@catde_support</div>
-        </div>
-
-        <div class="support-handle-badge">
-          <svg width="22" height="22" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="28" fill="#4ea8de" stroke="#2a1868" stroke-width="5" />
-            <path d="M16 32 L45 20 L39 46 L29 37 L22 42 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4" stroke-linejoin="round" />
-          </svg>
-          <span>@catde_support</span>
-        </div>
-
-        <button type="button" class="murojaat-svg-btn" id="murojaatBtn">
-          <svg class="murojaat-btn-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="40" cy="40" r="35" fill="#4ea8de" stroke="#2a1868" stroke-width="6" />
-            <path d="M20 41 L56 26 L48 57 L36 46 L27 52 Z" fill="#ffffff" stroke="#2a1868" stroke-width="5" stroke-linejoin="round" />
-            <circle cx="62" cy="20" r="7" fill="#52b788" stroke="#2a1868" stroke-width="4" />
-          </svg>
-          <span class="murojaat-btn-text">Murojaat</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- PROFILE BO'LIMI -->
-    <section class="tab-panel" id="panel-profile"></section>
-
-    <!-- PASTKI 4 TA IKONKA -->
-    <nav class="bottom-dock">
-      <button type="button" class="dock-item active" data-tab="tapcat">
-        <span class="dock-icon-wrap">
-          <svg class="dock-icon-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="padClipDock">
-                <path d="M88 86
-                         C74 62 78 32 94 26
-                         C108 21 124 44 134 68
-                         C152 62 208 62 226 68
-                         C236 44 252 21 266 26
-                         C282 32 286 62 272 86
-                         C304 102 320 142 316 188
-                         C312 228 286 244 260 236
-                         C238 228 224 202 204 198
-                         L156 198
-                         C136 202 122 228 100 236
-                         C74 244 48 228 44 188
-                         C40 142 56 102 88 86 Z" />
-              </clipPath>
-            </defs>
-
-            <path d="M168 192
-                     C162 228 164 262 184 278
-                     C204 294 236 286 246 264
-                     L234 256
-                     C226 270 206 274 192 262
-                     C180 250 180 222 185 194 Z"
-                  fill="#f79c38" stroke="#2a1868" stroke-width="10" stroke-linejoin="round" />
-            <path d="M234 256 L246 264 C251 255 251 247 246 242 L236 248 Z"
-                  fill="#ffffff" stroke="#2a1868" stroke-width="9" stroke-linejoin="round" />
-
-            <g clip-path="url(#padClipDock)">
-              <rect x="30" y="15" width="300" height="245" fill="#f79c38" />
-              <path d="M222 15 L335 15 L335 250 L214 250 C208 212 212 168 218 122 C222 86 220 48 222 15 Z"
-                    fill="#ffffff" />
-              <path d="M40 218 C66 240 106 242 134 206 L226 206 C254 242 294 240 320 218 L320 245 L40 245 Z"
-                    fill="#e37c1e" />
-            </g>
-
-            <path d="M88 86
-                     C74 62 78 32 94 26
-                     C108 21 124 44 134 68
-                     C152 62 208 62 226 68
-                     C236 44 252 21 266 26
-                     C282 32 286 62 272 86
-                     C304 102 320 142 316 188
-                     C312 228 286 244 260 236
-                     C238 228 224 202 204 198
-                     L156 198
-                     C136 202 122 228 100 236
-                     C74 244 48 228 44 188
-                     C40 142 56 102 88 86 Z"
-                  fill="none" stroke="#2a1868" stroke-width="10.5" stroke-linejoin="round" />
-
-            <path d="M96 76 C91 58 95 43 102 41 C109 39 116 52 121 68 Z"
-                  fill="#f79c38" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
-            <path d="M264 76 C269 58 265 43 258 41 C251 39 244 52 239 68 Z"
-                  fill="#ffffff" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
-
-            <path d="M126 88 C134 82 145 83 152 88" stroke="#2a1868" stroke-width="7.5" stroke-linecap="round" />
-            <path d="M208 88 C215 83 226 82 234 88" stroke="#2a1868" stroke-width="7.5" stroke-linecap="round" />
-
-            <ellipse cx="144" cy="112" rx="14" ry="17" fill="#2a1868" />
-            <circle cx="148" cy="105" r="5" fill="#ffffff" />
-
-            <ellipse cx="216" cy="112" rx="14" ry="17" fill="#2a1868" />
-            <circle cx="220" cy="105" r="5" fill="#ffffff" />
-
-            <path d="M172 117 H188 L180 127 Z" fill="#2a1868" stroke="#2a1868" stroke-width="3.5" stroke-linejoin="round" />
-            <path d="M180 127 V133
-                     M164 132 C164 139 175 140 180 133
-                     C185 140 196 139 196 132"
-                  stroke="#2a1868" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-
-            <path d="M84 128 H100 V112 H116 V128 H132 V144 H116 V160 H100 V144 H84 Z"
-                  fill="#cbd2e1" stroke="#2a1868" stroke-width="8" stroke-linejoin="round" />
-            <circle cx="108" cy="136" r="5.5" fill="#9aa5be" stroke="#2a1868" stroke-width="4" />
-
-            <circle cx="136" cy="171" r="18" fill="#9aa5be" stroke="#2a1868" stroke-width="8" />
-            <circle cx="134" cy="167" r="12" fill="#cbd2e1" stroke="#2a1868" stroke-width="5" />
-
-            <circle cx="216" cy="171" r="18" fill="#9aa5be" stroke="#2a1868" stroke-width="8" />
-            <circle cx="214" cy="167" r="12" fill="#cbd2e1" stroke="#2a1868" stroke-width="5" />
-
-            <circle cx="256" cy="113" r="12.5" fill="#ef476f" stroke="#2a1868" stroke-width="7" />
-            <circle cx="235" cy="134" r="12.5" fill="#4ea8de" stroke="#2a1868" stroke-width="7" />
-            <circle cx="277" cy="134" r="12.5" fill="#ffd166" stroke="#2a1868" stroke-width="7" />
-            <circle cx="256" cy="155" r="12.5" fill="#52b788" stroke="#2a1868" stroke-width="7" />
-          </svg>
-        </span>
-        <span class="dock-label">tapcat</span>
-      </button>
-
-      <button type="button" class="dock-item" data-tab="boost">
-        <span class="dock-icon-wrap">
-          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="52" fill="#f79c38" stroke="#2a1868" stroke-width="8" />
-            <circle cx="33" cy="34" r="6.5" fill="#ffd166" stroke="#2a1868" stroke-width="4.5" />
-            <circle cx="88" cy="36" r="5.5" fill="#4ea8de" stroke="#2a1868" stroke-width="4.5" />
-            <circle cx="85" cy="84" r="6" fill="#52b788" stroke="#2a1868" stroke-width="4.5" />
-            <path d="M68 24 L35 65 H58 L52 96 L85 55 H62 L68 24 Z"
-                  fill="#ffd166" stroke="#2a1868" stroke-width="7.5" stroke-linejoin="round" />
-            <path d="M66 34 L46 60 H62 L58 84 L74 60 H60 L66 34 Z"
-                  fill="#ffffff" />
-          </svg>
-        </span>
-        <span class="dock-label">boost</span>
-      </button>
-
-      <button type="button" class="dock-item" data-tab="support">
-        <span class="dock-icon-wrap">
-          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="52" fill="#4ea8de" stroke="#2a1868" stroke-width="8" />
-            <path d="M31 44 L36 22 L50 35 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
-            <path d="M89 44 L84 22 L70 35 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
-            <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
-                  stroke="#2a1868" stroke-width="9" stroke-linecap="round" />
-            <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64"
-                  stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-            <rect x="21" y="55" width="17" height="28" rx="8.5" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
-            <rect x="82" y="55" width="17" height="28" rx="8.5" fill="#ffd166" stroke="#2a1868" stroke-width="6.5" />
-            <path d="M88 80 C86 92 76 97 64 97" stroke="#2a1868" stroke-width="6.5" stroke-linecap="round" />
-            <rect x="52" y="91" width="15" height="11" rx="5.5" fill="#ef476f" stroke="#2a1868" stroke-width="5.5" />
-            <path d="M60 72 C55 67 48 62 48 56 C48 52 51 49 55 49 C57.5 49 59.2 50.3 60 52 C60.8 50.3 62.5 49 65 49 C69 49 72 52 72 56 C72 62 65 67 60 72 Z"
-                  fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <span class="dock-label">support</span>
-      </button>
-
-      <button type="button" class="dock-item" data-tab="profile">
-        <span class="dock-icon-wrap">
-          <svg class="dock-icon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="52" fill="#52b788" stroke="#2a1868" stroke-width="8" />
-            <path d="M36 42 L41 21 L54 34 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
-            <path d="M84 42 L79 21 L66 34 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6" stroke-linejoin="round" />
-            <circle cx="60" cy="48" r="19" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" />
-            <circle cx="53.5" cy="46.5" r="2.6" fill="#2a1868" />
-            <circle cx="66.5" cy="46.5" r="2.6" fill="#2a1868" />
-            <path d="M56.5 53.5 C58 56 62 56 63.5 53.5" stroke="#2a1868" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M27 94 C31 74 44 66 60 66 C76 66 89 74 93 94 Z"
-                  fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round" />
-            <circle cx="82" cy="83" r="9.5" fill="#ffd166" stroke="#2a1868" stroke-width="5" />
-          </svg>
-        </span>
-        <span class="dock-label">profile</span>
-      </button>
-    </nav>
   </div>
 
   <script>
@@ -1099,248 +172,9 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#b2a4f5");
-      tg.setBackgroundColor("#b2a4f5");
+      tg.setHeaderColor("#ffffff");
+      tg.setBackgroundColor("#ffffff");
     }
-
-    setTimeout(() => {
-      document.getElementById("splash").classList.add("hide");
-      if (tg) {
-        tg.setHeaderColor("#b2a4f5");
-        tg.setBackgroundColor("#b2a4f5");
-      }
-    }, 1800);
-
-    const COINS_STORAGE_KEY = "tapcat_coins_balance_v1";
-    const POWER_STORAGE_KEY = "tapcat_tap_power_v1";
-    const SUPPORT_USERNAME = "catde_support";
-    const TARGET_WALLET_ADDRESS = "UQB9o1AS0yQ9VPFubkTKkWtI6n648xh4L0Q5jH_cTLtrYXBp";
-    const TELEGRAM_WALLET_MINIAPP_URL = "https://t.me/wallet/start";
-
-    const SUPPORT_PROFILE = {
-      name: "CatDe Support",
-      photoUrl: ""
-    };
-
-    const coinBalanceEl = document.getElementById("coinBalanceEl");
-    const tapPowerEl = document.getElementById("tapPowerEl");
-    const tapCatBtn = document.getElementById("tapCatBtn");
-
-    const starsProfileModal = document.getElementById("starsProfileModal");
-    const starsProfilePhoto = document.getElementById("starsProfilePhoto");
-    const starsProfileName = document.getElementById("starsProfileName");
-    const tgStarsCountEl = document.getElementById("tgStarsCountEl");
-
-    const walletTransferBox = document.getElementById("walletTransferBox");
-    const walletAmountTitle = document.getElementById("walletAmountTitle");
-    const walletAddressText = document.getElementById("walletAddressText");
-    const kopyAddrBtn = document.getElementById("kopyAddrBtn");
-    const openWaltBtn = document.getElementById("openWaltBtn");
-
-    const myNickNameEl = document.getElementById("myNickNameEl");
-    const supportTargetPhotoEl = document.getElementById("supportTargetPhoto");
-    const supportTargetNameEl = document.getElementById("supportTargetName");
-    const murojaatBtn = document.getElementById("murojaatBtn");
-
-    const SUPPORT_FALLBACK_AVATAR_SVG =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#4ea8de"/>
-          <path d="M31 44 L36 22 L50 35 Z" fill="#f79c38" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
-          <path d="M89 44 L84 22 L70 35 Z" fill="#ffffff" stroke="#2a1868" stroke-width="6.5" stroke-linejoin="round"/>
-          <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64" stroke="#2a1868" stroke-width="9" stroke-linecap="round" fill="none"/>
-          <path d="M32 64 V57 C32 41.5 44.5 30 60 30 C75.5 30 88 41.5 88 57 V64" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <rect x="21" y="55" width="17" height="28" rx="8.5" fill="#f79c38" stroke="#2a1868" stroke-width="6.5"/>
-          <rect x="82" y="55" width="17" height="28" rx="8.5" fill="#ffd166" stroke="#2a1868" stroke-width="6.5"/>
-          <path d="M60 72 C55 67 48 62 48 56 C48 52 51 49 55 49 C57.5 49 59.2 50.3 60 52 C60.8 50.3 62.5 49 65 49 C69 49 72 52 72 56 C72 62 65 67 60 72 Z" fill="#ffffff" stroke="#2a1868" stroke-width="4.5" stroke-linejoin="round"/>
-        </svg>`
-      );
-
-    function getTgUser() {
-      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    }
-
-    function syncSupportView() {
-      const u = getTgUser();
-      const myNick =
-        (u && (u.username ? `@${u.username}` : [u.first_name, u.last_name].filter(Boolean).join(" "))) ||
-        "User";
-      myNickNameEl.textContent = myNick;
-
-      supportTargetNameEl.textContent = SUPPORT_PROFILE.name || `@${SUPPORT_USERNAME}`;
-
-      const targetPhoto =
-        SUPPORT_PROFILE.photoUrl ||
-        `https://t.me/i/userpic/320/${SUPPORT_USERNAME}.jpg`;
-
-      supportTargetPhotoEl.onerror = () => {
-        supportTargetPhotoEl.onerror = null;
-        supportTargetPhotoEl.src = SUPPORT_FALLBACK_AVATAR_SVG;
-      };
-      supportTargetPhotoEl.src = targetPhoto;
-    }
-
-    murojaatBtn.addEventListener("click", () => {
-      const url = `https://t.me/${SUPPORT_USERNAME}`;
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    function loadCoins() {
-      try {
-        const raw = localStorage.getItem(COINS_STORAGE_KEY);
-        const num = parseInt(raw || "0", 10);
-        return Number.isFinite(num) && num >= 0 ? num : 0;
-      } catch (_) {
-        return 0;
-      }
-    }
-
-    function saveCoins(val) {
-      try {
-        localStorage.setItem(COINS_STORAGE_KEY, String(Math.max(0, Math.floor(val))));
-      } catch (_) {}
-    }
-
-    function loadTapPower() {
-      try {
-        const raw = localStorage.getItem(POWER_STORAGE_KEY);
-        const num = parseInt(raw || "1", 10);
-        return Number.isFinite(num) && num >= 1 ? num : 1;
-      } catch (_) {
-        return 1;
-      }
-    }
-
-    function saveTapPower(val) {
-      try {
-        localStorage.setItem(POWER_STORAGE_KEY, String(Math.max(1, Math.floor(val))));
-      } catch (_) {}
-    }
-
-    let coins = loadCoins();
-    let tapPower = loadTapPower();
-
-    function renderStats() {
-      coinBalanceEl.textContent = coins.toLocaleString("en-US");
-      tapPowerEl.textContent = String(tapPower);
-    }
-
-    // 15 ⭐ BOSILGANDA PROFIL VA STARS BALANSINI CHIQARISH
-    document.getElementById("payStarsBtn").addEventListener("click", () => {
-      const u = getTgUser();
-      const fullName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "User";
-      starsProfileName.textContent = fullName || "User";
-
-      const photo = u && u.photo_url ? u.photo_url : SUPPORT_FALLBACK_AVATAR_SVG;
-      starsProfilePhoto.onerror = () => {
-        starsProfilePhoto.onerror = null;
-        starsProfilePhoto.src = SUPPORT_FALLBACK_AVATAR_SVG;
-      };
-      starsProfilePhoto.src = photo;
-
-      // Eslatma: Telegram Mini App initData ichida foydalanuvchi Stars balansi to'g'ridan-to'g'ri berilmaydi;
-      // u bot/server yoki saqlangan qiymatdan olinadi.
-      const savedStars = parseInt(localStorage.getItem("tapcat_tg_stars_v1") || "0", 10);
-      tgStarsCountEl.textContent = String(Number.isFinite(savedStars) ? savedStars : 0);
-
-      walletTransferBox.classList.remove("open");
-      starsProfileModal.classList.toggle("open");
-    });
-
-    function openWalletPrompt(amountLabel) {
-      walletAmountTitle.textContent = amountLabel;
-      walletAddressText.textContent = TARGET_WALLET_ADDRESS;
-      starsProfileModal.classList.remove("open");
-      walletTransferBox.classList.add("open");
-    }
-
-    document.getElementById("payTonBtn").addEventListener("click", () => {
-      openWalletPrompt("0.5 TON");
-    });
-
-    document.getElementById("payTrxBtn").addEventListener("click", () => {
-      openWalletPrompt("25 TRX");
-    });
-
-    kopyAddrBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(TARGET_WALLET_ADDRESS);
-        kopyAddrBtn.textContent = "Kopylandi";
-        setTimeout(() => {
-          kopyAddrBtn.textContent = "Kopy";
-        }, 1200);
-      } catch (_) {}
-    });
-
-    openWaltBtn.addEventListener("click", () => {
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(TELEGRAM_WALLET_MINIAPP_URL);
-      } else {
-        window.open(TELEGRAM_WALLET_MINIAPP_URL, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    function spawnFloatingPlus(clientX, clientY, amount) {
-      const el = document.createElement("div");
-      el.className = "floating-plus";
-      el.textContent = `+${amount}`;
-      el.style.left = `${clientX}px`;
-      el.style.top = `${clientY}px`;
-      document.body.appendChild(el);
-      setTimeout(() => {
-        el.remove();
-      }, 720);
-    }
-
-    function handleTap(clientX, clientY) {
-      const gain = tapPower;
-      coins += gain;
-      saveCoins(coins);
-      renderStats();
-
-      tapCatBtn.classList.remove("is-tapped");
-      void tapCatBtn.offsetWidth;
-      tapCatBtn.classList.add("is-tapped");
-      setTimeout(() => {
-        tapCatBtn.classList.remove("is-tapped");
-      }, 100);
-
-      spawnFloatingPlus(clientX, clientY, gain);
-
-      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
-        tg.HapticFeedback.impactOccurred("light");
-      }
-    }
-
-    tapCatBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      const rect = tapCatBtn.getBoundingClientRect();
-      const x = e.clientX || rect.left + rect.width / 2;
-      const y = e.clientY || rect.top + rect.height / 2;
-      handleTap(x, y);
-    });
-
-    document.querySelectorAll(".dock-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".dock-item").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("active", panel.id === `panel-${tab}`);
-        });
-        if (tab === "support") {
-          syncSupportView();
-        }
-      });
-    });
-
-    syncSupportView();
-    renderStats();
   </script>
 </body>
 </html>
