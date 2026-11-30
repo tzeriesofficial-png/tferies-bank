@@ -78,6 +78,50 @@
       flex-direction: column;
     }
 
+    /* P2P BO'LIMI */
+    .p2p-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+
+    .p2p-card {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2p-status-box {
+      display: none;
+      background-color: #0b0c0e;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .p2p-status-box.open {
+      display: block;
+    }
+
+    .p2p-amount-step {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2p-amount-step.open {
+      display: flex;
+    }
+
     /* WALT BO'LIMI */
     .walt-wrap {
       flex: 1;
@@ -162,7 +206,7 @@
       border: 2px solid #0b0c0e;
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       outline: none;
     }
@@ -191,6 +235,42 @@
       transform: scale(0.98);
     }
 
+    .my-url-box {
+      width: 100%;
+      border: 2px solid #0b0c0e;
+      border-radius: 14px;
+      background-color: #ffffff;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .my-url-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b0c0e;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kopy-mini-btn {
+      background-color: #0b0c0e;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .balance-dark-box {
       width: 100%;
       background-color: #0b0c0e;
@@ -211,104 +291,56 @@
       gap: 10px;
     }
 
+    /* TASHLASH BO'LIMI: ADMIN @xilvon_admin + RASM + {name} + QORA PREMIUM GALOCHKA + TASHLASH */
     .tashlash-panel {
       display: none;
       width: 100%;
+      border: 2px solid #0b0c0e;
+      border-radius: 18px;
+      background-color: #ffffff;
+      padding: 14px 12px;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      margin-top: 4px;
     }
 
     .tashlash-panel.open {
       display: flex;
     }
 
-    .card-copy-row {
-      width: 100%;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      background-color: #ffffff;
-      padding: 8px 10px;
+    .admin-avatar-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid #0b0c0e;
+      background-color: #f3f4f6;
+      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .kopy-mini-btn {
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .card-num-text {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0b0c0e;
-      letter-spacing: 0.06em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .xil-selector-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      padding: 8px 12px;
-      background-color: #ffffff;
-    }
-
-    .step-ctrl-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 2px solid #0b0c0e;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 900;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
     }
 
-    .xil-slider {
-      flex: 1;
-      accent-color: #0b0c0e;
-      cursor: pointer;
+    .admin-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .xil-amount-label {
-      font-size: 14px;
+    .admin-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 17px;
       font-weight: 900;
       color: #0b0c0e;
-      min-width: 74px;
-      text-align: right;
     }
 
-    .pay-target-dark-box {
-      width: 100%;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      text-align: center;
+    .black-premium-check {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-block;
     }
 
     .yechish-note-box {
@@ -465,7 +497,22 @@
 
   <!-- Asosiy sahna -->
   <div class="main-screen" id="mainScreen">
-    <section class="tab-content" id="panel-p2p"></section>
+    <!-- P2P BO'LIMI -->
+    <section class="tab-content" id="panel-p2p">
+      <div class="p2p-wrap">
+        <div class="p2p-card">
+          <input type="text" class="dark-input-block" id="p2pTargetUrlInput" placeholder="URL manzilni kiriting" autocomplete="off" />
+          <button type="button" class="dark-btn" id="p2pCheckUrlBtn">Tasdiqlash</button>
+
+          <div class="p2p-status-box" id="p2pStatusBox"></div>
+
+          <div class="p2p-amount-step" id="p2pAmountStep">
+            <input type="number" step="0.1" min="0.1" class="dark-input-block" id="p2pXilAmountInput" placeholder="Necha XIL" />
+            <button type="button" class="dark-btn" id="p2pSendBtn">Yuborish</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- WALT BO'LIMI -->
     <section class="tab-content active" id="panel-walt">
@@ -511,8 +558,19 @@
           </button>
         </div>
 
-        <!-- 4. ASOSIY WALT PANELI -->
+        <!-- 4. ASOSIY WALT PANELI: SHAXSIY URL + MY BALANCE + TASHLASH / YECHISH -->
         <div class="walt-step" id="stepWalletMain">
+          <div class="my-url-box">
+            <span class="my-url-text" id="myWalletUrlText"></span>
+            <button type="button" class="kopy-mini-btn" id="kopyMyUrlBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="12" height="12" rx="2.5" stroke="#ffffff" stroke-width="2.2" />
+                <path d="M16 8V6.5C16 5.1 14.9 4 13.5 4H6.5C5.1 4 4 5.1 4 6.5V13.5C4 14.9 5.1 16 6.5 16H8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span id="kopyMyUrlLabel">Kopy</span>
+            </button>
+          </div>
+
           <div class="balance-dark-box" id="myBalanceBox">My balance 0 XIL</div>
 
           <div class="walt-actions-row">
@@ -531,34 +589,32 @@
             </button>
           </div>
 
-          <!-- TASHLASH BO'LIMI -->
+          <!-- TASHLASH BO'LIMI: @xilvon_admin -->
           <div class="tashlash-panel" id="tashlashPanel">
-            <div class="card-copy-row">
-              <button type="button" class="kopy-mini-btn" id="kopyCardBtn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="8" width="12" height="12" rx="2.5" stroke="#ffffff" stroke-width="2.2" />
-                  <path d="M16 8V6.5C16 5.1 14.9 4 13.5 4H6.5C5.1 4 4 5.1 4 6.5V13.5C4 14.9 5.1 16 6.5 16H8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-                </svg>
-                <span id="kopyCardText">Kopy</span>
-              </button>
-              <span class="card-num-text" id="targetCardNumber">9860606758657385</span>
+            <div class="admin-avatar-circle">
+              <img class="admin-avatar-img" id="adminAvatarImg" src="" alt="@xilvon_admin" />
             </div>
 
-            <div class="xil-selector-row">
-              <button type="button" class="step-ctrl-btn" id="decXilBtn">-</button>
-              <input type="range" class="xil-slider" id="xilRangeInput" min="1" max="20" step="1" value="1" />
-              <button type="button" class="step-ctrl-btn" id="incXilBtn">+</button>
-              <span class="xil-amount-label" id="selectedXilLabel">0.5 XIL</span>
+            <div class="admin-name-row">
+              <span id="adminDisplayName">@xilvon_admin</span>
+              <svg class="black-premium-check" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2L17.2 4.8L21.3 4.4L22.6 8.4L26.2 10.6L25.2 14.7L26.5 18.7L23.3 21.4L22.5 25.5L18.4 25.9L15.7 28L11.8 26.3L7.8 27.1L5.6 23.6L1.8 22.2L2.7 18.1L0.5 14.5L3.1 11L3.1 7L7.1 5.7L9.3 2.1L12.9 3.1Z"
+                      fill="#0b0c0e" />
+                <path d="M9.5 14.3L12.7 17.5L19 11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </div>
 
-            <div class="pay-target-dark-box" id="payInstructionBox">
-              9860606758657385 — $1
-            </div>
+            <button type="button" class="dark-btn" id="adminTransferGoBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13.5 6.5M19 12L13.5 17.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Tashlash</span>
+            </button>
           </div>
 
           <!-- YECHISH QISQA BLOKI -->
           <div class="yechish-note-box" id="yechishNoteBox">
-            Yechish: admin orqali (0.5 XIL = $1)
+            Yechish: @xilvon_admin orqali
           </div>
         </div>
       </div>
@@ -679,7 +735,12 @@
       document.getElementById("splashScreen").classList.add("hide");
     }, 6000);
 
-    const TARGET_CARD = "9860606758657385";
+    const ADMIN_USERNAME = "xilvon_admin";
+    const ADMIN_PROFILE = {
+      name: "Xilvon Admin",
+      photoUrl: ""
+    };
+
     const WALT_STATE_KEY = "xil_walt_state_v1";
 
     const FALLBACK_AVATAR =
@@ -691,6 +752,36 @@
           <path d="M28 98C31 78 44 68 60 68C76 68 89 78 92 98" stroke="#0b0c0e" stroke-width="5" stroke-linecap="round"/>
         </svg>`
       );
+
+    function getOrCreateSevenDigitId(tgUser) {
+      const storageKey = "xil_unique_7digit_id_v1";
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved && /^\d{7}$/.test(saved)) {
+          return saved;
+        }
+      } catch (_) {}
+
+      let seed;
+      if (tgUser && tgUser.id) {
+        seed = Math.abs(Number(tgUser.id));
+      } else {
+        seed = Math.floor(100000 + Math.random() * 899999);
+      }
+
+      const mixed = ((seed * 2654435761) >>> 0) % 9000000;
+      const sevenDigit = String(1000000 + mixed);
+
+      try {
+        localStorage.setItem(storageKey, sevenDigit);
+      } catch (_) {}
+
+      return sevenDigit;
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const mySevenId = getOrCreateSevenDigitId(tgUser);
+    const myPersonalUrl = `https://xil.app/u/${mySevenId}`;
 
     function loadWaltState() {
       try {
@@ -714,6 +805,17 @@
       try {
         localStorage.setItem(WALT_STATE_KEY, JSON.stringify(waltState));
       } catch (_) {}
+    }
+
+    function syncAdminCard() {
+      document.getElementById("adminDisplayName").textContent = ADMIN_PROFILE.name || `@${ADMIN_USERNAME}`;
+      const img = document.getElementById("adminAvatarImg");
+      const url = ADMIN_PROFILE.photoUrl || `https://t.me/i/userpic/320/${ADMIN_USERNAME}.jpg`;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = FALLBACK_AVATAR;
+      };
+      img.src = url;
     }
 
     function renderWaltStep() {
@@ -743,7 +845,11 @@
       }
 
       sMain.classList.add("active");
-      document.getElementById("myBalanceBox").textContent = `My balance ${waltState.balanceXil} XIL`;
+      document.getElementById("myWalletUrlText").textContent = myPersonalUrl;
+      const balStr = Number.isInteger(waltState.balanceXil)
+        ? String(waltState.balanceXil)
+        : String(Number(waltState.balanceXil.toFixed(2)));
+      document.getElementById("myBalanceBox").textContent = `My balance ${balStr} XIL`;
     }
 
     const recaptchaBox = document.getElementById("recaptchaBox");
@@ -784,26 +890,23 @@
       }
     });
 
+    document.getElementById("kopyMyUrlBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(myPersonalUrl);
+        document.getElementById("kopyMyUrlLabel").textContent = "Kopylandi";
+        setTimeout(() => {
+          document.getElementById("kopyMyUrlLabel").textContent = "Kopy";
+        }, 1200);
+      } catch (_) {}
+    });
+
     const tashlashPanel = document.getElementById("tashlashPanel");
     const yechishNoteBox = document.getElementById("yechishNoteBox");
-    const xilRangeInput = document.getElementById("xilRangeInput");
-    const selectedXilLabel = document.getElementById("selectedXilLabel");
-    const payInstructionBox = document.getElementById("payInstructionBox");
-
-    // step 1..20 -> 0.5 XIL .. 10.0 XIL (0.5 XIL = $1, 1 XIL = $2)
-    function updateXilPrice() {
-      const steps = Number(xilRangeInput.value) || 1;
-      const xilVal = steps * 0.5;
-      const usdVal = steps * 1;
-      const xilFormatted = Number.isInteger(xilVal) ? `${xilVal} XIL` : `${xilVal.toFixed(1)} XIL`;
-      selectedXilLabel.textContent = xilFormatted;
-      payInstructionBox.textContent = `${TARGET_CARD} — $${usdVal} (${xilFormatted})`;
-    }
 
     document.getElementById("openTashlashBtn").addEventListener("click", () => {
       yechishNoteBox.classList.remove("open");
       tashlashPanel.classList.toggle("open");
-      updateXilPrice();
+      syncAdminCard();
     });
 
     document.getElementById("openYechishBtn").addEventListener("click", () => {
@@ -811,77 +914,96 @@
       yechishNoteBox.classList.toggle("open");
     });
 
-    xilRangeInput.addEventListener("input", updateXilPrice);
-
-    document.getElementById("decXilBtn").addEventListener("click", () => {
-      const cur = Number(xilRangeInput.value) || 1;
-      if (cur > 1) {
-        xilRangeInput.value = String(cur - 1);
-        updateXilPrice();
-      }
-    });
-
-    document.getElementById("incXilBtn").addEventListener("click", () => {
-      const cur = Number(xilRangeInput.value) || 1;
-      if (cur < 20) {
-        xilRangeInput.value = String(cur + 1);
-        updateXilPrice();
-      }
-    });
-
-    document.getElementById("kopyCardBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(TARGET_CARD);
-        document.getElementById("kopyCardText").textContent = "Kopylandi";
-        setTimeout(() => {
-          document.getElementById("kopyCardText").textContent = "Kopy";
-        }, 1200);
-      } catch (_) {}
-    });
-
-    function getOrCreateSevenDigitId(tgUser) {
-      const storageKey = "xil_unique_7digit_id_v1";
-      try {
-        const saved = localStorage.getItem(storageKey);
-        if (saved && /^\d{7}$/.test(saved)) {
-          return saved;
-        }
-      } catch (_) {}
-
-      let seed;
-      if (tgUser && tgUser.id) {
-        seed = Math.abs(Number(tgUser.id));
+    document.getElementById("adminTransferGoBtn").addEventListener("click", () => {
+      const url = `https://t.me/${ADMIN_USERNAME}`;
+      if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(url);
       } else {
-        seed = Math.floor(100000 + Math.random() * 899999);
+        window.open(url, "_blank", "noopener,noreferrer");
       }
+    });
 
-      const mixed = ((seed * 2654435761) >>> 0) % 9000000;
-      const sevenDigit = String(1000000 + mixed);
+    // P2P BO'LIMI: URL MANZILNI KIRITISH -> TASDIQLASH -> NECHA XIL YUBORISH
+    const p2pTargetUrlInput = document.getElementById("p2pTargetUrlInput");
+    const p2pStatusBox = document.getElementById("p2pStatusBox");
+    const p2pAmountStep = document.getElementById("p2pAmountStep");
+    const p2pXilAmountInput = document.getElementById("p2pXilAmountInput");
+    let verifiedTargetUrl = "";
 
-      try {
-        localStorage.setItem(storageKey, sevenDigit);
-      } catch (_) {}
-
-      return sevenDigit;
+    function extractRecipientId(rawUrl) {
+      const cleaned = rawUrl.trim();
+      const match = cleaned.match(/\/u\/(\d{7})$/);
+      if (!match) return null;
+      return match[1];
     }
 
-    function syncProfileSection() {
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    document.getElementById("p2pCheckUrlBtn").addEventListener("click", () => {
+      const entered = p2pTargetUrlInput.value.trim();
+      const recipientId = extractRecipientId(entered);
+      p2pStatusBox.classList.add("open");
 
+      if (!recipientId) {
+        verifiedTargetUrl = "";
+        p2pAmountStep.classList.remove("open");
+        p2pStatusBox.textContent = "URL noto'g'ri";
+        return;
+      }
+
+      if (recipientId === mySevenId) {
+        verifiedTargetUrl = "";
+        p2pAmountStep.classList.remove("open");
+        p2pStatusBox.textContent = "O'zingizga yuborib bo'lmaydi";
+        return;
+      }
+
+      verifiedTargetUrl = entered;
+      p2pStatusBox.textContent = `Tasdiqlandi: ID ${recipientId}`;
+      p2pAmountStep.classList.add("open");
+    });
+
+    document.getElementById("p2pSendBtn").addEventListener("click", () => {
+      const recipientId = extractRecipientId(verifiedTargetUrl);
+      const amount = parseFloat(p2pXilAmountInput.value);
+      p2pStatusBox.classList.add("open");
+
+      if (!recipientId) {
+        p2pStatusBox.textContent = "Avval URL ni tasdiqlang";
+        return;
+      }
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        p2pStatusBox.textContent = "Necha XIL yuborishni kiriting";
+        return;
+      }
+
+      if (amount > waltState.balanceXil) {
+        p2pStatusBox.textContent = "Balansda yetarli XIL yo'q";
+        return;
+      }
+
+      waltState.balanceXil = Number((waltState.balanceXil - amount).toFixed(2));
+      saveWaltState();
+      renderWaltStep();
+
+      p2pStatusBox.textContent = `${amount} XIL -> ID ${recipientId} yuborildi`;
+      p2pXilAmountInput.value = "";
+    });
+
+    function syncProfileSection() {
       const customFullName = [waltState.firstName, waltState.lastName].filter(Boolean).join(" ");
       const displayName =
         customFullName ||
-        (user && [user.first_name, user.last_name].filter(Boolean).join(" ")) ||
+        (tgUser && [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")) ||
         "User";
       const usernameText =
-        user && user.username ? `@${user.username}` : "@username_yoq";
+        tgUser && tgUser.username ? `@${tgUser.username}` : "@username_yoq";
 
       document.getElementById("profileNameText").textContent = displayName;
       document.getElementById("profileUsernameText").textContent = usernameText;
-      document.getElementById("profileSevenId").textContent = getOrCreateSevenDigitId(user);
+      document.getElementById("profileSevenId").textContent = mySevenId;
 
       const avatarImg = document.getElementById("profileAvatarImg");
-      const photoUrl = user && user.photo_url ? user.photo_url : FALLBACK_AVATAR;
+      const photoUrl = tgUser && tgUser.photo_url ? tgUser.photo_url : FALLBACK_AVATAR;
       avatarImg.onerror = () => {
         avatarImg.onerror = null;
         avatarImg.src = FALLBACK_AVATAR;
@@ -889,8 +1011,8 @@
       avatarImg.src = photoUrl;
     }
 
+    syncAdminCard();
     renderWaltStep();
-    updateXilPrice();
     syncProfileSection();
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
