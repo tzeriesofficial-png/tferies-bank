@@ -35,40 +35,40 @@
     }
 
     .x-coin-splash {
-      width: min(74vw, 340px);
+      width: min(76vw, 350px);
       height: auto;
       display: block;
       overflow: visible;
       transform-origin: center center;
-      animation: xCoinMotion 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      animation: xCoinMotion 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
     }
 
     @keyframes xCoinMotion {
       0%, 100% {
-        transform: translateY(0px) rotate(-2.5deg) scale(1);
+        transform: translateY(0px) rotate(-1.5deg) scale(1);
       }
       25% {
-        transform: translateY(-7px) rotate(1.5deg) scale(1.018);
+        transform: translateY(-6px) rotate(1deg) scale(1.015);
       }
       50% {
-        transform: translateY(-2px) rotate(3deg) scale(1.006);
+        transform: translateY(-2px) rotate(2deg) scale(1.005);
       }
       75% {
-        transform: translateY(-8px) rotate(-1deg) scale(1.02);
+        transform: translateY(-7px) rotate(-0.8deg) scale(1.016);
       }
     }
 
     .gloss-shimmer {
-      opacity: 0.28;
-      animation: glossPulse 2.6s ease-in-out infinite;
+      opacity: 0.24;
+      animation: glossPulse 2.8s ease-in-out infinite;
     }
 
     @keyframes glossPulse {
       0%, 100% {
-        opacity: 0.22;
+        opacity: 0.18;
       }
       50% {
-        opacity: 0.46;
+        opacity: 0.38;
       }
     }
   </style>
@@ -77,72 +77,72 @@
   <div class="splash-screen" id="splashScreen">
     <svg class="x-coin-splash" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="rimDarkGrad" x1="110" y1="70" x2="400" y2="450" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#2c2e33" />
-          <stop offset="55%" stop-color="#191a1d" />
-          <stop offset="100%" stop-color="#0f1012" />
+        <linearGradient id="coinBodyGrad" x1="120" y1="65" x2="395" y2="450" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2a2c30" />
+          <stop offset="55%" stop-color="#1b1d20" />
+          <stop offset="100%" stop-color="#111214" />
         </linearGradient>
 
-        <linearGradient id="faceDarkGrad" x1="145" y1="100" x2="375" y2="410" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#282a2e" />
-          <stop offset="50%" stop-color="#1e2024" />
-          <stop offset="100%" stop-color="#151619" />
+        <linearGradient id="innerFaceGrad" x1="150" y1="100" x2="375" y2="410" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#25272b" />
+          <stop offset="60%" stop-color="#1c1e22" />
+          <stop offset="100%" stop-color="#141518" />
         </linearGradient>
 
-        <linearGradient id="xWhiteGrad" x1="185" y1="150" x2="335" y2="365" gradientUnits="userSpaceOnUse">
+        <linearGradient id="xMarkGrad" x1="185" y1="145" x2="340" y2="365" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="100%" stop-color="#f3f4f6" />
+          <stop offset="100%" stop-color="#f2f4f7" />
         </linearGradient>
 
-        <linearGradient id="topRimHighlight" x1="120" y1="55" x2="290" y2="120" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+        <linearGradient id="rimShineGrad" x1="130" y1="50" x2="305" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
         </linearGradient>
       </defs>
 
-      <!-- Tanga orqa/yon qalin 3D qirrasi -->
-      <path d="M132 76
-               C218 24 338 56 396 154
-               C454 252 426 376 336 432
-               L314 446
-               C224 502 104 470 46 372
-               C-12 274 16 150 106 94 Z"
-            fill="url(#rimDarkGrad)"
-            stroke="#0b0c0e"
-            stroke-width="14"
+      <!-- Tanga 3D qirrasi (ixcham va tabiiy qalinlikda) -->
+      <path d="M142 66
+               C230 20 342 56 394 152
+               C446 248 416 368 326 420
+               L311 429
+               C221 481 109 445 57 349
+               C5 253 35 133 125 81 Z"
+            fill="url(#coinBodyGrad)"
+            stroke="#0d0e10"
+            stroke-width="8.5"
             stroke-linejoin="round" />
 
-      <!-- Tanga yuqori va chap qirrasidagi yorug'lik nuri -->
+      <!-- Yuqori qirradagi yengil yorug'lik -->
       <path class="gloss-shimmer"
-            d="M138 82
-               C218 35 328 65 383 154
-               L368 164
-               C316 82 214 55 142 98 Z"
-            fill="url(#topRimHighlight)" />
+            d="M148 71
+               C228 29 334 62 384 150
+               L372 157
+               C325 75 225 45 152 83 Z"
+            fill="url(#rimShineGrad)" />
 
-      <!-- Tanga old qismi (qiyshiq aylana yuzasi) -->
-      <ellipse cx="268" cy="246" rx="156" ry="184"
-               transform="rotate(-31 268 246)"
-               fill="url(#faceDarkGrad)"
-               stroke="#0b0c0e"
-               stroke-width="13" />
+      <!-- Tanga old qismi -->
+      <ellipse cx="268" cy="248" rx="154" ry="182"
+               transform="rotate(-30 268 248)"
+               fill="url(#innerFaceGrad)"
+               stroke="#0d0e10"
+               stroke-width="8.5" />
 
-      <!-- Ichki chuqurcha (bevel halqa) -->
-      <ellipse cx="272" cy="249" rx="134" ry="159"
-               transform="rotate(-31 272 249)"
-               fill="#1b1c20"
-               stroke="#0b0c0e"
-               stroke-width="9" />
+      <!-- Ichki halqa -->
+      <ellipse cx="272" cy="251" rx="134" ry="158"
+               transform="rotate(-30 272 251)"
+               fill="#1a1c20"
+               stroke="#0d0e10"
+               stroke-width="6.5" />
 
-      <!-- Ichki chuqurchadagi yuqori yaltiroq chiziq -->
+      <!-- Ichki halqadagi yuqori yaltiroq chiziq -->
       <path class="gloss-shimmer"
-            d="M174 148
-               C232 104 316 122 356 196
-               L344 204
-               C308 138 232 122 180 160 Z"
+            d="M178 150
+               C234 108 314 126 352 198
+               L342 204
+               C307 139 234 123 184 160 Z"
             fill="#ffffff" />
 
-      <!-- Markazdagi katta OQ "X" belgisi -->
+      <!-- Markazdagi katta OQ "X" harfi -->
       <path d="M214 148
                L264 214
                L314 156
@@ -155,14 +155,14 @@
                L166 328
                L228 256
                L172 182 Z"
-            fill="url(#xWhiteGrad)"
-            stroke="#0b0c0e"
-            stroke-width="11"
+            fill="url(#xMarkGrad)"
+            stroke="#0d0e10"
+            stroke-width="7.5"
             stroke-linejoin="round" />
 
-      <!-- "X" ichidagi nozik yorug'lik urg'usi -->
+      <!-- "X" ustidagi nozik nur aks -->
       <path class="gloss-shimmer"
-            d="M218 156 L262 214 L256 220 L212 162 Z"
+            d="M218 156 L262 214 L257 219 L213 161 Z"
             fill="#ffffff" />
     </svg>
   </div>
