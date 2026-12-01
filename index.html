@@ -3,20 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KAYFIYAT.UZ</title>
+  <title>ACAZES — Kirish</title>
   <style>
     :root {
-      --blue-1: #0055FF;
-      --blue-2: #0066FF;
-      --blue-deep: #003EC2;
-      --white: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #52607A;
-      --surface: #F7FAFF;
-      --card: #FFFFFF;
-      --border: #DCE6FF;
-      --accent: #0055FF;
-      --accent-soft: #EBF2FF;
+      --bg-top: #071126;
+      --bg-bottom: #0E2247;
+      --accent: #38BDF8;
+      --accent-warm: #FBBF24;
+      --text: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.72);
     }
 
     * {
@@ -27,730 +22,216 @@
     }
 
     html, body {
-      min-height: 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--surface);
-      color: var(--ink);
-      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
     }
 
-    /* Splash Screen */
-    .splash {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(160deg, var(--blue-2) 0%, var(--blue-1) 55%, var(--blue-deep) 100%);
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
-    }
-
-    .splash.is-hidden {
-      opacity: 0;
-      transform: scale(1.03);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-wordmark {
-      color: var(--white);
-      font-size: clamp(2.1rem, 8.8vw, 3.6rem);
-      font-weight: 900;
-      font-style: normal;
-      letter-spacing: 0.05em;
-      line-height: 1;
-      text-align: center;
-      user-select: none;
-      text-shadow: 0 10px 28px rgba(0, 26, 92, 0.22);
-      animation: splashPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes splashPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-
-    /* Main App */
-    .app {
-      min-height: 100dvh;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 18px 16px 36px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, var(--blue-2), var(--blue-1));
-      color: var(--white);
-      padding: 16px 18px;
-      border-radius: 20px;
-      box-shadow: 0 10px 24px rgba(0, 85, 255, 0.18);
-      margin-bottom: 18px;
-    }
-
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
-
-    .replay-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .replay-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* 3 Premium Icon Cards */
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .nav-card {
+    .stage {
       position: relative;
+      width: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 10px 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      overflow: hidden;
     }
 
-    .nav-card:hover {
-      transform: translateY(-2px);
-      border-color: #A9C4FF;
+    /* Chapdan bola */
+    .char-left {
+      position: fixed;
+      left: 0;
+      bottom: 8%;
+      width: clamp(92px, 22vw, 150px);
+      height: auto;
+      z-index: 5;
+      transform: translateX(-120%);
+      opacity: 0;
+      animation: slideFromLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
 
-    .nav-card.is-active {
-      background: linear-gradient(180deg, #F3F8FF 0%, #FFFFFF 100%);
-      border-color: var(--accent);
-      box-shadow: 0 12px 26px rgba(0, 85, 255, 0.16);
+    /* O'ngdan qiz */
+    .char-right {
+      position: fixed;
+      right: 0;
+      bottom: 8%;
+      width: clamp(92px, 22vw, 150px);
+      height: auto;
+      z-index: 5;
+      transform: translateX(120%);
+      opacity: 0;
+      animation: slideFromRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
     }
 
-    .nav-label {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: 0.01em;
+    @keyframes slideFromLeft {
+      0% {
+        transform: translateX(-120%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
 
-    .nav-card.is-active .nav-label {
-      color: var(--accent);
+    @keyframes slideFromRight {
+      0% {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
 
-    .svg-icon {
-      width: 58px;
-      height: 58px;
-      overflow: visible;
-    }
-
-    /* Premium SVG Motion */
-    .steam-line {
-      stroke-dasharray: 18;
-      stroke-dashoffset: 0;
-      animation: steamRise 2.2s ease-in-out infinite;
-    }
-    .steam-1 { animation-delay: 0s; }
-    .steam-2 { animation-delay: 0.35s; }
-    .steam-3 { animation-delay: 0.7s; }
-
-    @keyframes steamRise {
-      0% { opacity: 0.25; transform: translateY(3px); }
-      50% { opacity: 1; transform: translateY(-2px); }
-      100% { opacity: 0.25; transform: translateY(-5px); }
-    }
-
-    .menu-plate {
-      transform-origin: 32px 38px;
-      animation: plateFloat 3s ease-in-out infinite;
-    }
-
-    @keyframes plateFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2px); }
-    }
-
-    .pin-group {
-      transform-origin: 32px 44px;
-      animation: pinBounce 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pinBounce {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-3px) scale(1.03); }
-    }
-
-    .pulse-ring {
-      transform-origin: 32px 46px;
-      animation: ringExpand 2.4s ease-out infinite;
-    }
-
-    @keyframes ringExpand {
-      0% { transform: scale(0.55); opacity: 0.85; }
-      100% { transform: scale(1.25); opacity: 0; }
-    }
-
-    .star-sparkle {
-      transform-origin: 48px 16px;
-      animation: starTwinkle 2s ease-in-out infinite;
-    }
-
-    .star-sparkle-2 {
-      transform-origin: 16px 18px;
-      animation: starTwinkle 2.4s ease-in-out 0.6s infinite;
-    }
-
-    @keyframes starTwinkle {
-      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
-      50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
-    }
-
-    .bubble-float {
-      transform-origin: 32px 32px;
-      animation: bubbleBob 2.8s ease-in-out infinite;
-    }
-
-    @keyframes bubbleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2.5px); }
-    }
-
-    /* Section Panels */
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-      animation: panelFade 0.25s ease;
-    }
-
-    .panel.is-visible {
-      display: block;
-    }
-
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-header {
+    /* Osmondan tushadigan A C A Z E S harflari */
+    .letters-row {
+      position: relative;
+      z-index: 10;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      justify-content: center;
+      gap: clamp(6px, 2vw, 16px);
+      padding: 0 16px;
     }
 
-    .panel-title {
-      font-size: 1.12rem;
-      font-weight: 800;
+    .letter {
+      display: inline-block;
+      font-size: clamp(2.6rem, 11vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transform: translateY(-110vh) rotate(-8deg);
+      opacity: 0;
+      animation: dropFromSky 0.65s cubic-bezier(0.2, 1.25, 0.35, 1) forwards;
     }
 
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .letter:nth-child(1) { animation-delay: 0.35s; }
+    .letter:nth-child(2) { animation-delay: 0.52s; }
+    .letter:nth-child(3) { animation-delay: 0.69s; }
+    .letter:nth-child(4) { animation-delay: 0.86s; }
+    .letter:nth-child(5) { animation-delay: 1.03s; }
+    .letter:nth-child(6) { animation-delay: 1.20s; }
+
+    @keyframes dropFromSky {
+      0% {
+        transform: translateY(-110vh) rotate(-8deg);
+        opacity: 0;
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
     }
 
-    .dish-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid #EEF3FF;
-    }
-
-    .dish-item:last-child {
-      border-bottom: none;
-    }
-
-    .dish-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .dish-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .dish-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .dish-price {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--accent);
-    }
-
-    .add-btn {
-      margin-top: 6px;
-      background: var(--accent);
-      color: var(--white);
-      border: none;
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
+    .replay-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
-    .spots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .spot-btn {
-      text-align: left;
-      background: #F8FAFF;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .spot-btn.is-selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .spot-name {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-
-    .spot-info {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .input, .textarea {
-      width: 100%;
-      border: 1.5px solid #D7E2FA;
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--ink);
-      background: #FCFDFE;
-      outline: none;
-    }
-
-    .input:focus, .textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .half {
-      flex: 1 1 140px;
-    }
-
-    .primary-btn {
-      width: 100%;
-      background: var(--accent);
-      color: var(--white);
-      border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(0, 85, 255, 0.2);
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #0B6E3F;
-      min-height: 20px;
-    }
-
-    .review-card {
-      background: #F8FAFF;
-      border: 1px solid #E3ECFF;
-      border-radius: 15px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .review-text {
-      font-size: 0.86rem;
-      color: var(--ink);
-      line-height: 1.4;
+    .replay-btn:active {
+      transform: scale(0.96);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .splash-wordmark,
-      .steam-line,
-      .menu-plate,
-      .pin-group,
-      .pulse-ring,
-      .star-sparkle,
-      .star-sparkle-2,
-      .bubble-float {
+      .char-left,
+      .char-right,
+      .letter {
         animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Splash Screen -->
-  <div id="splash" class="splash" role="dialog" aria-label="KAYFIYAT.UZ">
-    <div class="splash-wordmark">KAYFIYAT.UZ</div>
+  <div id="stage" class="stage">
+    <button id="replayBtn" class="replay-btn" type="button">Qayta koʻrish</button>
+
+    <!-- Chap chekkadan chiqadigan bola -->
+    <svg class="char-left" viewBox="0 0 160 220" fill="none" aria-hidden="true">
+      <!-- Bosh -->
+      <circle cx="72" cy="54" r="24" fill="#FDBA74" />
+      <!-- Soch -->
+      <path d="M48 50C49 31 64 23 80 25C91 26 97 34 96 44C86 38 66 39 48 50Z" fill="#1E293B" />
+      <!-- Ko'z va tabassum -->
+      <circle cx="65" cy="55" r="2.5" fill="#0F172A" />
+      <circle cx="81" cy="55" r="2.5" fill="#0F172A" />
+      <path d="M68 64C71 68 76 68 79 64" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Futbolka -->
+      <path d="M42 92C42 82 54 78 72 78C90 78 102 82 102 92L108 144H36L42 92Z" fill="#38BDF8" />
+      <!-- Shim -->
+      <rect x="46" y="144" width="22" height="56" rx="8" fill="#1E3A8A" />
+      <rect x="76" y="144" width="22" height="56" rx="8" fill="#1E3A8A" />
+      <!-- Poyabzal -->
+      <rect x="42" y="196" width="28" height="12" rx="6" fill="#FFFFFF" />
+      <rect x="76" y="196" width="28" height="12" rx="6" fill="#FFFFFF" />
+    </svg>
+
+    <!-- Osmondan tushadigan harflar -->
+    <div id="lettersRow" class="letters-row" aria-label="ACAZES">
+      <span class="letter">A</span>
+      <span class="letter">C</span>
+      <span class="letter">A</span>
+      <span class="letter">Z</span>
+      <span class="letter">E</span>
+      <span class="letter">S</span>
+    </div>
+
+    <!-- O'ng chekkadan chiqadigan qiz -->
+    <svg class="char-right" viewBox="0 0 160 220" fill="none" aria-hidden="true">
+      <!-- Soch orqa qismi -->
+      <circle cx="88" cy="56" r="28" fill="#451A03" />
+      <!-- Bosh -->
+      <circle cx="88" cy="54" r="23" fill="#FED7AA" />
+      <!-- Kokil / soch oldi -->
+      <path d="M65 50C67 31 82 24 98 27C108 29 112 37 111 46C98 39 78 40 65 50Z" fill="#451A03" />
+      <!-- Ko'z va tabassum -->
+      <circle cx="80" cy="55" r="2.5" fill="#0F172A" />
+      <circle cx="96" cy="55" r="2.5" fill="#0F172A" />
+      <path d="M83 64C86 68 91 68 94 64" stroke="#BE123C" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Ko'ylak -->
+      <path d="M60 92C62 82 74 78 88 78C102 78 114 82 116 92L124 148H52L60 92Z" fill="#F472B6" />
+      <!-- Oyoqlar -->
+      <rect x="68" y="148" width="14" height="52" rx="7" fill="#FED7AA" />
+      <rect x="94" y="148" width="14" height="52" rx="7" fill="#FED7AA" />
+      <!-- Poyabzal -->
+      <rect x="64" y="196" width="22" height="12" rx="6" fill="#FFFFFF" />
+      <rect x="92" y="196" width="22" height="12" rx="6" fill="#FFFFFF" />
+    </svg>
   </div>
 
-  <!-- Main Mini App -->
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <div class="brand-title">KAYFIYAT.UZ</div>
-        <div class="brand-sub">Baliq &amp; Shashlik Choyxonasi</div>
-      </div>
-      <button id="replaySplash" class="replay-btn" type="button">Kirish</button>
-    </header>
-
-    <!-- 3 Animated Premium SVG Icon Cards -->
-    <nav class="nav-grid" aria-label="Asosiy bo'limlar">
-      <button class="nav-card is-active" data-target="panel-menyu" type="button">
-        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gMenuBlue" x1="12" y1="22" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2979FF" />
-              <stop offset="100%" stop-color="#0044CC" />
-            </linearGradient>
-            <linearGradient id="gGold" x1="18" y1="28" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFD166" />
-              <stop offset="100%" stop-color="#F59E0B" />
-            </linearGradient>
-          </defs>
-          <path class="steam-line steam-1" d="M22 18C20 14.5 24 12 22 8.5" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
-          <path class="steam-line steam-2" d="M32 16C30 12 34 9.5 32 6" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
-          <path class="steam-line steam-3" d="M42 18C40 14.5 44 12 42 8.5" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
-          <g class="menu-plate">
-            <ellipse cx="32" cy="41" rx="22" ry="11" fill="url(#gMenuBlue)" />
-            <ellipse cx="32" cy="39" rx="17" ry="7.5" fill="#EBF2FF" />
-            <path d="M20 39C24 34 39 34 44 39C39 43.5 24 43.5 20 39Z" fill="url(#gGold)" />
-            <circle cx="29" cy="38.5" r="1.8" fill="#0F172A" />
-            <path d="M44 39L49 36.5V41.5L44 39Z" fill="url(#gGold)" />
-          </g>
-        </svg>
-        <span class="nav-label">Menyu</span>
-      </button>
-
-      <button class="nav-card" data-target="panel-joy" type="button">
-        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gPinGrad" x1="20" y1="10" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3B82F6" />
-              <stop offset="100%" stop-color="#003EC2" />
-            </linearGradient>
-          </defs>
-          <ellipse class="pulse-ring" cx="32" cy="48" rx="14" ry="5.5" stroke="#0055FF" stroke-width="2.2" />
-          <ellipse cx="32" cy="48" rx="8" ry="3" fill="#B9D1FF" />
-          <g class="pin-group">
-            <path d="M32 11C23.7 11 17 17.6 17 25.8C17 36.8 32 48.5 32 48.5C32 48.5 47 36.8 47 25.8C47 17.6 40.3 11 32 11Z" fill="url(#gPinGrad)" />
-            <circle cx="32" cy="25.5" r="6.2" fill="#FFFFFF" />
-            <circle cx="32" cy="25.5" r="2.8" fill="#0055FF" />
-          </g>
-        </svg>
-        <span class="nav-label">Joy</span>
-      </button>
-
-      <button class="nav-card" data-target="panel-sharh" type="button">
-        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gChatGrad" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2563EB" />
-              <stop offset="100%" stop-color="#003BB5" />
-            </linearGradient>
-          </defs>
-          <g class="bubble-float">
-            <path d="M14 21C14 16.6 17.6 13 22 13H42C46.4 13 50 16.6 50 21V35C50 39.4 46.4 43 42 43H27L18 50V43C15.7 42.2 14 40 14 37.3V21Z" fill="url(#gChatGrad)" />
-            <path d="M32 20.5L34.3 25.2L39.5 26L35.7 29.7L36.6 34.9L32 32.4L27.4 34.9L28.3 29.7L24.5 26L29.7 25.2L32 20.5Z" fill="#FFD166" />
-          </g>
-          <path class="star-sparkle" d="M51 11L52.4 14.2L55.6 15.6L52.4 17L51 20.2L49.6 17L46.4 15.6L49.6 14.2L51 11Z" fill="#F59E0B" />
-          <circle class="star-sparkle-2" cx="13" cy="12" r="2.6" fill="#3B82F6" />
-        </svg>
-        <span class="nav-label">Sharh</span>
-      </button>
-    </nav>
-
-    <!-- Panel 1: Menyu -->
-    <section id="panel-menyu" class="panel is-visible" aria-label="Menyu">
-      <div class="panel-header">
-        <h2 class="panel-title">Menyu — Baliq &amp; Shashlik</h2>
-        <span id="cartCount" class="badge">Savatcha: 0</span>
-      </div>
-
-      <div class="dish-item">
-        <div>
-          <div class="dish-name">Sazan Baliq (Qovurilgan / Choʻgʻda)</div>
-          <div class="dish-desc">Yangi baliq, limon va koʻkatlar bilan</div>
-        </div>
-        <div class="dish-right">
-          <div class="dish-price">85 000 soʻm</div>
-          <button class="add-btn" data-dish="Sazan Baliq" type="button">+ Qoʻshish</button>
-        </div>
-      </div>
-
-      <div class="dish-item">
-        <div>
-          <div class="dish-name">Laqqa Baliq (Tandir / Qovurma)</div>
-          <div class="dish-desc">Suyaksiz mayin goʻsht, maxsus ziravorlar</div>
-        </div>
-        <div class="dish-right">
-          <div class="dish-price">95 000 soʻm</div>
-          <button class="add-btn" data-dish="Laqqa Baliq" type="button">+ Qoʻshish</button>
-        </div>
-      </div>
-
-      <div class="dish-item">
-        <div>
-          <div class="dish-name">Qoʻy Goʻshti Shashlik (1 six)</div>
-          <div class="dish-desc">Sersuv qoʻy goʻshti, koʻk choy bilan uygʻun</div>
-        </div>
-        <div class="dish-right">
-          <div class="dish-price">24 000 soʻm</div>
-          <button class="add-btn" data-dish="Qoʻy Shashlik" type="button">+ Qoʻshish</button>
-        </div>
-      </div>
-
-      <div class="dish-item">
-        <div>
-          <div class="dish-name">Mol &amp; Jigar Shashlik Assorti</div>
-          <div class="dish-desc">Issiq patir non va piyoz salat bilan</div>
-        </div>
-        <div class="dish-right">
-          <div class="dish-price">22 000 soʻm</div>
-          <button class="add-btn" data-dish="Assorti Shashlik" type="button">+ Qoʻshish</button>
-        </div>
-      </div>
-
-      <div id="menuStatus" class="status-note"></div>
-    </section>
-
-    <!-- Panel 2: Joy -->
-    <section id="panel-joy" class="panel" aria-label="Joy band qilish">
-      <div class="panel-header">
-        <h2 class="panel-title">Joy Band Qilish</h2>
-        <span class="badge">KAYFIYAT.UZ</span>
-      </div>
-
-      <div class="spots-grid">
-        <button class="spot-btn is-selected" data-spot="Milliy Supa (4–8 kishi)" type="button">
-          <div class="spot-name">Milliy Supa</div>
-          <div class="spot-info">4–8 kishi • Ochiq havo</div>
-        </button>
-        <button class="spot-btn" data-spot="Oilaviy Xona (6–12 kishi)" type="button">
-          <div class="spot-name">Oilaviy Xona</div>
-          <div class="spot-info">6–12 kishi • Alohida</div>
-        </button>
-        <button class="spot-btn" data-spot="Zal Stoli (2–4 kishi)" type="button">
-          <div class="spot-name">Zal Stoli</div>
-          <div class="spot-info">2–4 kishi • Tez xizmat</div>
-        </button>
-        <button class="spot-btn" data-spot="VIP Xona (10–18 kishi)" type="button">
-          <div class="spot-name">VIP Xona</div>
-          <div class="spot-info">10–18 kishi • Bayram/Ziyofat</div>
-        </button>
-      </div>
-
-      <form id="bookingForm">
-        <div class="form-row">
-          <input class="input half" type="text" id="guestName" placeholder="Ismingiz" required />
-          <input class="input half" type="time" id="guestTime" value="19:30" required />
-        </div>
-        <button class="primary-btn" type="submit">Joyni Band Qilish</button>
-      </form>
-      <div id="bookingStatus" class="status-note"></div>
-    </section>
-
-    <!-- Panel 3: Sharh -->
-    <section id="panel-sharh" class="panel" aria-label="Sharhlar">
-      <div class="panel-header">
-        <h2 class="panel-title">Mijozlar Sharhlari</h2>
-        <span class="badge">★ 4.9</span>
-      </div>
-
-      <div id="reviewsList">
-        <div class="review-card">
-          <div class="review-top">
-            <span>Javohir</span>
-            <span>★★★★★</span>
-          </div>
-          <p class="review-text">Baliq yangi, shashliklari juda mazali. Supada oʻtirish kayfiyati zoʻr.</p>
-        </div>
-        <div class="review-card">
-          <div class="review-top">
-            <span>Dilshod</span>
-            <span>★★★★★</span>
-          </div>
-          <p class="review-text">Oldindan joy band qilib borganimizda stol tayyor turgan ekan, rahmat!</p>
-        </div>
-      </div>
-
-      <form id="reviewForm">
-        <div class="form-row">
-          <input class="input" type="text" id="reviewerName" placeholder="Ismingiz (ixtiyoriy)" />
-        </div>
-        <div class="form-row">
-          <textarea class="textarea" id="reviewText" rows="2" placeholder="Taom yoki xizmat haqida fikringizni yozing..." required></textarea>
-        </div>
-        <button class="primary-btn" type="submit">Sharh Qoldirish</button>
-      </form>
-      <div id="reviewStatus" class="status-note"></div>
-    </section>
-  </main>
-
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    const replayBtn = document.getElementById("replayBtn");
+    const animatedEls = document.querySelectorAll(".char-left, .char-right, .letter");
 
-    const splash = document.getElementById("splash");
-    const replaySplash = document.getElementById("replaySplash");
-
-    function showSplashWithAutoHide() {
-      splash.classList.remove("is-hidden");
-      clearTimeout(window.__splashTimer);
-      window.__splashTimer = setTimeout(() => {
-        splash.classList.add("is-hidden");
-      }, 1500);
-    }
-
-    showSplashWithAutoHide();
-    replaySplash.addEventListener("click", showSplashWithAutoHide);
-
-    // Tab switching for Menyu / Joy / Sharh
-    const navCards = document.querySelectorAll(".nav-card");
-    const panels = document.querySelectorAll(".panel");
-
-    navCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const targetId = card.getAttribute("data-target");
-        navCards.forEach((c) => c.classList.remove("is-active"));
-        card.classList.add("is-active");
-        panels.forEach((p) => {
-          p.classList.toggle("is-visible", p.id === targetId);
-        });
+    replayBtn.addEventListener("click", () => {
+      animatedEls.forEach((el) => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
       });
-    });
-
-    // Menu cart interaction
-    let cartItems = 0;
-    const cartCount = document.getElementById("cartCount");
-    const menuStatus = document.getElementById("menuStatus");
-
-    document.querySelectorAll(".add-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        cartItems += 1;
-        cartCount.textContent = `Savatcha: ${cartItems}`;
-        menuStatus.textContent = `"${btn.dataset.dish}" savatchaga qoʻshildi.`;
-      });
-    });
-
-    // Spot selection & booking
-    let selectedSpot = "Milliy Supa (4–8 kishi)";
-    const spotButtons = document.querySelectorAll(".spot-btn");
-    const bookingForm = document.getElementById("bookingForm");
-    const bookingStatus = document.getElementById("bookingStatus");
-
-    spotButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        spotButtons.forEach((b) => b.classList.remove("is-selected"));
-        btn.classList.add("is-selected");
-        selectedSpot = btn.dataset.spot;
-      });
-    });
-
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("guestName").value.trim();
-      const time = document.getElementById("guestTime").value;
-      bookingStatus.textContent = `${name}, ${time} ga "${selectedSpot}" band qilindi!`;
-      bookingForm.reset();
-      document.getElementById("guestTime").value = time;
-    });
-
-    // Reviews
-    const reviewForm = document.getElementById("reviewForm");
-    const reviewsList = document.getElementById("reviewsList");
-    const reviewStatus = document.getElementById("reviewStatus");
-
-    reviewForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("reviewerName").value.trim() || "Mehmon";
-      const text = document.getElementById("reviewText").value.trim();
-      if (!text) return;
-
-      const item = document.createElement("div");
-      item.className = "review-card";
-      item.innerHTML = `
-        <div class="review-top">
-          <span>${name.replace(/</g, "&lt;")}</span>
-          <span>★★★★★</span>
-        </div>
-        <p class="review-text">${text.replace(/</g, "&lt;")}</p>
-      `;
-      reviewsList.prepend(item);
-      reviewStatus.textContent = "Sharhingiz uchun rahmat!";
-      reviewForm.reset();
     });
   </script>
 </body>
