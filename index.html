@@ -3,1033 +3,754 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>XIL</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>KAYFIYAT.UZ</title>
   <style>
+    :root {
+      --blue-1: #0055FF;
+      --blue-2: #0066FF;
+      --blue-deep: #003EC2;
+      --white: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #52607A;
+      --surface: #F7FAFF;
+      --card: #FFFFFF;
+      --border: #DCE6FF;
+      --accent: #0055FF;
+      --accent-soft: #EBF2FF;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      background-color: #ffffff;
-      color: #0b0c0e;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      overflow: hidden;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* KIRISH QISMI: MARKAZDA QORA "Loading. . ." */
-    .splash-screen {
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    .splash {
       position: fixed;
       inset: 0;
       z-index: 50;
-      width: 100vw;
-      height: 100dvh;
-      background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      background: linear-gradient(160deg, var(--blue-2) 0%, var(--blue-1) 55%, var(--blue-deep) 100%);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
 
-    .splash-screen.hide {
+    .splash.is-hidden {
       opacity: 0;
+      transform: scale(1.03);
       visibility: hidden;
       pointer-events: none;
     }
 
-    .loading-text {
-      color: #0b0c0e;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    .splash-wordmark {
+      color: var(--white);
+      font-size: clamp(2.1rem, 8.8vw, 3.6rem);
+      font-weight: 900;
+      font-style: normal;
+      letter-spacing: 0.05em;
+      line-height: 1;
       text-align: center;
+      user-select: none;
+      text-shadow: 0 10px 28px rgba(0, 26, 92, 0.22);
+      animation: splashPulse 2.4s ease-in-out infinite;
     }
 
-    /* ASOSIY SAHNA */
-    .main-screen {
-      width: 100%;
-      height: 100dvh;
-      max-width: 560px;
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    /* Main App */
+    .app {
+      min-height: 100dvh;
+      max-width: 540px;
       margin: 0 auto;
-      background-color: #ffffff;
+      padding: 18px 16px 36px;
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      padding: 14px 8px 12px;
-      gap: 8px;
+      background: linear-gradient(135deg, var(--blue-2), var(--blue-1));
+      color: var(--white);
+      padding: 16px 18px;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(0, 85, 255, 0.18);
+      margin-bottom: 18px;
     }
 
-    .tab-content {
-      flex: 1;
-      display: none;
-      min-height: 0;
-      overflow-y: auto;
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
     }
 
-    .tab-content.active {
-      display: flex;
-      flex-direction: column;
+    .brand-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 2px;
     }
 
-    /* P2P BO'LIMI */
-    .p2p-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 10px 12px;
-    }
-
-    .p2p-card {
-      width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .p2p-status-box {
-      display: none;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .p2p-status-box.open {
-      display: block;
-    }
-
-    .p2p-amount-step {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .p2p-amount-step.open {
-      display: flex;
-    }
-
-    /* WALT BO'LIMI */
-    .walt-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    .replay-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
       padding: 8px 12px;
-    }
-
-    .walt-step {
-      display: none;
-      width: 100%;
-      max-width: 380px;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .walt-step.active {
-      display: flex;
-    }
-
-    .recaptcha-box {
-      width: 100%;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      background-color: #ffffff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .recaptcha-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .recaptcha-check {
-      width: 24px;
-      height: 24px;
-      border: 2px solid #0b0c0e;
-      border-radius: 6px;
-      background-color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .recaptcha-box.verified .recaptcha-check {
-      background-color: #0b0c0e;
-    }
-
-    .recaptcha-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0b0c0e;
-    }
-
-    .recaptcha-note-box {
-      width: 100%;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      background-color: #ffffff;
-      color: #0b0c0e;
-      padding: 10px 12px;
-      font-size: 13px;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-align: center;
-    }
-
-    .dark-input-block {
-      width: 100%;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .dark-input-block::placeholder {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .dark-btn {
-      width: 100%;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       cursor: pointer;
     }
 
-    .dark-btn:active {
-      transform: scale(0.98);
+    .replay-btn:active {
+      transform: scale(0.97);
     }
 
-    .my-url-box {
-      width: 100%;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      background-color: #ffffff;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .my-url-text {
-      font-size: 12px;
-      font-weight: 800;
-      color: #0b0c0e;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .kopy-mini-btn {
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .balance-dark-box {
-      width: 100%;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border: 2px solid #0b0c0e;
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 18px;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: 0.03em;
-    }
-
-    .walt-actions-row {
-      width: 100%;
+    /* 3 Premium Icon Cards */
+    .nav-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .nav-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
-    }
-
-    /* TASHLASH BO'LIMI: ADMIN @xilvon_admin + RASM + {name} + QORA PREMIUM GALOCHKA + TASHLASH */
-    .tashlash-panel {
-      display: none;
-      width: 100%;
-      border: 2px solid #0b0c0e;
-      border-radius: 18px;
-      background-color: #ffffff;
-      padding: 14px 12px;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .tashlash-panel.open {
-      display: flex;
-    }
-
-    .admin-avatar-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 2.5px solid #0b0c0e;
-      background-color: #f3f4f6;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .admin-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .admin-name-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 17px;
-      font-weight: 900;
-      color: #0b0c0e;
-    }
-
-    .black-premium-check {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    .yechish-note-box {
-      display: none;
-      width: 100%;
-      background-color: #0b0c0e;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .yechish-note-box.open {
-      display: block;
-    }
-
-    /* PROFIL BO'LIMI */
-    .profile-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 16px;
-    }
-
-    .profile-avatar-frame {
-      width: 106px;
-      height: 106px;
-      border-radius: 50%;
-      border: 2.5px solid #0b0c0e;
-      background-color: #f3f4f6;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .profile-name-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      max-width: 100%;
-    }
-
-    .profile-name-text {
-      color: #0b0c0e;
-      font-size: 21px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .dollar-badge-svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .profile-username-text {
-      color: #0b0c0e;
-      font-size: 14px;
-      font-weight: 600;
-      opacity: 0.78;
-    }
-
-    .profile-id-box {
-      margin-top: 4px;
-      padding: 10px 18px;
-      border: 2px solid #0b0c0e;
-      border-radius: 14px;
-      background-color: #ffffff;
-      color: #0b0c0e;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* PASTKI 6 TA IKONKA PANELI */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
-      align-items: center;
-      background-color: #ffffff;
-      padding-top: 6px;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 1px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 10px 14px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .nav-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background-color: #ffffff;
-      border: 2px solid #0b0c0e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease;
+    .nav-card:hover {
+      transform: translateY(-2px);
+      border-color: #A9C4FF;
     }
 
-    .nav-btn.active .nav-icon-box {
-      background-color: #f3f4f6;
-      border-width: 2.5px;
-    }
-
-    .nav-svg {
-      width: 23px;
-      height: 23px;
-      display: block;
+    .nav-card.is-active {
+      background: linear-gradient(180deg, #F3F8FF 0%, #FFFFFF 100%);
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px rgba(0, 85, 255, 0.16);
     }
 
     .nav-label {
-      color: #0b0c0e;
-      font-size: 9.5px;
+      font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-card.is-active .nav-label {
+      color: var(--accent);
+    }
+
+    .svg-icon {
+      width: 58px;
+      height: 58px;
+      overflow: visible;
+    }
+
+    /* Premium SVG Motion */
+    .steam-line {
+      stroke-dasharray: 18;
+      stroke-dashoffset: 0;
+      animation: steamRise 2.2s ease-in-out infinite;
+    }
+    .steam-1 { animation-delay: 0s; }
+    .steam-2 { animation-delay: 0.35s; }
+    .steam-3 { animation-delay: 0.7s; }
+
+    @keyframes steamRise {
+      0% { opacity: 0.25; transform: translateY(3px); }
+      50% { opacity: 1; transform: translateY(-2px); }
+      100% { opacity: 0.25; transform: translateY(-5px); }
+    }
+
+    .menu-plate {
+      transform-origin: 32px 38px;
+      animation: plateFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes plateFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .pin-group {
+      transform-origin: 32px 44px;
+      animation: pinBounce 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    .pulse-ring {
+      transform-origin: 32px 46px;
+      animation: ringExpand 2.4s ease-out infinite;
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.55); opacity: 0.85; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .star-sparkle {
+      transform-origin: 48px 16px;
+      animation: starTwinkle 2s ease-in-out infinite;
+    }
+
+    .star-sparkle-2 {
+      transform-origin: 16px 18px;
+      animation: starTwinkle 2.4s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+    }
+
+    .bubble-float {
+      transform-origin: 32px 32px;
+      animation: bubbleBob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bubbleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    /* Section Panels */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      animation: panelFade 0.25s ease;
+    }
+
+    .panel.is-visible {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .dish-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #EEF3FF;
+    }
+
+    .dish-item:last-child {
+      border-bottom: none;
+    }
+
+    .dish-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .dish-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dish-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .dish-price {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .add-btn {
+      margin-top: 6px;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .spot-btn {
+      text-align: left;
+      background: #F8FAFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .spot-btn.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .spot-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .spot-info {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border: 1.5px solid #D7E2FA;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #FCFDFE;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .half {
+      flex: 1 1 140px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 85, 255, 0.2);
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0B6E3F;
+      min-height: 20px;
+    }
+
+    .review-card {
+      background: #F8FAFF;
+      border: 1px solid #E3ECFF;
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .review-text {
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-wordmark,
+      .steam-line,
+      .menu-plate,
+      .pin-group,
+      .pulse-ring,
+      .star-sparkle,
+      .star-sparkle-2,
+      .bubble-float {
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Kirish qismi: 6 soniya markazda qora "Loading. . ." -->
-  <div class="splash-screen" id="splashScreen">
-    <div class="loading-text">Loading. . .</div>
+  <!-- Splash Screen -->
+  <div id="splash" class="splash" role="dialog" aria-label="KAYFIYAT.UZ">
+    <div class="splash-wordmark">KAYFIYAT.UZ</div>
   </div>
 
-  <!-- Asosiy sahna -->
-  <div class="main-screen" id="mainScreen">
-    <!-- P2P BO'LIMI -->
-    <section class="tab-content" id="panel-p2p">
-      <div class="p2p-wrap">
-        <div class="p2p-card">
-          <input type="text" class="dark-input-block" id="p2pTargetUrlInput" placeholder="URL manzilni kiriting" autocomplete="off" />
-          <button type="button" class="dark-btn" id="p2pCheckUrlBtn">Tasdiqlash</button>
-
-          <div class="p2p-status-box" id="p2pStatusBox"></div>
-
-          <div class="p2p-amount-step" id="p2pAmountStep">
-            <input type="number" step="0.1" min="0.1" class="dark-input-block" id="p2pXilAmountInput" placeholder="Necha XIL" />
-            <button type="button" class="dark-btn" id="p2pSendBtn">Yuborish</button>
-          </div>
-        </div>
+  <!-- Main Mini App -->
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">KAYFIYAT.UZ</div>
+        <div class="brand-sub">Baliq &amp; Shashlik Choyxonasi</div>
       </div>
-    </section>
+      <button id="replaySplash" class="replay-btn" type="button">Kirish</button>
+    </header>
 
-    <!-- WALT BO'LIMI -->
-    <section class="tab-content active" id="panel-walt">
-      <div class="walt-wrap">
-        <!-- 1. RECAPTCHA BOSQICHI -->
-        <div class="walt-step active" id="stepRecaptcha">
-          <div class="recaptcha-box" id="recaptchaBox" role="button" tabindex="0">
-            <div class="recaptcha-left">
-              <span class="recaptcha-check" id="recaptchaCheckBox">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" id="recaptchaTick" style="display:none;">
-                  <path d="M5 12.5L10 17.5L19 7.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="recaptcha-title">reCAPTCHA</span>
-            </div>
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 3L23 6.8V13.8C23 19.6 19.1 24.4 14 26C8.9 24.4 5 19.6 5 13.8V6.8L14 3Z" stroke="#0b0c0e" stroke-width="2.2" stroke-linejoin="round" />
-              <path d="M10.5 14L13 16.5L18 11.5" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="recaptcha-note-box">Siz bot emas ekanligizni 1 martalik tasdiqlang</div>
-        </div>
-
-        <!-- 2. ISM VA FAMILIYA BOSQICHI -->
-        <div class="walt-step" id="stepName">
-          <input type="text" class="dark-input-block" id="waltFirstName" placeholder="Ism" autocomplete="given-name" />
-          <input type="text" class="dark-input-block" id="waltLastName" placeholder="Familiya" autocomplete="family-name" />
-          <button type="button" class="dark-btn" id="saveNameBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12.5L10 17.5L19 7.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Davom</span>
-          </button>
-        </div>
-
-        <!-- 3. TELEFON RAQAMNI TASDIQLASH BOSQICHI -->
-        <div class="walt-step" id="stepPhone">
-          <button type="button" class="dark-btn" id="verifyPhoneBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6.6 10.8C8 13.5 10.5 16 13.2 17.4L15.3 15.3C15.6 15 16 14.9 16.4 15C17.5 15.4 18.7 15.6 20 15.6C20.6 15.6 21 16 21 16.6V20C21 20.6 20.6 21 20 21C10.6 21 3 13.4 3 4C3 3.4 3.4 3 4 3H7.4C8 3 8.4 3.4 8.4 4C8.4 5.3 8.6 6.5 9 7.6C9.1 8 9 8.4 8.7 8.7L6.6 10.8Z" fill="#ffffff" />
-            </svg>
-            <span id="phoneBtnLabel">Raqamni tasdiqlash</span>
-          </button>
-        </div>
-
-        <!-- 4. ASOSIY WALT PANELI: SHAXSIY URL + MY BALANCE + TASHLASH / YECHISH -->
-        <div class="walt-step" id="stepWalletMain">
-          <div class="my-url-box">
-            <span class="my-url-text" id="myWalletUrlText"></span>
-            <button type="button" class="kopy-mini-btn" id="kopyMyUrlBtn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="8" width="12" height="12" rx="2.5" stroke="#ffffff" stroke-width="2.2" />
-                <path d="M16 8V6.5C16 5.1 14.9 4 13.5 4H6.5C5.1 4 4 5.1 4 6.5V13.5C4 14.9 5.1 16 6.5 16H8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-              </svg>
-              <span id="kopyMyUrlLabel">Kopy</span>
-            </button>
-          </div>
-
-          <div class="balance-dark-box" id="myBalanceBox">My balance 0 XIL</div>
-
-          <div class="walt-actions-row">
-            <button type="button" class="dark-btn" id="openTashlashBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 5V19M12 5L6.5 10.5M12 5L17.5 10.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Tashlash</span>
-            </button>
-
-            <button type="button" class="dark-btn" id="openYechishBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 19V5M12 19L6.5 13.5M12 19L17.5 13.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Yechish</span>
-            </button>
-          </div>
-
-          <!-- TASHLASH BO'LIMI: @xilvon_admin -->
-          <div class="tashlash-panel" id="tashlashPanel">
-            <div class="admin-avatar-circle">
-              <img class="admin-avatar-img" id="adminAvatarImg" src="" alt="@xilvon_admin" />
-            </div>
-
-            <div class="admin-name-row">
-              <span id="adminDisplayName">@xilvon_admin</span>
-              <svg class="black-premium-check" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M14 2L17.2 4.8L21.3 4.4L22.6 8.4L26.2 10.6L25.2 14.7L26.5 18.7L23.3 21.4L22.5 25.5L18.4 25.9L15.7 28L11.8 26.3L7.8 27.1L5.6 23.6L1.8 22.2L2.7 18.1L0.5 14.5L3.1 11L3.1 7L7.1 5.7L9.3 2.1L12.9 3.1Z"
-                      fill="#0b0c0e" />
-                <path d="M9.5 14.3L12.7 17.5L19 11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-
-            <button type="button" class="dark-btn" id="adminTransferGoBtn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 12H19M19 12L13.5 6.5M19 12L13.5 17.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Tashlash</span>
-            </button>
-          </div>
-
-          <!-- YECHISH QISQA BLOKI -->
-          <div class="yechish-note-box" id="yechishNoteBox">
-            Yechish: @xilvon_admin orqali
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tab-content" id="panel-task"></section>
-    <section class="tab-content" id="panel-channel"></section>
-    <section class="tab-content" id="panel-support"></section>
-
-    <!-- PROFIL BO'LIMI -->
-    <section class="tab-content" id="panel-profil">
-      <div class="profile-wrap">
-        <div class="profile-avatar-frame">
-          <img class="profile-avatar-img" id="profileAvatarImg" src="" alt="Profil rasmi" />
-        </div>
-
-        <div class="profile-name-row">
-          <span class="profile-name-text" id="profileNameText">User</span>
-          <svg class="dollar-badge-svg" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="24" height="24" rx="6" fill="#0b0c0e" />
-            <path d="M14 6.5V21.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
-            <path d="M17.3 9.8C17.3 8.4 15.9 7.6 14 7.6C12.1 7.6 10.8 8.5 10.8 9.9C10.8 11.4 12.1 12 14.1 12.5C16.2 13 17.5 13.7 17.5 15.4C17.5 17 16.1 18 14 18C11.9 18 10.5 17 10.5 15.5"
-                  stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
-          </svg>
-        </div>
-
-        <div class="profile-username-text" id="profileUsernameText">@username</div>
-
-        <div class="profile-id-box">ID: <span id="profileSevenId">1000000</span></div>
-      </div>
-    </section>
-
-    <!-- Pastki 6 ta ikonka: P2P, WALT, TASK, CHANNEL, SUPPORT, PROFIL -->
-    <nav class="bottom-nav" aria-label="Bo'limlar">
-      <button type="button" class="nav-btn" data-tab="p2p">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 10H23M23 10L18.5 5.5M23 10L18.5 14.5" stroke="#0b0c0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M26 22H9M9 22L13.5 17.5M9 22L13.5 26.5" stroke="#0b0c0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="8" cy="10" r="2.2" fill="#0b0c0e" />
-            <circle cx="24" cy="22" r="2.2" fill="#0b0c0e" />
-          </svg>
-        </span>
-        <span class="nav-label">P2P</span>
+    <!-- 3 Animated Premium SVG Icon Cards -->
+    <nav class="nav-grid" aria-label="Asosiy bo'limlar">
+      <button class="nav-card is-active" data-target="panel-menyu" type="button">
+        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gMenuBlue" x1="12" y1="22" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2979FF" />
+              <stop offset="100%" stop-color="#0044CC" />
+            </linearGradient>
+            <linearGradient id="gGold" x1="18" y1="28" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFD166" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <path class="steam-line steam-1" d="M22 18C20 14.5 24 12 22 8.5" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
+          <path class="steam-line steam-2" d="M32 16C30 12 34 9.5 32 6" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
+          <path class="steam-line steam-3" d="M42 18C40 14.5 44 12 42 8.5" stroke="#0055FF" stroke-width="2.4" stroke-linecap="round" />
+          <g class="menu-plate">
+            <ellipse cx="32" cy="41" rx="22" ry="11" fill="url(#gMenuBlue)" />
+            <ellipse cx="32" cy="39" rx="17" ry="7.5" fill="#EBF2FF" />
+            <path d="M20 39C24 34 39 34 44 39C39 43.5 24 43.5 20 39Z" fill="url(#gGold)" />
+            <circle cx="29" cy="38.5" r="1.8" fill="#0F172A" />
+            <path d="M44 39L49 36.5V41.5L44 39Z" fill="url(#gGold)" />
+          </g>
+        </svg>
+        <span class="nav-label">Menyu</span>
       </button>
 
-      <button type="button" class="nav-btn active" data-tab="walt">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 10.5C5 8.84315 6.34315 7.5 8 7.5H23.5C24.8807 7.5 26 8.61929 26 10V11H8C6.34315 11 5 9.8 5 10.5Z" fill="#0b0c0e" />
-            <rect x="5" y="9.5" width="22" height="16.5" rx="3.2" stroke="#0b0c0e" stroke-width="2.4" fill="#ffffff" />
-            <path d="M20.5 15.2H27V20.4H20.5C19.0641 20.4 17.9 19.2359 17.9 17.8C17.9 16.3641 19.0641 15.2 20.5 15.2Z" fill="#ffffff" stroke="#0b0c0e" stroke-width="2.2" />
-            <circle cx="21.4" cy="17.8" r="1.4" fill="#0b0c0e" />
-          </svg>
-        </span>
-        <span class="nav-label">WALT</span>
+      <button class="nav-card" data-target="panel-joy" type="button">
+        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gPinGrad" x1="20" y1="10" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#003EC2" />
+            </linearGradient>
+          </defs>
+          <ellipse class="pulse-ring" cx="32" cy="48" rx="14" ry="5.5" stroke="#0055FF" stroke-width="2.2" />
+          <ellipse cx="32" cy="48" rx="8" ry="3" fill="#B9D1FF" />
+          <g class="pin-group">
+            <path d="M32 11C23.7 11 17 17.6 17 25.8C17 36.8 32 48.5 32 48.5C32 48.5 47 36.8 47 25.8C47 17.6 40.3 11 32 11Z" fill="url(#gPinGrad)" />
+            <circle cx="32" cy="25.5" r="6.2" fill="#FFFFFF" />
+            <circle cx="32" cy="25.5" r="2.8" fill="#0055FF" />
+          </g>
+        </svg>
+        <span class="nav-label">Joy</span>
       </button>
 
-      <button type="button" class="nav-btn" data-tab="task">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6.5" y="5.5" width="19" height="21" rx="3" stroke="#0b0c0e" stroke-width="2.4" fill="#ffffff" />
-            <path d="M12.5 5.5H19.5V8.5H12.5V5.5Z" fill="#0b0c0e" />
-            <path d="M11 14L13.3 16.3L17.5 12" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M20 14.5H22.5" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M11 20.5H22.5" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="nav-label">TASK</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="channel">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 14.5H10.5L21.5 8.5V23.5L10.5 17.5H6V14.5Z" fill="#ffffff" stroke="#0b0c0e" stroke-width="2.3" stroke-linejoin="round" />
-            <path d="M10.5 17.5L12.5 25H16L14 17.5" fill="#0b0c0e" />
-            <path d="M24.5 12.5C26 14.5 26 17.5 24.5 19.5" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="nav-label">CHANNEL</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="support">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7.5 16.5V15C7.5 10.3056 11.3056 6.5 16 6.5C20.6944 6.5 24.5 10.3056 24.5 15V16.5" stroke="#0b0c0e" stroke-width="2.4" stroke-linecap="round" />
-            <rect x="5.5" y="15" width="4.5" height="8" rx="2.2" fill="#0b0c0e" />
-            <rect x="22" y="15" width="4.5" height="8" rx="2.2" fill="#0b0c0e" />
-            <path d="M24.2 22.5C23.6 25.4 21.2 27 17.8 27" stroke="#0b0c0e" stroke-width="2.2" stroke-linecap="round" />
-            <circle cx="16" cy="27" r="1.7" fill="#0b0c0e" />
-          </svg>
-        </span>
-        <span class="nav-label">SUPPORT</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="profil">
-        <span class="nav-icon-box">
-          <svg class="nav-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="11.5" r="4.8" stroke="#0b0c0e" stroke-width="2.3" fill="#ffffff" />
-            <path d="M7.5 25.5C8.2 21.2 11.6 18.8 16 18.8C20.4 18.8 23.8 21.2 24.5 25.5" stroke="#0b0c0e" stroke-width="2.3" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="nav-label">PROFIL</span>
+      <button class="nav-card" data-target="panel-sharh" type="button">
+        <svg class="svg-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gChatGrad" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#003BB5" />
+            </linearGradient>
+          </defs>
+          <g class="bubble-float">
+            <path d="M14 21C14 16.6 17.6 13 22 13H42C46.4 13 50 16.6 50 21V35C50 39.4 46.4 43 42 43H27L18 50V43C15.7 42.2 14 40 14 37.3V21Z" fill="url(#gChatGrad)" />
+            <path d="M32 20.5L34.3 25.2L39.5 26L35.7 29.7L36.6 34.9L32 32.4L27.4 34.9L28.3 29.7L24.5 26L29.7 25.2L32 20.5Z" fill="#FFD166" />
+          </g>
+          <path class="star-sparkle" d="M51 11L52.4 14.2L55.6 15.6L52.4 17L51 20.2L49.6 17L46.4 15.6L49.6 14.2L51 11Z" fill="#F59E0B" />
+          <circle class="star-sparkle-2" cx="13" cy="12" r="2.6" fill="#3B82F6" />
+        </svg>
+        <span class="nav-label">Sharh</span>
       </button>
     </nav>
-  </div>
+
+    <!-- Panel 1: Menyu -->
+    <section id="panel-menyu" class="panel is-visible" aria-label="Menyu">
+      <div class="panel-header">
+        <h2 class="panel-title">Menyu — Baliq &amp; Shashlik</h2>
+        <span id="cartCount" class="badge">Savatcha: 0</span>
+      </div>
+
+      <div class="dish-item">
+        <div>
+          <div class="dish-name">Sazan Baliq (Qovurilgan / Choʻgʻda)</div>
+          <div class="dish-desc">Yangi baliq, limon va koʻkatlar bilan</div>
+        </div>
+        <div class="dish-right">
+          <div class="dish-price">85 000 soʻm</div>
+          <button class="add-btn" data-dish="Sazan Baliq" type="button">+ Qoʻshish</button>
+        </div>
+      </div>
+
+      <div class="dish-item">
+        <div>
+          <div class="dish-name">Laqqa Baliq (Tandir / Qovurma)</div>
+          <div class="dish-desc">Suyaksiz mayin goʻsht, maxsus ziravorlar</div>
+        </div>
+        <div class="dish-right">
+          <div class="dish-price">95 000 soʻm</div>
+          <button class="add-btn" data-dish="Laqqa Baliq" type="button">+ Qoʻshish</button>
+        </div>
+      </div>
+
+      <div class="dish-item">
+        <div>
+          <div class="dish-name">Qoʻy Goʻshti Shashlik (1 six)</div>
+          <div class="dish-desc">Sersuv qoʻy goʻshti, koʻk choy bilan uygʻun</div>
+        </div>
+        <div class="dish-right">
+          <div class="dish-price">24 000 soʻm</div>
+          <button class="add-btn" data-dish="Qoʻy Shashlik" type="button">+ Qoʻshish</button>
+        </div>
+      </div>
+
+      <div class="dish-item">
+        <div>
+          <div class="dish-name">Mol &amp; Jigar Shashlik Assorti</div>
+          <div class="dish-desc">Issiq patir non va piyoz salat bilan</div>
+        </div>
+        <div class="dish-right">
+          <div class="dish-price">22 000 soʻm</div>
+          <button class="add-btn" data-dish="Assorti Shashlik" type="button">+ Qoʻshish</button>
+        </div>
+      </div>
+
+      <div id="menuStatus" class="status-note"></div>
+    </section>
+
+    <!-- Panel 2: Joy -->
+    <section id="panel-joy" class="panel" aria-label="Joy band qilish">
+      <div class="panel-header">
+        <h2 class="panel-title">Joy Band Qilish</h2>
+        <span class="badge">KAYFIYAT.UZ</span>
+      </div>
+
+      <div class="spots-grid">
+        <button class="spot-btn is-selected" data-spot="Milliy Supa (4–8 kishi)" type="button">
+          <div class="spot-name">Milliy Supa</div>
+          <div class="spot-info">4–8 kishi • Ochiq havo</div>
+        </button>
+        <button class="spot-btn" data-spot="Oilaviy Xona (6–12 kishi)" type="button">
+          <div class="spot-name">Oilaviy Xona</div>
+          <div class="spot-info">6–12 kishi • Alohida</div>
+        </button>
+        <button class="spot-btn" data-spot="Zal Stoli (2–4 kishi)" type="button">
+          <div class="spot-name">Zal Stoli</div>
+          <div class="spot-info">2–4 kishi • Tez xizmat</div>
+        </button>
+        <button class="spot-btn" data-spot="VIP Xona (10–18 kishi)" type="button">
+          <div class="spot-name">VIP Xona</div>
+          <div class="spot-info">10–18 kishi • Bayram/Ziyofat</div>
+        </button>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-row">
+          <input class="input half" type="text" id="guestName" placeholder="Ismingiz" required />
+          <input class="input half" type="time" id="guestTime" value="19:30" required />
+        </div>
+        <button class="primary-btn" type="submit">Joyni Band Qilish</button>
+      </form>
+      <div id="bookingStatus" class="status-note"></div>
+    </section>
+
+    <!-- Panel 3: Sharh -->
+    <section id="panel-sharh" class="panel" aria-label="Sharhlar">
+      <div class="panel-header">
+        <h2 class="panel-title">Mijozlar Sharhlari</h2>
+        <span class="badge">★ 4.9</span>
+      </div>
+
+      <div id="reviewsList">
+        <div class="review-card">
+          <div class="review-top">
+            <span>Javohir</span>
+            <span>★★★★★</span>
+          </div>
+          <p class="review-text">Baliq yangi, shashliklari juda mazali. Supada oʻtirish kayfiyati zoʻr.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span>Dilshod</span>
+            <span>★★★★★</span>
+          </div>
+          <p class="review-text">Oldindan joy band qilib borganimizda stol tayyor turgan ekan, rahmat!</p>
+        </div>
+      </div>
+
+      <form id="reviewForm">
+        <div class="form-row">
+          <input class="input" type="text" id="reviewerName" placeholder="Ismingiz (ixtiyoriy)" />
+        </div>
+        <div class="form-row">
+          <textarea class="textarea" id="reviewText" rows="2" placeholder="Taom yoki xizmat haqida fikringizni yozing..." required></textarea>
+        </div>
+        <button class="primary-btn" type="submit">Sharh Qoldirish</button>
+      </form>
+      <div id="reviewStatus" class="status-note"></div>
+    </section>
+  </main>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#ffffff");
-      tg.setBackgroundColor("#ffffff");
     }
 
-    setTimeout(() => {
-      document.getElementById("splashScreen").classList.add("hide");
-    }, 6000);
+    const splash = document.getElementById("splash");
+    const replaySplash = document.getElementById("replaySplash");
 
-    const ADMIN_USERNAME = "xilvon_admin";
-    const ADMIN_PROFILE = {
-      name: "Xilvon Admin",
-      photoUrl: ""
-    };
-
-    const WALT_STATE_KEY = "xil_walt_state_v1";
-
-    const FALLBACK_AVATAR =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
-          <rect width="120" height="120" fill="#f3f4f6"/>
-          <circle cx="60" cy="46" r="18" stroke="#0b0c0e" stroke-width="5" fill="#ffffff"/>
-          <path d="M28 98C31 78 44 68 60 68C76 68 89 78 92 98" stroke="#0b0c0e" stroke-width="5" stroke-linecap="round"/>
-        </svg>`
-      );
-
-    function getOrCreateSevenDigitId(tgUser) {
-      const storageKey = "xil_unique_7digit_id_v1";
-      try {
-        const saved = localStorage.getItem(storageKey);
-        if (saved && /^\d{7}$/.test(saved)) {
-          return saved;
-        }
-      } catch (_) {}
-
-      let seed;
-      if (tgUser && tgUser.id) {
-        seed = Math.abs(Number(tgUser.id));
-      } else {
-        seed = Math.floor(100000 + Math.random() * 899999);
-      }
-
-      const mixed = ((seed * 2654435761) >>> 0) % 9000000;
-      const sevenDigit = String(1000000 + mixed);
-
-      try {
-        localStorage.setItem(storageKey, sevenDigit);
-      } catch (_) {}
-
-      return sevenDigit;
+    function showSplashWithAutoHide() {
+      splash.classList.remove("is-hidden");
+      clearTimeout(window.__splashTimer);
+      window.__splashTimer = setTimeout(() => {
+        splash.classList.add("is-hidden");
+      }, 1500);
     }
 
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-    const mySevenId = getOrCreateSevenDigitId(tgUser);
-    const myPersonalUrl = `https://xil.app/u/${mySevenId}`;
+    showSplashWithAutoHide();
+    replaySplash.addEventListener("click", showSplashWithAutoHide);
 
-    function loadWaltState() {
-      try {
-        const raw = localStorage.getItem(WALT_STATE_KEY);
-        if (raw) {
-          return JSON.parse(raw);
-        }
-      } catch (_) {}
-      return {
-        captchaDone: false,
-        firstName: "",
-        lastName: "",
-        phoneVerified: false,
-        balanceXil: 0
-      };
-    }
+    // Tab switching for Menyu / Joy / Sharh
+    const navCards = document.querySelectorAll(".nav-card");
+    const panels = document.querySelectorAll(".panel");
 
-    let waltState = loadWaltState();
-
-    function saveWaltState() {
-      try {
-        localStorage.setItem(WALT_STATE_KEY, JSON.stringify(waltState));
-      } catch (_) {}
-    }
-
-    function syncAdminCard() {
-      document.getElementById("adminDisplayName").textContent = ADMIN_PROFILE.name || `@${ADMIN_USERNAME}`;
-      const img = document.getElementById("adminAvatarImg");
-      const url = ADMIN_PROFILE.photoUrl || `https://t.me/i/userpic/320/${ADMIN_USERNAME}.jpg`;
-      img.onerror = () => {
-        img.onerror = null;
-        img.src = FALLBACK_AVATAR;
-      };
-      img.src = url;
-    }
-
-    function renderWaltStep() {
-      const sCaptcha = document.getElementById("stepRecaptcha");
-      const sName = document.getElementById("stepName");
-      const sPhone = document.getElementById("stepPhone");
-      const sMain = document.getElementById("stepWalletMain");
-
-      sCaptcha.classList.remove("active");
-      sName.classList.remove("active");
-      sPhone.classList.remove("active");
-      sMain.classList.remove("active");
-
-      if (!waltState.captchaDone) {
-        sCaptcha.classList.add("active");
-        return;
-      }
-
-      if (!waltState.firstName.trim() || !waltState.lastName.trim()) {
-        sName.classList.add("active");
-        return;
-      }
-
-      if (!waltState.phoneVerified) {
-        sPhone.classList.add("active");
-        return;
-      }
-
-      sMain.classList.add("active");
-      document.getElementById("myWalletUrlText").textContent = myPersonalUrl;
-      const balStr = Number.isInteger(waltState.balanceXil)
-        ? String(waltState.balanceXil)
-        : String(Number(waltState.balanceXil.toFixed(2)));
-      document.getElementById("myBalanceBox").textContent = `My balance ${balStr} XIL`;
-    }
-
-    const recaptchaBox = document.getElementById("recaptchaBox");
-    recaptchaBox.addEventListener("click", () => {
-      if (waltState.captchaDone) return;
-      waltState.captchaDone = true;
-      recaptchaBox.classList.add("verified");
-      document.getElementById("recaptchaTick").style.display = "block";
-      saveWaltState();
-      setTimeout(() => {
-        renderWaltStep();
-      }, 220);
-    });
-
-    document.getElementById("saveNameBtn").addEventListener("click", () => {
-      const fName = document.getElementById("waltFirstName").value.trim();
-      const lName = document.getElementById("waltLastName").value.trim();
-      if (!fName || !lName) return;
-      waltState.firstName = fName;
-      waltState.lastName = lName;
-      saveWaltState();
-      renderWaltStep();
-    });
-
-    document.getElementById("verifyPhoneBtn").addEventListener("click", () => {
-      if (tg && typeof tg.requestContact === "function") {
-        tg.requestContact((shared) => {
-          if (shared) {
-            waltState.phoneVerified = true;
-            saveWaltState();
-            renderWaltStep();
-          }
+    navCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const targetId = card.getAttribute("data-target");
+        navCards.forEach((c) => c.classList.remove("is-active"));
+        card.classList.add("is-active");
+        panels.forEach((p) => {
+          p.classList.toggle("is-visible", p.id === targetId);
         });
-      } else {
-        waltState.phoneVerified = true;
-        saveWaltState();
-        renderWaltStep();
-      }
-    });
-
-    document.getElementById("kopyMyUrlBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(myPersonalUrl);
-        document.getElementById("kopyMyUrlLabel").textContent = "Kopylandi";
-        setTimeout(() => {
-          document.getElementById("kopyMyUrlLabel").textContent = "Kopy";
-        }, 1200);
-      } catch (_) {}
-    });
-
-    const tashlashPanel = document.getElementById("tashlashPanel");
-    const yechishNoteBox = document.getElementById("yechishNoteBox");
-
-    document.getElementById("openTashlashBtn").addEventListener("click", () => {
-      yechishNoteBox.classList.remove("open");
-      tashlashPanel.classList.toggle("open");
-      syncAdminCard();
-    });
-
-    document.getElementById("openYechishBtn").addEventListener("click", () => {
-      tashlashPanel.classList.remove("open");
-      yechishNoteBox.classList.toggle("open");
-    });
-
-    document.getElementById("adminTransferGoBtn").addEventListener("click", () => {
-      const url = `https://t.me/${ADMIN_USERNAME}`;
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    // P2P BO'LIMI: URL MANZILNI KIRITISH -> TASDIQLASH -> NECHA XIL YUBORISH
-    const p2pTargetUrlInput = document.getElementById("p2pTargetUrlInput");
-    const p2pStatusBox = document.getElementById("p2pStatusBox");
-    const p2pAmountStep = document.getElementById("p2pAmountStep");
-    const p2pXilAmountInput = document.getElementById("p2pXilAmountInput");
-    let verifiedTargetUrl = "";
-
-    function extractRecipientId(rawUrl) {
-      const cleaned = rawUrl.trim();
-      const match = cleaned.match(/\/u\/(\d{7})$/);
-      if (!match) return null;
-      return match[1];
-    }
-
-    document.getElementById("p2pCheckUrlBtn").addEventListener("click", () => {
-      const entered = p2pTargetUrlInput.value.trim();
-      const recipientId = extractRecipientId(entered);
-      p2pStatusBox.classList.add("open");
-
-      if (!recipientId) {
-        verifiedTargetUrl = "";
-        p2pAmountStep.classList.remove("open");
-        p2pStatusBox.textContent = "URL noto'g'ri";
-        return;
-      }
-
-      if (recipientId === mySevenId) {
-        verifiedTargetUrl = "";
-        p2pAmountStep.classList.remove("open");
-        p2pStatusBox.textContent = "O'zingizga yuborib bo'lmaydi";
-        return;
-      }
-
-      verifiedTargetUrl = entered;
-      p2pStatusBox.textContent = `Tasdiqlandi: ID ${recipientId}`;
-      p2pAmountStep.classList.add("open");
-    });
-
-    document.getElementById("p2pSendBtn").addEventListener("click", () => {
-      const recipientId = extractRecipientId(verifiedTargetUrl);
-      const amount = parseFloat(p2pXilAmountInput.value);
-      p2pStatusBox.classList.add("open");
-
-      if (!recipientId) {
-        p2pStatusBox.textContent = "Avval URL ni tasdiqlang";
-        return;
-      }
-
-      if (!Number.isFinite(amount) || amount <= 0) {
-        p2pStatusBox.textContent = "Necha XIL yuborishni kiriting";
-        return;
-      }
-
-      if (amount > waltState.balanceXil) {
-        p2pStatusBox.textContent = "Balansda yetarli XIL yo'q";
-        return;
-      }
-
-      waltState.balanceXil = Number((waltState.balanceXil - amount).toFixed(2));
-      saveWaltState();
-      renderWaltStep();
-
-      p2pStatusBox.textContent = `${amount} XIL -> ID ${recipientId} yuborildi`;
-      p2pXilAmountInput.value = "";
-    });
-
-    function syncProfileSection() {
-      const customFullName = [waltState.firstName, waltState.lastName].filter(Boolean).join(" ");
-      const displayName =
-        customFullName ||
-        (tgUser && [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")) ||
-        "User";
-      const usernameText =
-        tgUser && tgUser.username ? `@${tgUser.username}` : "@username_yoq";
-
-      document.getElementById("profileNameText").textContent = displayName;
-      document.getElementById("profileUsernameText").textContent = usernameText;
-      document.getElementById("profileSevenId").textContent = mySevenId;
-
-      const avatarImg = document.getElementById("profileAvatarImg");
-      const photoUrl = tgUser && tgUser.photo_url ? tgUser.photo_url : FALLBACK_AVATAR;
-      avatarImg.onerror = () => {
-        avatarImg.onerror = null;
-        avatarImg.src = FALLBACK_AVATAR;
-      };
-      avatarImg.src = photoUrl;
-    }
-
-    syncAdminCard();
-    renderWaltStep();
-    syncProfileSection();
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".tab-content").forEach((panel) => {
-          panel.classList.toggle("active", panel.id === `panel-${tab}`);
-        });
-        if (tab === "profil") {
-          syncProfileSection();
-        }
-        if (tab === "walt") {
-          renderWaltStep();
-        }
       });
+    });
+
+    // Menu cart interaction
+    let cartItems = 0;
+    const cartCount = document.getElementById("cartCount");
+    const menuStatus = document.getElementById("menuStatus");
+
+    document.querySelectorAll(".add-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cartItems += 1;
+        cartCount.textContent = `Savatcha: ${cartItems}`;
+        menuStatus.textContent = `"${btn.dataset.dish}" savatchaga qoʻshildi.`;
+      });
+    });
+
+    // Spot selection & booking
+    let selectedSpot = "Milliy Supa (4–8 kishi)";
+    const spotButtons = document.querySelectorAll(".spot-btn");
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingStatus = document.getElementById("bookingStatus");
+
+    spotButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        spotButtons.forEach((b) => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        selectedSpot = btn.dataset.spot;
+      });
+    });
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const time = document.getElementById("guestTime").value;
+      bookingStatus.textContent = `${name}, ${time} ga "${selectedSpot}" band qilindi!`;
+      bookingForm.reset();
+      document.getElementById("guestTime").value = time;
+    });
+
+    // Reviews
+    const reviewForm = document.getElementById("reviewForm");
+    const reviewsList = document.getElementById("reviewsList");
+    const reviewStatus = document.getElementById("reviewStatus");
+
+    reviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reviewerName").value.trim() || "Mehmon";
+      const text = document.getElementById("reviewText").value.trim();
+      if (!text) return;
+
+      const item = document.createElement("div");
+      item.className = "review-card";
+      item.innerHTML = `
+        <div class="review-top">
+          <span>${name.replace(/</g, "&lt;")}</span>
+          <span>★★★★★</span>
+        </div>
+        <p class="review-text">${text.replace(/</g, "&lt;")}</p>
+      `;
+      reviewsList.prepend(item);
+      reviewStatus.textContent = "Sharhingiz uchun rahmat!";
+      reviewForm.reset();
     });
   </script>
 </body>
