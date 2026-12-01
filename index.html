@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ACAZES — Kirish</title>
+  <title>TAXI UZ — Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-top: #071126;
-      --bg-bottom: #0E2247;
-      --accent: #38BDF8;
-      --accent-warm: #FBBF24;
-      --text: #FFFFFF;
-      --muted: rgba(255, 255, 255, 0.72);
+      --bg-canvas: #000000;
+      --bg-surface: #141414;
+      --bg-elevated: #1E1E1E;
+      --border-subtle: #262626;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A3A3A3;
+      --accent-green: #22C55E;
+      --accent-green-hover: #16A34A;
+      --accent-red: #EF4444;
     }
 
     * {
@@ -22,217 +26,720 @@
     }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .stage {
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Kirish qismi: TAXI UZ + Rasm */
+    .hero-intro {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-brand {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .hero-brand span {
+      color: var(--accent-green);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .post-frame {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .post-media {
       position: relative;
       width: 100%;
-      height: 100dvh;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .post-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      text-align: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #141414 0%, #0A0A0A 100%);
     }
 
-    /* Chapdan bola */
-    .char-left {
-      position: fixed;
-      left: 0;
-      bottom: 8%;
-      width: clamp(92px, 22vw, 150px);
-      height: auto;
-      z-index: 5;
-      transform: translateX(-120%);
-      opacity: 0;
-      animation: slideFromLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    .post-fallback.visible {
+      display: flex;
     }
 
-    /* O'ngdan qiz */
-    .char-right {
-      position: fixed;
-      right: 0;
-      bottom: 8%;
-      width: clamp(92px, 22vw, 150px);
-      height: auto;
-      z-index: 5;
-      transform: translateX(120%);
-      opacity: 0;
-      animation: slideFromRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    .post-fallback-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    @keyframes slideFromLeft {
-      0% {
-        transform: translateX(-120%);
-        opacity: 0;
-      }
-      100% {
-        transform: translateX(0);
-        opacity: 1;
-      }
+    .post-fallback-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
-    @keyframes slideFromRight {
-      0% {
-        transform: translateX(120%);
-        opacity: 0;
-      }
-      100% {
-        transform: translateX(0);
-        opacity: 1;
-      }
+    .post-fallback-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 340px;
+      word-break: break-all;
     }
 
-    /* Osmondan tushadigan A C A Z E S harflari */
-    .letters-row {
-      position: relative;
-      z-index: 10;
+    .post-footer {
+      padding: 12px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .post-link-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .post-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .post-url {
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: clamp(6px, 2vw, 16px);
-      padding: 0 16px;
-    }
-
-    .letter {
-      display: inline-block;
-      font-size: clamp(2.6rem, 11vw, 5.2rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      text-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      transform: translateY(-110vh) rotate(-8deg);
-      opacity: 0;
-      animation: dropFromSky 0.65s cubic-bezier(0.2, 1.25, 0.35, 1) forwards;
-    }
-
-    .letter:nth-child(1) { animation-delay: 0.35s; }
-    .letter:nth-child(2) { animation-delay: 0.52s; }
-    .letter:nth-child(3) { animation-delay: 0.69s; }
-    .letter:nth-child(4) { animation-delay: 0.86s; }
-    .letter:nth-child(5) { animation-delay: 1.03s; }
-    .letter:nth-child(6) { animation-delay: 1.20s; }
-
-    @keyframes dropFromSky {
-      0% {
-        transform: translateY(-110vh) rotate(-8deg);
-        opacity: 0;
-      }
-      75% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-      }
-    }
-
-    .replay-btn {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      gap: 8px;
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      white-space: nowrap;
     }
 
-    .replay-btn:active {
-      transform: scale(0.96);
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .char-left,
-      .char-right,
-      .letter {
-        animation: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
+    .btn-primary {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+      border-color: var(--accent-green-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+    }
+
+    /* Buyurtma paneli */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent-green);
+    }
+
+    .tariffs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tariff-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .tariff-item.active {
+      border-color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .tariff-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tariff-rate {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .summary-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .summary-price {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-green);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .history-route {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .history-meta {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .history-price {
+      font-weight: 800;
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div id="stage" class="stage">
-    <button id="replayBtn" class="replay-btn" type="button">Qayta koʻrish</button>
+  <main class="app">
+    <!-- Kirish qismi: TAXI UZ + Rasm -->
+    <section class="hero-intro" id="kirish">
+      <div class="hero-top">
+        <h1 class="hero-brand">TAXI <span>UZ</span></h1>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>24/7 Faol</span>
+        </div>
+      </div>
 
-    <!-- Chap chekkadan chiqadigan bola -->
-    <svg class="char-left" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-      <!-- Bosh -->
-      <circle cx="72" cy="54" r="24" fill="#FDBA74" />
-      <!-- Soch -->
-      <path d="M48 50C49 31 64 23 80 25C91 26 97 34 96 44C86 38 66 39 48 50Z" fill="#1E293B" />
-      <!-- Ko'z va tabassum -->
-      <circle cx="65" cy="55" r="2.5" fill="#0F172A" />
-      <circle cx="81" cy="55" r="2.5" fill="#0F172A" />
-      <path d="M68 64C71 68 76 68 79 64" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
-      <!-- Futbolka -->
-      <path d="M42 92C42 82 54 78 72 78C90 78 102 82 102 92L108 144H36L42 92Z" fill="#38BDF8" />
-      <!-- Shim -->
-      <rect x="46" y="144" width="22" height="56" rx="8" fill="#1E3A8A" />
-      <rect x="76" y="144" width="22" height="56" rx="8" fill="#1E3A8A" />
-      <!-- Poyabzal -->
-      <rect x="42" y="196" width="28" height="12" rx="6" fill="#FFFFFF" />
-      <rect x="76" y="196" width="28" height="12" rx="6" fill="#FFFFFF" />
-    </svg>
+      <p class="hero-sub">
+        Tezkor shahar va tumanlararo taksi chaqiruvi. Pastda post rasmi va darhol buyurtma berish bo‘limi joylashgan.
+      </p>
 
-    <!-- Osmondan tushadigan harflar -->
-    <div id="lettersRow" class="letters-row" aria-label="ACAZES">
-      <span class="letter">A</span>
-      <span class="letter">C</span>
-      <span class="letter">A</span>
-      <span class="letter">Z</span>
-      <span class="letter">E</span>
-      <span class="letter">S</span>
-    </div>
+      <div class="post-frame">
+        <div class="post-media">
+          <img
+            id="postImage"
+            src="https://youtube.com/post/Ugkxm73XMyI0FLwGhU1CM_Ssf4kQSUtDV8Ij?si=3e8XpgH1FBdhyQdO"
+            alt="TAXI UZ YouTube post rasmi"
+          />
+          <div class="post-fallback" id="postFallback">
+            <span class="post-fallback-badge">YouTube Post</span>
+            <div class="post-fallback-title">TAXI UZ — Rasmiy post</div>
+            <div class="post-fallback-desc">
+              Brauzer rasmni to‘g‘ridan-to‘g‘ri yuklay olmadi. Postni YouTube sahifasida ko‘rishingiz mumkin:
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://youtube.com/post/Ugkxm73XMyI0FLwGhU1CM_Ssf4kQSUtDV8Ij?si=3e8XpgH1FBdhyQdO"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Postni ochish
+            </a>
+          </div>
+        </div>
 
-    <!-- O'ng chekkadan chiqadigan qiz -->
-    <svg class="char-right" viewBox="0 0 160 220" fill="none" aria-hidden="true">
-      <!-- Soch orqa qismi -->
-      <circle cx="88" cy="56" r="28" fill="#451A03" />
-      <!-- Bosh -->
-      <circle cx="88" cy="54" r="23" fill="#FED7AA" />
-      <!-- Kokil / soch oldi -->
-      <path d="M65 50C67 31 82 24 98 27C108 29 112 37 111 46C98 39 78 40 65 50Z" fill="#451A03" />
-      <!-- Ko'z va tabassum -->
-      <circle cx="80" cy="55" r="2.5" fill="#0F172A" />
-      <circle cx="96" cy="55" r="2.5" fill="#0F172A" />
-      <path d="M83 64C86 68 91 68 94 64" stroke="#BE123C" stroke-width="2.5" stroke-linecap="round" />
-      <!-- Ko'ylak -->
-      <path d="M60 92C62 82 74 78 88 78C102 78 114 82 116 92L124 148H52L60 92Z" fill="#F472B6" />
-      <!-- Oyoqlar -->
-      <rect x="68" y="148" width="14" height="52" rx="7" fill="#FED7AA" />
-      <rect x="94" y="148" width="14" height="52" rx="7" fill="#FED7AA" />
-      <!-- Poyabzal -->
-      <rect x="64" y="196" width="22" height="12" rx="6" fill="#FFFFFF" />
-      <rect x="92" y="196" width="22" height="12" rx="6" fill="#FFFFFF" />
-    </svg>
-  </div>
+        <div class="post-footer">
+          <div class="post-link-meta">
+            <span class="post-label">Manba havolasi</span>
+            <span class="post-url">https://youtube.com/post/Ugkxm73XMyI0FLwGhU1CM_Ssf4kQSUtDV8Ij?si=3e8XpgH1FBdhyQdO</span>
+          </div>
+          <a
+            class="btn"
+            href="https://youtube.com/post/Ugkxm73XMyI0FLwGhU1CM_Ssf4kQSUtDV8Ij?si=3e8XpgH1FBdhyQdO"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ochish
+          </a>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="startOrderBtn">
+        Taksi chaqirishga o‘tish
+      </button>
+    </section>
+
+    <!-- Buyurtma berish bo'limi -->
+    <section class="card" id="buyurtma">
+      <div class="card-title">
+        <span>Yangi buyurtma</span>
+        <span style="color: var(--text-secondary); font-size: 12px;" id="userGreeting">Mehmon</span>
+      </div>
+
+      <div class="field">
+        <label for="pickupInput">Qayerdan olib ketilsin?</label>
+        <input
+          type="text"
+          id="pickupInput"
+          class="input"
+          placeholder="Masalan: Paxtakor markazi"
+          value="Paxtakor markazi"
+        />
+      </div>
+
+      <div class="field">
+        <label for="dropoffInput">Qayerga boriladi?</label>
+        <input
+          type="text"
+          id="dropoffInput"
+          class="input"
+          placeholder="Masalan: Jizzax shahar"
+          value="Jizzax shahar"
+        />
+      </div>
+
+      <div class="field">
+        <label for="distanceSelect">Taxminiy masofa</label>
+        <select id="distanceSelect" class="select">
+          <option value="5">5 km — Shahar ichi</option>
+          <option value="15">15 km — Yaqin hudud</option>
+          <option value="35" selected>35 km — Tumanlararo</option>
+          <option value="60">60 km — Uzoq yo‘nalish</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tarifni tanlang</label>
+        <div class="tariffs" id="tariffList">
+          <button type="button" class="tariff-item active" data-tariff="Ekonom" data-base="6000" data-per-km="1200">
+            <span class="tariff-name">Ekonom</span>
+            <span class="tariff-rate">6 000 + 1 200/km</span>
+          </button>
+          <button type="button" class="tariff-item" data-tariff="Komfort" data-base="10000" data-per-km="1800">
+            <span class="tariff-name">Komfort</span>
+            <span class="tariff-rate">10 000 + 1 800/km</span>
+          </button>
+          <button type="button" class="tariff-item" data-tariff="Biznes" data-base="18000" data-per-km="2600">
+            <span class="tariff-name">Biznes</span>
+            <span class="tariff-rate">18 000 + 2 600/km</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div>
+          <div class="summary-label">Taxminiy narx</div>
+          <div class="summary-label" id="tariffCaption">Tarif: Ekonom</div>
+        </div>
+        <div class="summary-price" id="estimatedPrice">48 000 so‘m</div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="bookRideBtn">
+        Buyurtmani tasdiqlash
+      </button>
+    </section>
+
+    <!-- Buyurtmalar tarixi -->
+    <section class="card">
+      <div class="card-title">
+        <span>Oxirgi buyurtmalar</span>
+        <button type="button" class="btn btn-danger" id="clearHistoryBtn" style="padding: 6px 10px; font-size: 11px;">
+          Tozalash
+        </button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    const replayBtn = document.getElementById("replayBtn");
-    const animatedEls = document.querySelectorAll(".char-left, .char-right, .letter");
+    const STORAGE_KEY = "taxi_uz_orders_v1";
 
-    replayBtn.addEventListener("click", () => {
-      animatedEls.forEach((el) => {
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = "";
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#000000");
+      if (tg.setHeaderColor) tg.setHeaderColor("#000000");
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const userGreetingEl = document.getElementById("userGreeting");
+    if (tgUser && tgUser.first_name) {
+      userGreetingEl.textContent = tgUser.first_name;
+    }
+
+    const postImage = document.getElementById("postImage");
+    const postFallback = document.getElementById("postFallback");
+    postImage.addEventListener("error", () => {
+      postImage.style.display = "none";
+      postFallback.classList.add("visible");
+    });
+
+    const pickupInput = document.getElementById("pickupInput");
+    const dropoffInput = document.getElementById("dropoffInput");
+    const distanceSelect = document.getElementById("distanceSelect");
+    const tariffButtons = Array.from(document.querySelectorAll(".tariff-item"));
+    const estimatedPriceEl = document.getElementById("estimatedPrice");
+    const tariffCaptionEl = document.getElementById("tariffCaption");
+    const bookRideBtn = document.getElementById("bookRideBtn");
+    const startOrderBtn = document.getElementById("startOrderBtn");
+    const historyListEl = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const toastEl = document.getElementById("toast");
+
+    let selectedTariff = {
+      name: "Ekonom",
+      base: 6000,
+      perKm: 1200
+    };
+
+    function formatSom(amount) {
+      return `${Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} so‘m`;
+    }
+
+    function calculateFare() {
+      const km = Number(distanceSelect.value) || 0;
+      const total = selectedTariff.base + km * selectedTariff.perKm;
+      estimatedPriceEl.textContent = formatSom(total);
+      tariffCaptionEl.textContent = `Tarif: ${selectedTariff.name} (${km} km)`;
+      return total;
+    }
+
+    tariffButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tariffButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTariff = {
+          name: btn.dataset.tariff,
+          base: Number(btn.dataset.base),
+          perKm: Number(btn.dataset.perKm)
+        };
+        calculateFare();
       });
     });
+
+    distanceSelect.addEventListener("change", calculateFare);
+
+    startOrderBtn.addEventListener("click", () => {
+      document.getElementById("buyurtma").scrollIntoView({ behavior: "smooth" });
+      pickupInput.focus();
+    });
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      } catch {}
+    }
+
+    function renderOrders() {
+      const orders = loadOrders();
+      if (!orders.length) {
+        historyListEl.innerHTML = `<div class="empty-state">Hali buyurtmalar yo‘q.</div>`;
+        return;
+      }
+
+      historyListEl.innerHTML = orders
+        .map(
+          (item) => `
+          <div class="history-item">
+            <div>
+              <div class="history-route">${escapeHtml(item.pickup)} → ${escapeHtml(item.dropoff)}</div>
+              <div class="history-meta">${escapeHtml(item.tariff)} · ${escapeHtml(item.km)} km · ${escapeHtml(item.time)}</div>
+            </div>
+            <div class="history-price">${formatSom(item.price)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    bookRideBtn.addEventListener("click", () => {
+      const pickup = pickupInput.value.trim();
+      const dropoff = dropoffInput.value.trim();
+      const km = Number(distanceSelect.value);
+
+      if (!pickup || !dropoff) {
+        showToast("Qayerdan va qayerga manzillarini kiriting.");
+        return;
+      }
+
+      const price = calculateFare();
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const orders = loadOrders();
+      orders.unshift({
+        id: Date.now(),
+        pickup,
+        dropoff,
+        km,
+        tariff: selectedTariff.name,
+        price,
+        time
+      });
+      saveOrders(orders.slice(0, 15));
+      renderOrders();
+
+      if (tg && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(
+            JSON.stringify({
+              app: "TAXI UZ",
+              pickup,
+              dropoff,
+              km,
+              tariff: selectedTariff.name,
+              price
+            })
+          );
+        } catch {}
+      }
+
+      showToast(`Buyurtma qabul qilindi: ${formatSom(price)}`);
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      saveOrders([]);
+      renderOrders();
+      showToast("Tarix tozalandi.");
+    });
+
+    calculateFare();
+    renderOrders();
   </script>
 </body>
 </html>
