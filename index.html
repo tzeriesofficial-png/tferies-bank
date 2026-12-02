@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S a n t a P r i z e</title>
+  <title>Santa Prize</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -23,7 +23,7 @@
         radial-gradient(ellipse at 50% 85%, rgba(217, 70, 239, 0.18) 0%, transparent 55%),
         linear-gradient(160deg, #050714 0%, #0b0720 50%, #04050d 100%);
       color: #ffffff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Arial Black", "Impact", "Segoe UI Black", Roboto, system-ui, sans-serif;
     }
 
     #skyCanvas {
@@ -44,7 +44,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 48px 16px 0;
+      padding: 44px 14px 0;
       pointer-events: none;
     }
 
@@ -54,28 +54,40 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding-bottom: 54px;
+      padding-bottom: 44px;
     }
 
     .brand-title {
-      font-size: clamp(28px, 6.2vw, 68px);
+      font-size: clamp(38px, 9.2vw, 86px);
       font-weight: 900;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.02em;
       font-style: normal;
-      line-height: 1.15;
+      line-height: 1.05;
       text-align: center;
       user-select: none;
-      white-space: nowrap;
-      text-indent: 0.24em;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.35);
       text-shadow:
-        0 0 22px rgba(168, 85, 247, 0.55),
-        0 0 46px rgba(56, 189, 248, 0.28),
-        0 6px 24px rgba(0, 0, 0, 0.8);
+        0 0 18px rgba(255, 255, 255, 0.65),
+        0 0 38px rgba(168, 85, 247, 0.75),
+        0 0 72px rgba(56, 189, 248, 0.45),
+        0 8px 28px rgba(0, 0, 0, 0.9);
+      animation: titlePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+      50% {
+        transform: scale(1.03);
+        filter: brightness(1.22);
+      }
     }
 
     .tree-stage {
       position: relative;
-      width: min(360px, 88vw);
+      width: min(350px, 86vw);
       height: auto;
       display: flex;
       align-items: flex-end;
@@ -86,10 +98,10 @@
     .tree-glow {
       position: absolute;
       bottom: 18px;
-      width: 78%;
+      width: 80%;
       height: 55%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(16, 185, 129, 0.14) 45%, transparent 75%);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, rgba(16, 185, 129, 0.16) 45%, transparent 75%);
       filter: blur(18px);
       pointer-events: none;
     }
@@ -99,7 +111,7 @@
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.8));
     }
 
     .ornament-pulse {
@@ -132,7 +144,7 @@
         transform: scale(1);
       }
       50% {
-        filter: brightness(1.35);
+        filter: brightness(1.38);
         transform: scale(1.08);
       }
     }
@@ -144,7 +156,7 @@
       }
       50% {
         transform: scale(1.12) rotate(12deg);
-        filter: drop-shadow(0 0 16px rgba(253, 224, 71, 1));
+        filter: drop-shadow(0 0 18px rgba(253, 224, 71, 1));
       }
     }
   </style>
@@ -154,7 +166,7 @@
 
   <section id="intro" class="intro">
     <div class="brand-wrap">
-      <h1 class="brand-title">S a n t a P r i z e</h1>
+      <h1 class="brand-title">Santa Prize</h1>
     </div>
 
     <div class="tree-stage">
@@ -225,7 +237,7 @@
         <path d="M180 110 C150 152 118 188 86 222 C140 214 162 214 180 224 C198 214 220 214 274 222 C242 188 210 152 180 110 Z" fill="url(#foliageFront)" />
         <path d="M180 170 C142 222 102 268 62 312 C132 302 160 302 180 315 C200 302 228 302 298 312 C258 268 218 222 180 170 Z" fill="url(#foliageFront)" />
 
-        <!-- Tilla tasma / gulchambar -->
+        <!-- Tilla tasma -->
         <path d="M142 126 Q180 144 218 126" stroke="url(#garlandGold)" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
         <path d="M116 192 Q180 220 244 192" stroke="url(#garlandGold)" stroke-width="3.8" stroke-linecap="round" opacity="0.95" />
         <path d="M92 268 Q180 304 268 268" stroke="url(#garlandGold)" stroke-width="4.2" stroke-linecap="round" opacity="0.95" />
@@ -320,6 +332,17 @@
     let stars = [];
     let snowflakes = [];
     let tinselSparks = [];
+    let fireworks = [];
+    let burstSparks = [];
+
+    const fireworkPalettes = [
+      ["#fde047", "#f59e0b", "#fef9c3", "#fb923c"],
+      ["#38bdf8", "#818cf8", "#e0f2fe", "#c084fc"],
+      ["#f43f5e", "#fb7185", "#fde047", "#ffffff"],
+      ["#34d399", "#2dd4bf", "#a7f3d0", "#fde047"],
+      ["#e879f9", "#c084fc", "#f472b6", "#fae8ff"],
+      ["#fbbf24", "#38bdf8", "#f43f5e", "#34d399"]
+    ];
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -331,15 +354,15 @@
       canvas.style.height = height + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initParticles();
+      initSixFireworks();
     }
 
     function initParticles() {
       const starCount = Math.min(150, Math.floor((width * height) / 5800));
       const snowCount = Math.min(90, Math.floor((width * height) / 8800));
-      const sparkCount = 46;
+      const sparkCount = 48;
 
       const starColors = ["#ffffff", "#e0f2fe", "#ede9fe", "#fde68a", "#fbcfe8"];
-      const sparkColors = ["#fde047", "#fef08a", "#f59e0b", "#38bdf8", "#f472b6", "#ffffff"];
 
       stars = Array.from({ length: starCount }, () => ({
         x: Math.random() * width,
@@ -363,6 +386,67 @@
       }));
 
       tinselSparks = Array.from({ length: sparkCount }, () => resetSpark({}));
+    }
+
+    function initSixFireworks() {
+      fireworks = Array.from({ length: 6 }, (_, idx) => createFirework(idx));
+    }
+
+    function createFirework(slotIndex = 0) {
+      const slots = [0.16, 0.32, 0.48, 0.65, 0.8, 0.24];
+      const baseX = width * (slots[slotIndex % slots.length] + (Math.random() - 0.5) * 0.08);
+      const targetY = height * (0.14 + (slotIndex % 3) * 0.09 + Math.random() * 0.06);
+      const palette = fireworkPalettes[slotIndex % fireworkPalettes.length];
+
+      return {
+        slotIndex,
+        x: baseX + (Math.random() - 0.5) * 30,
+        y: height * 0.82,
+        targetY,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: -(Math.random() * 2.2 + 5.6),
+        palette,
+        exploded: false,
+        delay: slotIndex * 24
+      };
+    }
+
+    function explodeFirework(fw) {
+      const rays = 56;
+      const glowColor = fw.palette[0];
+
+      // Kuchli yorug'lik chaqnashi
+      burstSparks.push({
+        type: "flash",
+        x: fw.x,
+        y: fw.y,
+        r: 12,
+        maxR: Math.min(width, height) * 0.24,
+        alpha: 0.95,
+        color: glowColor
+      });
+
+      for (let i = 0; i < rays; i++) {
+        const angle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.08;
+        const speed = Math.random() * 3.8 + 1.9;
+        const color = fw.palette[i % fw.palette.length];
+
+        burstSparks.push({
+          type: "spark",
+          x: fw.x,
+          y: fw.y,
+          prevX: fw.x,
+          prevY: fw.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.042,
+          drag: 0.978,
+          alpha: 1,
+          decay: Math.random() * 0.014 + 0.011,
+          size: Math.random() * 2.4 + 1.4,
+          color
+        });
+      }
     }
 
     function resetSpark(spark) {
@@ -410,7 +494,6 @@
       ctx.shadowColor = spark.color;
       ctx.shadowBlur = 8;
 
-      // Romb shaklidagi zar uchquni
       ctx.beginPath();
       ctx.moveTo(0, -spark.size * 1.5);
       ctx.lineTo(spark.size, 0);
@@ -419,6 +502,104 @@
       ctx.closePath();
       ctx.fill();
       ctx.restore();
+    }
+
+    function updateAndDrawFireworks() {
+      for (const fw of fireworks) {
+        if (fw.delay > 0) {
+          fw.delay--;
+          continue;
+        }
+
+        if (!fw.exploded) {
+          const prevX = fw.x;
+          const prevY = fw.y;
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vy *= 0.99;
+
+          ctx.save();
+          ctx.strokeStyle = fw.palette[0];
+          ctx.lineWidth = 2.4;
+          ctx.shadowColor = fw.palette[0];
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          ctx.lineTo(fw.x, fw.y);
+          ctx.stroke();
+          ctx.restore();
+
+          if (fw.y <= fw.targetY || fw.vy >= -1.2) {
+            fw.exploded = true;
+            explodeFirework(fw);
+          }
+        }
+      }
+
+      for (let i = burstSparks.length - 1; i >= 0; i--) {
+        const p = burstSparks[i];
+
+        if (p.type === "flash") {
+          p.r += (p.maxR - p.r) * 0.16;
+          p.alpha -= 0.045;
+
+          if (p.alpha > 0) {
+            const rad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.r);
+            rad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha * 0.85})`);
+            rad.addColorStop(0.45, p.color);
+            rad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha * 0.55);
+            ctx.fillStyle = rad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            burstSparks.splice(i, 1);
+          }
+          continue;
+        }
+
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          burstSparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.strokeStyle = p.color;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.lineWidth = p.size;
+        ctx.lineCap = "round";
+
+        ctx.beginPath();
+        ctx.moveTo(p.prevX, p.prevY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Barcha salyutlar tugagach, 6x salyut siklini qayta boshlaymiz
+      const anyActive = fireworks.some((fw) => !fw.exploded || fw.delay > 0) || burstSparks.length > 0;
+      if (!anyActive) {
+        initSixFireworks();
+      }
     }
 
     function render(time = 0) {
@@ -436,6 +617,8 @@
         ctx.fill();
         ctx.restore();
       }
+
+      updateAndDrawFireworks();
 
       for (const flake of snowflakes) {
         flake.y += flake.speedY;
