@@ -12,10 +12,16 @@
     :root {
       --bg-top: #1B5E20;
       --bg-bottom: #144A18;
+      --mesh-light: rgba(67, 160, 71, 0.34);
+      --mesh-accent: rgba(46, 125, 50, 0.42);
+      --mesh-deep: rgba(12, 52, 17, 0.52);
       --white: #FFFFFF;
       --red: #EF233C;
       --dot-size: 15px;
       --dot-gap: 10px;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-active-bg: rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -34,13 +40,76 @@
       overflow: hidden;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       font-family: 'Arial Black', 'Impact', 'Segoe UI Black', 'Roboto Black', 'Noto Sans Black', sans-serif;
+      color: var(--white);
       user-select: none;
       -webkit-user-select: none;
     }
 
+    /* Animated Sabzi Mesh Background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, var(--mesh-light) 0%, transparent 46%),
+        radial-gradient(circle at 82% 26%, var(--mesh-accent) 0%, transparent 50%),
+        radial-gradient(circle at 50% 82%, var(--mesh-deep) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    .bg-mesh::before,
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      width: 145%;
+      height: 145%;
+      top: -22%;
+      left: -22%;
+      background-image:
+        radial-gradient(circle at 25% 30%, rgba(129, 199, 132, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 75% 35%, rgba(239, 35, 60, 0.11) 0%, transparent 34%),
+        radial-gradient(circle at 55% 75%, rgba(27, 94, 32, 0.45) 0%, transparent 45%);
+      filter: blur(28px);
+      animation: meshDrift 11s ease-in-out infinite alternate;
+    }
+
+    .bg-mesh::after {
+      animation-name: meshDriftReverse;
+      animation-duration: 14s;
+      opacity: 0.85;
+    }
+
+    @keyframes meshDrift {
+      0% {
+        transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(3%, 2%, 0) scale(1.06) rotate(3deg);
+      }
+      100% {
+        transform: translate3d(-2%, 4%, 0) scale(1.03) rotate(-2deg);
+      }
+    }
+
+    @keyframes meshDriftReverse {
+      0% {
+        transform: translate3d(3%, 2%, 0) scale(1.04) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(-3%, -2%, 0) scale(1) rotate(-3deg);
+      }
+      100% {
+        transform: translate3d(2%, -3%, 0) scale(1.07) rotate(2deg);
+      }
+    }
+
+    /* Splash Screen */
     .splash-screen {
       position: fixed;
       inset: 0;
+      z-index: 20;
       width: 100%;
       height: 100vh;
       height: 100dvh;
@@ -48,8 +117,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       padding: 24px;
+      transition: opacity 420ms ease, transform 420ms ease, visibility 420ms ease;
+    }
+
+    .splash-screen.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .splash-content {
@@ -155,10 +231,175 @@
       transform: scale(1.22);
       box-shadow: 0 0 12px rgba(239, 35, 60, 0.88);
     }
+
+    /* Next Section */
+    .next-section {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+
+    .next-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hub-header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .hub-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(1.45rem, 6vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hub-grid {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hub-item {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--white);
+      font-family: inherit;
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .hub-item:nth-child(4),
+    .hub-item:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .hub-item:active {
+      transform: scale(0.95);
+    }
+
+    .hub-item.is-active {
+      background: var(--card-active-bg);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .hub-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .svg-icon {
+      width: 42px;
+      height: 42px;
+      overflow: visible;
+    }
+
+    /* Premium Animated SVG Motions */
+    .anim-home-roof {
+      transform-origin: 24px 14px;
+      animation: homeRoofPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes homeRoofPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-1.8px) scale(1.04); }
+    }
+
+    .anim-slot-reel-left {
+      transform-origin: 14px 24px;
+      animation: slotReelUp 1.6s ease-in-out infinite;
+    }
+
+    .anim-slot-reel-right {
+      transform-origin: 34px 24px;
+      animation: slotReelDown 1.6s ease-in-out infinite;
+    }
+
+    @keyframes slotReelUp {
+      0%, 100% { transform: translateY(-1.6px); }
+      50% { transform: translateY(1.8px); }
+    }
+
+    @keyframes slotReelDown {
+      0%, 100% { transform: translateY(1.8px); }
+      50% { transform: translateY(-1.8px); }
+    }
+
+    .anim-cashback-coin {
+      transform-origin: 24px 24px;
+      animation: coinFloatTilt 2.4s ease-in-out infinite;
+    }
+
+    @keyframes coinFloatTilt {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-2.4px) rotateY(22deg); }
+    }
+
+    .anim-football-ball {
+      transform-origin: 24px 24px;
+      animation: ballSpinBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes ballSpinBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2.5px) rotate(24deg); }
+    }
+
+    .anim-profile-ring {
+      transform-origin: 24px 24px;
+      animation: profileRingOrbit 4.5s linear infinite;
+    }
+
+    @keyframes profileRingOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hub-item.is-active .svg-icon {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.32));
+    }
   </style>
 </head>
 <body>
-  <main class="splash-screen" aria-label="TURIXBET Splash Screen">
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <main class="splash-screen" id="splashScreen" aria-label="TURIXBET Splash Screen">
     <div class="splash-content">
       <div class="brand-wordmark" aria-label="TURIXBET">
         <span class="wordmark-turix">TURIX</span><span class="wordmark-bet">BET</span>
@@ -175,6 +416,88 @@
       </div>
     </div>
   </main>
+
+  <section class="next-section" id="nextSection" aria-label="TURIXBET Sections">
+    <header class="hub-header">
+      <div class="hub-title">
+        <span class="wordmark-turix">TURIX</span><span class="wordmark-bet">BET</span>
+      </div>
+    </header>
+
+    <nav class="hub-grid" aria-label="Main Menu">
+      <!-- 1. Home -->
+      <button type="button" class="hub-item is-active" data-tab="home">
+        <svg class="svg-icon" viewBox="0 0 48 48" fill="none">
+          <g class="anim-home-roof">
+            <path d="M9 22L24 9L39 22" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="9" r="2.6" fill="#EF233C" />
+          </g>
+          <path d="M14 20V37C14 38.1 14.9 39 16 39H32C33.1 39 34 38.1 34 37V20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+          <rect x="20.5" y="27" width="7" height="12" rx="1.8" fill="#EF233C" />
+        </svg>
+        <span class="hub-label">Home</span>
+      </button>
+
+      <!-- 2. Slots -->
+      <button type="button" class="hub-item" data-tab="slots">
+        <svg class="svg-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="7" y="10" width="34" height="28" rx="6" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" stroke-width="2.8" />
+          <line x1="18.3" y1="11" x2="18.3" y2="37" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+          <line x1="29.7" y1="11" x2="29.7" y2="37" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+          <g class="anim-slot-reel-left">
+            <circle cx="12.6" cy="24" r="3.4" fill="#FFFFFF" />
+          </g>
+          <circle cx="24" cy="24" r="4" fill="#EF233C" />
+          <g class="anim-slot-reel-right">
+            <rect x="32.4" y="20.6" width="6.8" height="6.8" rx="1.6" fill="#FFFFFF" />
+          </g>
+        </svg>
+        <span class="hub-label">Slots</span>
+      </button>
+
+      <!-- 3. Keshbek -->
+      <button type="button" class="hub-item" data-tab="keshbek">
+        <svg class="svg-icon" viewBox="0 0 48 48" fill="none">
+          <g class="anim-cashback-coin">
+            <circle cx="24" cy="24" r="15" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="2.8" />
+            <circle cx="24" cy="24" r="10.5" stroke="#EF233C" stroke-width="2.2" stroke-dasharray="4 3" />
+            <path d="M20.5 20.5L27.5 27.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="20.5" cy="27.5" r="2.2" fill="#EF233C" />
+            <circle cx="27.5" cy="20.5" r="2.2" fill="#FFFFFF" />
+          </g>
+        </svg>
+        <span class="hub-label">Keshbek</span>
+      </button>
+
+      <!-- 4. Football -->
+      <button type="button" class="hub-item" data-tab="football">
+        <svg class="svg-icon" viewBox="0 0 48 48" fill="none">
+          <g class="anim-football-ball">
+            <circle cx="24" cy="24" r="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.4" />
+            <polygon points="24,18 29.2,21.8 27.2,28 20.8,28 18.8,21.8" fill="#1B5E20" stroke="#EF233C" stroke-width="1.6" />
+            <line x1="24" y1="9" x2="24" y2="18" stroke="#1B5E20" stroke-width="2" />
+            <line x1="29.2" y1="21.8" x2="37.8" y2="19.2" stroke="#1B5E20" stroke-width="2" />
+            <line x1="18.8" y1="21.8" x2="10.2" y2="19.2" stroke="#1B5E20" stroke-width="2" />
+            <line x1="27.2" y1="28" x2="32.8" y2="35.6" stroke="#1B5E20" stroke-width="2" />
+            <line x1="20.8" y1="28" x2="15.2" y2="35.6" stroke="#1B5E20" stroke-width="2" />
+          </g>
+        </svg>
+        <span class="hub-label">Football</span>
+      </button>
+
+      <!-- 5. Profile -->
+      <button type="button" class="hub-item" data-tab="profile">
+        <svg class="svg-icon" viewBox="0 0 48 48" fill="none">
+          <g class="anim-profile-ring">
+            <circle cx="24" cy="24" r="16.5" stroke="#EF233C" stroke-width="2.4" stroke-dasharray="14 8" stroke-linecap="round" />
+          </g>
+          <circle cx="24" cy="19.5" r="5.5" fill="#FFFFFF" />
+          <path d="M14.5 34.5C16.2 30.2 19.8 28 24 28C28.2 28 31.8 30.2 33.5 34.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="hub-label">Profile</span>
+      </button>
+    </nav>
+  </section>
 
   <script>
     (function initTelegramWebApp() {
@@ -193,11 +516,14 @@
 
     (function startSplashLoader() {
       const dots = Array.from(document.querySelectorAll("#stepLoader .step-dot"));
+      const splashScreen = document.getElementById("splashScreen");
+      const nextSection = document.getElementById("nextSection");
       if (!dots.length) return;
 
       const totalSteps = dots.length;
       const stepIntervalMs = 240;
       let activeIndex = 0;
+      let cycles = 0;
 
       function renderStep(currentIdx) {
         dots.forEach((dot, idx) => {
@@ -212,10 +538,29 @@
 
       renderStep(activeIndex);
 
-      setInterval(() => {
+      const timer = setInterval(() => {
         activeIndex = (activeIndex + 1) % totalSteps;
+        if (activeIndex === 0) {
+          cycles += 1;
+          if (cycles >= 2 && splashScreen && nextSection) {
+            clearInterval(timer);
+            splashScreen.classList.add("is-hidden");
+            nextSection.classList.add("is-visible");
+            return;
+          }
+        }
         renderStep(activeIndex);
       }, stepIntervalMs);
+    })();
+
+    (function initHubNavigation() {
+      const items = Array.from(document.querySelectorAll(".hub-item"));
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          items.forEach((el) => el.classList.remove("is-active"));
+          item.classList.add("is-active");
+        });
+      });
     })();
   </script>
 </body>
