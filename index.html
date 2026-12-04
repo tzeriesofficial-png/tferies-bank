@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
+  <!-- Mobile-first locked viewport for Telegram Mini App -->
   <meta charset="UTF-8" />
   <meta
     name="viewport"
@@ -14,19 +15,21 @@
        ========================================================================== */
     :root {
       --surface-white: #ffffff;
+      --surface-soft: #fafafa;
       --grid-stroke: rgba(0, 0, 0, 0.08);
       --ink-black: #000000;
-      --ink-charcoal: #141416;
-      --ink-muted: #52525b;
+      --ink-charcoal: #111111;
+      --ink-muted: #71717a;
       --border-hairline: rgba(0, 0, 0, 0.14);
+      --border-strong: #111111;
       --glitch-cyan: #00e5ff;
       --glitch-red: #ff003c;
-      --accent-emerald: #10b981;
-      --accent-amber: #d97706;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 68px;
       --font-display: "Arial Black", "Impact", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     *,
@@ -44,14 +47,14 @@
       height: 100dvh;
       overflow: hidden;
       background-color: var(--surface-white);
-      color: var(--ink-black);
+      color: var(--ink-charcoal);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
     }
 
-    /* Reusable 44px x 44px subtle black grid background */
+    /* 44px x 44px light black grid over pure white */
     .grid-canvas {
       position: absolute;
       inset: 0;
@@ -63,8 +66,32 @@
       background-position: center center;
     }
 
+    /* Screen view controller */
+    .app-view {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      background-color: var(--surface-white);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition:
+        opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-view.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
     /* ==========================================================================
-       2. SPLASH SCREEN (#splash) — 3000ms STRICT AUTO TRANSITION
+       2. SPLASH SCREEN (#splash) — 3000ms NON-SKIPPABLE AUTO ENTRY
        ========================================================================== */
     #splash {
       position: fixed;
@@ -236,12 +263,10 @@
     }
 
     /* ==========================================================================
-       3. MAIN SCREEN (#main) — ONLY CENTERED "Bepulga oching" BUTTON
+       3. MAIN SCREEN (#main) — CENTERED "Bepulga oching" BUTTON
        ========================================================================== */
     #main {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -249,17 +274,6 @@
       padding-bottom: var(--safe-bottom);
       padding-left: 24px;
       padding-right: 24px;
-      background-color: var(--surface-white);
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #main.is-ready {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .open-free-btn {
@@ -328,7 +342,7 @@
     }
 
     /* ==========================================================================
-       4. PREMIUM MODAL (#status-modal) & ORNATE ANIMATED SVG EMBLEM
+       4. STATUS MODAL (#status-modal) — @ttxm6 AVATAR & "Yopish"
        ========================================================================== */
     #status-modal {
       position: fixed;
@@ -343,6 +357,7 @@
       -webkit-backdrop-filter: blur(12px);
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
       transition:
         opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
         visibility 260ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -351,12 +366,13 @@
     #status-modal.is-open {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
 
     .modal-panel {
       position: relative;
       width: 100%;
-      max-width: 352px;
+      max-width: 348px;
       border-radius: 26px;
       border: 1.5px solid var(--ink-black);
       background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
@@ -381,47 +397,19 @@
       opacity: 1;
     }
 
-    .ornate-emblem-box {
-      position: relative;
-      width: 144px;
-      height: 144px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .ornate-emblem-glow {
-      position: absolute;
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(16, 185, 129, 0.16) 0%,
-        rgba(217, 119, 6, 0.1) 48%,
-        rgba(0, 0, 0, 0) 75%
-      );
-      animation: emblemGlowPulse 2.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes emblemGlowPulse {
-      0%, 100% { transform: scale(0.94); opacity: 0.75; }
-      50% { transform: scale(1.1); opacity: 1; }
-    }
-
     .ttxm6-avatar-frame {
       position: relative;
-      z-index: 2;
-      width: 108px;
-      height: 108px;
+      width: 112px;
+      height: 112px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #000000 0%, #27272a 50%, #000000 100%);
+      margin-bottom: 16px;
+      background-color: var(--ink-black);
       box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.18),
-        0 0 0 4px rgba(0, 0, 0, 0.06);
+        0 10px 24px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0, 0, 0, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -432,8 +420,10 @@
       position: relative;
       width: 100%;
       height: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background-color: #ffffff;
+      border: 2.5px solid var(--surface-white);
+      background-color: #f4f5f7;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -443,106 +433,16 @@
     .ttxm6-avatar-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ttxm6-avatar-img.is-hidden {
-      display: none;
-    }
-
-    .ttxm6-avatar-fallback {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #000000 0%, #18181b 100%);
-      color: #ffffff;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-family: var(--font-display);
-      letter-spacing: 0.03em;
-    }
-
-    .ttxm6-avatar-fallback.is-visible {
-      display: flex;
-    }
-
-    .ttxm6-fallback-initials {
-      font-size: 1.55rem;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .ttxm6-fallback-handle {
-      font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 700;
-      opacity: 0.85;
-    }
-
-    .ttxm6-photo-upload-btn {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 4;
-      width: 30px;
-      height: 30px;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      background-color: #000000;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
-      transition: transform 140ms ease, background-color 140ms ease;
-    }
-
-    .ttxm6-photo-upload-btn:active {
-      transform: scale(0.92);
-    }
-
-    .gear-ring-cw {
-      transform-origin: 72px 72px;
-      animation: rotateCw 15s linear infinite;
-    }
-
-    .gear-ring-ccw {
-      transform-origin: 72px 72px;
-      animation: rotateCcw 10s linear infinite;
-    }
-
-    .spark-twinkle {
-      transform-origin: center;
-      animation: sparkPop 2.2s ease-in-out infinite;
-    }
-
-    .spark-twinkle-delayed {
-      transform-origin: center;
-      animation: sparkPop 2.2s ease-in-out 1.1s infinite;
-    }
-
-    @keyframes rotateCw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes rotateCcw {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes sparkPop {
-      0%, 100% { transform: scale(0.86); opacity: 0.45; }
-      50% { transform: scale(1.16); opacity: 1; }
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
     .modal-status-heading {
       margin: 0 0 8px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
       line-height: 1.3;
       color: var(--ink-black);
@@ -565,7 +465,7 @@
       border-radius: 15px;
       padding: 13px 18px;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 140ms ease, opacity 140ms ease;
@@ -576,6 +476,486 @@
       opacity: 0.9;
     }
 
+    /* ==========================================================================
+       5. VERIFICATION / ACCOUNT LINKING VIEW (#verify-view) — MINIMAL TEXT
+       ========================================================================== */
+    #verify-view {
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: calc(var(--safe-top) + 20px);
+      padding-bottom: calc(var(--safe-bottom) + 20px);
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    .link-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 380px;
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 26px 20px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .link-avatar-ring {
+      width: 84px;
+      height: 84px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 2.5px;
+      background-color: var(--ink-black);
+      margin-bottom: 14px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .link-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--surface-white);
+      background-color: var(--ink-charcoal);
+      color: var(--surface-white);
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .link-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .link-name {
+      margin: 0 0 18px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--ink-black);
+      letter-spacing: -0.02em;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .primary-action-btn {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid var(--ink-black);
+      background-color: var(--ink-black);
+      color: var(--surface-white);
+      border-radius: 17px;
+      padding: 15px 20px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+
+    .primary-action-btn:active {
+      transform: scale(0.97);
+      opacity: 0.92;
+    }
+
+    /* ==========================================================================
+       6. WORKSPACE (#workspace) & 4 BOTTOM TABS
+       ========================================================================== */
+    #workspace {
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workspace-scroll {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: calc(var(--safe-top) + 18px);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 22px);
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .tab-pane {
+      display: none;
+      max-width: 440px;
+      margin: 0 auto;
+      animation: paneEnter 220ms ease both;
+    }
+
+    .tab-pane.is-active {
+      display: block;
+    }
+
+    @keyframes paneEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Coming-soon tab card ("Bot 2 kun ichida tayor holatda bo'ladi") + chat card */
+    .coming-soon-stack {
+      min-height: calc(100dvh - var(--safe-top) - var(--nav-height) - var(--safe-bottom) - 56px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .coming-soon-card {
+      width: 100%;
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .coming-soon-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--ink-black);
+    }
+
+    .chat-invite-card {
+      width: 100%;
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-invite-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+    }
+
+    .chat-avatar-ring {
+      width: 58px;
+      height: 58px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 2px;
+      background-color: var(--ink-black);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .chat-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--surface-white);
+      background-color: var(--ink-charcoal);
+      color: var(--surface-white);
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .chat-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chat-meta-col {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .chat-display-name {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--ink-black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .join-chat-btn {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid var(--ink-black);
+      background-color: var(--ink-black);
+      color: var(--surface-white);
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+
+    .join-chat-btn:active {
+      transform: scale(0.97);
+      opacity: 0.92;
+    }
+
+    /* Profile Tab (#panel-profilm) */
+    .profile-card {
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile-photo-ring {
+      width: 74px;
+      height: 74px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 2.5px;
+      background-color: var(--ink-black);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .profile-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--surface-white);
+      background-color: var(--ink-charcoal);
+      color: var(--surface-white);
+      font-size: 1.45rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .profile-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info-col {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .profile-name-text {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--ink-black);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Animated Premium Black SVG Checkmark Badge (qora galochka) */
+    .black-check-badge {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      animation: checkBadgeMotion 2.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    .black-check-ring {
+      transform-origin: 12px 12px;
+      animation: checkHaloPulse 2.9s ease-in-out infinite;
+    }
+
+    @keyframes checkBadgeMotion {
+      0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.09) rotate(-3deg);
+      }
+    }
+
+    @keyframes checkHaloPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.9;
+      }
+    }
+
+    .profile-id-line {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-soft);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-charcoal);
+      white-space: nowrap;
+    }
+
+    .copy-mini-btn {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-black);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Fixed 4-Tab Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      min-height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background-color: var(--surface-white);
+      border-top: 1.5px solid rgba(0, 0, 0, 0.12);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.15;
+      transition: color 160ms ease, transform 130ms ease;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-btn.is-active {
+      color: var(--ink-black);
+      font-weight: 900;
+    }
+
+    .nav-btn.is-active svg {
+      transform: translateY(-1px) scale(1.06);
+      stroke-width: 2.35;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
+      transform: translate(-50%, 14px);
+      z-index: 80;
+      background-color: var(--ink-black);
+      color: var(--surface-white);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .toast-msg.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .lktpro-slant-wrap,
       .lktpro-wordmark,
@@ -583,11 +963,9 @@
       .lktpro-wordmark::after,
       .lktpro-glitch-bar,
       .open-free-btn::after,
-      .ornate-emblem-glow,
-      .gear-ring-cw,
-      .gear-ring-ccw,
-      .spark-twinkle,
-      .spark-twinkle-delayed {
+      .tab-pane,
+      .black-check-badge,
+      .black-check-ring {
         animation: none;
       }
     }
@@ -595,7 +973,7 @@
 </head>
 <body>
   <!-- ========================================================================
-       1. SPLASH SCREEN (#splash) — STAYS FOR EXACTLY 3000ms
+       1. SPLASH SCREEN (#splash) — 3000ms NON-SKIPPABLE AUTO ENTRY
        ======================================================================== -->
   <div id="splash" aria-label="LKTPRO">
     <div class="grid-canvas" aria-hidden="true"></div>
@@ -608,9 +986,9 @@
   </div>
 
   <!-- ========================================================================
-       2. MAIN SCREEN (#main) — CENTERED "Bepulga oching" BUTTON ONLY
+       2. MAIN SCREEN (#main) — CENTERED "Bepulga oching" BUTTON
        ======================================================================== -->
-  <main id="main" aria-hidden="true">
+  <section id="main" class="app-view" aria-label="Boshlang'ich sahifa">
     <div class="grid-canvas" aria-hidden="true"></div>
     <button id="openFreeBtn" class="open-free-btn" type="button">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -633,10 +1011,10 @@
       </svg>
       <span>Bepulga oching</span>
     </button>
-  </main>
+  </section>
 
   <!-- ========================================================================
-       3. PREMIUM MODAL (#status-modal) — ORNATE ANIMATED SVG EMBLEM
+       3. STATUS MODAL (#status-modal) — @ttxm6 AVATAR & "Yopish"
        ======================================================================== -->
   <div
     id="status-modal"
@@ -646,98 +1024,16 @@
     aria-hidden="true"
   >
     <div id="statusModalPanel" class="modal-panel">
-      <div class="ornate-emblem-box">
-        <div class="ornate-emblem-glow" aria-hidden="true"></div>
-        <svg
-          class="ornate-svg"
-          viewBox="0 0 144 144"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <!-- Outer Rotating Gear/Orbit Ring -->
-          <g class="gear-ring-cw">
-            <circle
-              cx="72"
-              cy="72"
-              r="65"
-              stroke="#000000"
-              stroke-opacity="0.22"
-              stroke-width="1.2"
-              stroke-dasharray="5 7"
-            />
-            <rect x="69.5" y="3" width="5" height="8" rx="1.5" fill="#000000" />
-            <rect x="69.5" y="133" width="5" height="8" rx="1.5" fill="#000000" />
-            <rect x="3" y="69.5" width="8" height="5" rx="1.5" fill="#10B981" />
-            <rect x="133" y="69.5" width="8" height="5" rx="1.5" fill="#D97706" />
-          </g>
-
-          <!-- Inner Counter-Rotating Precision Ring -->
-          <g class="gear-ring-ccw">
-            <circle
-              cx="72"
-              cy="72"
-              r="58"
-              stroke="#000000"
-              stroke-opacity="0.28"
-              stroke-width="1"
-              stroke-dasharray="14 7 3 7"
-            />
-          </g>
-
-          <!-- Animated Sparkle Accents -->
-          <path
-            class="spark-twinkle"
-            d="M122 20L124 25L129 27L124 29L122 34L120 29L115 27L120 25L122 20Z"
-            fill="#000000"
+      <div class="ttxm6-avatar-frame">
+        <div class="ttxm6-avatar-inner">
+          <img
+            id="ttxm6AvatarImg"
+            class="ttxm6-avatar-img"
+            src="https://t.me/i/userpic/320/ttxm6.jpg"
+            alt="@ttxm6 profil rasmi"
+            referrerpolicy="no-referrer"
           />
-          <path
-            class="spark-twinkle-delayed"
-            d="M22 104L24 108L28 110L24 112L22 116L20 112L16 110L20 108L22 104Z"
-            fill="#10B981"
-          />
-          <path
-            class="spark-twinkle"
-            d="M24 24L25.5 27.5L29 29L25.5 30.5L24 34L22.5 30.5L19 29L22.5 27.5L24 24Z"
-            fill="#D97706"
-          />
-        </svg>
-
-        <div class="ttxm6-avatar-frame">
-          <div class="ttxm6-avatar-inner">
-            <img
-              id="ttxm6AvatarImg"
-              class="ttxm6-avatar-img"
-              src="https://t.me/i/userpic/320/ttxm6.jpg"
-              alt="@ttxm6 Telegram profil rasmi"
-              referrerpolicy="no-referrer"
-            />
-            <div id="ttxm6AvatarFallback" class="ttxm6-avatar-fallback" aria-hidden="true">
-              <span class="ttxm6-fallback-initials">T6</span>
-              <span class="ttxm6-fallback-handle">@ttxm6</span>
-            </div>
-          </div>
         </div>
-
-        <button
-          id="ttxm6PhotoPickerBtn"
-          class="ttxm6-photo-upload-btn"
-          type="button"
-          title="Rasm tanlash"
-          aria-label="Rasm tanlash"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        </button>
-        <input
-          id="ttxm6PhotoFileInput"
-          type="file"
-          accept="image/*"
-          style="display: none;"
-          aria-hidden="true"
-        />
       </div>
 
       <h2 id="statusModalTitle" class="modal-status-heading">Hali bot 0 dan yaratilyabdi.</h2>
@@ -749,13 +1045,175 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       4. VERIFICATION / ACCOUNT LINKING VIEW (#verify-view)
+       ======================================================================== -->
+  <section id="verify-view" class="app-view" aria-label="Telegram akkauntini ulash">
+    <div class="grid-canvas" aria-hidden="true"></div>
+    <div class="link-card">
+      <div class="link-avatar-ring">
+        <div id="linkAvatarBox" class="link-avatar-inner">L</div>
+      </div>
+
+      <h1 id="linkDisplayName" class="link-name">Foydalanuvchi</h1>
+
+      <button id="linkAccountBtn" class="primary-action-btn" type="button">
+        Ulash
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. WORKSPACE (#workspace) & 4 BOTTOM TABS
+       ======================================================================== -->
+  <section id="workspace" class="app-view" aria-label="LKTPRO Workspace">
+    <div class="grid-canvas" aria-hidden="true"></div>
+
+    <div class="workspace-scroll">
+      <!-- Tab 1: Bosh sahifa -->
+      <div id="pane-home" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-home">
+        <div class="coming-soon-stack" data-coming-soon-host></div>
+      </div>
+
+      <!-- Tab 2: O'yinlar -->
+      <div id="pane-games" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-games">
+        <div class="coming-soon-stack" data-coming-soon-host></div>
+      </div>
+
+      <!-- Tab 3: Inventar -->
+      <div id="pane-inventory" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-inventory">
+        <div class="coming-soon-stack" data-coming-soon-host></div>
+      </div>
+
+      <!-- Tab 4: Profilm (#panel-profilm) -->
+      <div id="panel-profilm" class="tab-pane is-active" role="tabpanel" aria-labelledby="tab-btn-profilm">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-photo-ring">
+              <div id="profilePhotoBox" class="profile-photo-inner">L</div>
+            </div>
+
+            <div class="profile-info-col">
+              <div class="profile-name-row">
+                <h2 id="profileDisplayName" class="profile-name-text">Foydalanuvchi</h2>
+
+                <!-- Animated Premium Black SVG Checkmark Badge (qora galochka) -->
+                <svg
+                  class="black-check-badge"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label="Tasdiqlangan belgi"
+                  role="img"
+                >
+                  <circle
+                    class="black-check-ring"
+                    cx="12"
+                    cy="12"
+                    r="11.1"
+                    fill="none"
+                    stroke="#111111"
+                    stroke-width="1.15"
+                    stroke-dasharray="3.5 2.5"
+                  />
+                  <path
+                    d="M12 2.2L14.52 3.98L17.58 3.88L18.6 6.78L21.15 8.56L20.28 11.52L21.3 14.48L18.8 16.32L17.88 19.28L14.82 19.22L12 21.95L9.18 19.22L6.12 19.28L5.2 16.32L2.7 14.48L3.72 11.52L2.85 8.56L5.4 6.78L6.42 3.88L9.48 3.98L12 2.2Z"
+                    fill="#000000"
+                    stroke="#111111"
+                    stroke-width="0.85"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M7.9 12.2L10.65 14.95L16.35 9.25"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <div class="profile-id-line">
+                <span>ID: <span id="profileUniqueId">12345678</span></span>
+                <button id="copyIdBtn" class="copy-mini-btn" type="button">Nusxa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed 4-Tab Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Asosiy bo'limlar">
+      <button
+        id="tab-btn-home"
+        class="nav-btn"
+        type="button"
+        data-tab="home"
+        aria-selected="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H14.5V14.5H9.5V21H4C3.45 21 3 20.55 3 20V10.5Z" />
+        </svg>
+        <span>Bosh sahifa</span>
+      </button>
+
+      <button
+        id="tab-btn-games"
+        class="nav-btn"
+        type="button"
+        data-tab="games"
+        aria-selected="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="6.5" width="19" height="11" rx="4.5" />
+          <path d="M8 10V14M6 12H10" />
+          <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Oʻyinlar</span>
+      </button>
+
+      <button
+        id="tab-btn-inventory"
+        class="nav-btn"
+        type="button"
+        data-tab="inventory"
+        aria-selected="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 8L12 3L3 8L12 13L21 8Z" />
+          <path d="M3 8V16L12 21L21 16V8" />
+          <path d="M12 13V21" />
+        </svg>
+        <span>Inventar</span>
+      </button>
+
+      <button
+        id="tab-btn-profilm"
+        class="nav-btn is-active"
+        type="button"
+        data-tab="profilm"
+        aria-selected="true"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20C5.8 16.6 8.6 15 12 15C15.4 15 18.2 16.6 19.5 20" />
+        </svg>
+        <span>Profilm</span>
+      </button>
+    </nav>
+  </section>
+
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       "use strict";
 
-      /* ----------------------------------------------------------------------
+      /* ======================================================================
          1. Guarded Telegram WebApp SDK Helpers
-         ---------------------------------------------------------------------- */
+         ====================================================================== */
       function getTelegramWebApp() {
         try {
           if (
@@ -773,7 +1231,7 @@
 
       const tg = getTelegramWebApp();
 
-      function initTelegram() {
+      function initTelegramWebApp() {
         if (!tg) return;
         try {
           if (typeof tg.ready === "function") tg.ready();
@@ -785,7 +1243,7 @@
         }
       }
 
-      function hapticImpact(style) {
+      function triggerHapticImpact(style) {
         if (!tg) return;
         try {
           if (tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
@@ -796,177 +1254,538 @@
         }
       }
 
-      /* ----------------------------------------------------------------------
-         2. @ttxm6 Telegram Avatar Loader & Fallback Handler
-         ---------------------------------------------------------------------- */
-      const DEFAULT_TTXM6_AVATAR_URL = "https://t.me/i/userpic/320/ttxm6.jpg";
-      const ttxm6AvatarImgEl = document.getElementById("ttxm6AvatarImg");
-      const ttxm6AvatarFallbackEl = document.getElementById("ttxm6AvatarFallback");
-      const ttxm6PhotoPickerBtn = document.getElementById("ttxm6PhotoPickerBtn");
-      const ttxm6PhotoFileInput = document.getElementById("ttxm6PhotoFileInput");
-      let activeObjectUrl = null;
-
-      function showAvatarFallback() {
-        if (ttxm6AvatarImgEl) {
-          ttxm6AvatarImgEl.classList.add("is-hidden");
-        }
-        if (ttxm6AvatarFallbackEl) {
-          ttxm6AvatarFallbackEl.classList.add("is-visible");
-        }
-      }
-
-      function showAvatarImage(src) {
-        if (!ttxm6AvatarImgEl || !src) {
-          showAvatarFallback();
-          return;
-        }
-        if (ttxm6AvatarFallbackEl) {
-          ttxm6AvatarFallbackEl.classList.remove("is-visible");
-        }
-        ttxm6AvatarImgEl.classList.remove("is-hidden");
-        if (ttxm6AvatarImgEl.getAttribute("src") !== src) {
-          ttxm6AvatarImgEl.setAttribute("src", src);
-        }
-      }
-
-      function resolveTtxm6AvatarSource() {
+      function openTelegramExternalLink(url) {
+        if (!url) return;
         try {
-          if (typeof window.LKTPRO_TTXM6_PHOTO === "string" && window.LKTPRO_TTXM6_PHOTO.trim()) {
-            return window.LKTPRO_TTXM6_PHOTO.trim();
+          if (tg && typeof tg.openTelegramLink === "function") {
+            tg.openTelegramLink(url);
+            return;
           }
         } catch (_err) {
-          // Ignore access errors
+          // Fall back to window.open
         }
-        return DEFAULT_TTXM6_AVATAR_URL;
+        try {
+          window.open(url, "_blank", "noopener,noreferrer");
+        } catch (_err) {
+          window.location.href = url;
+        }
       }
 
-      function syncTtxm6Avatar() {
-        showAvatarImage(resolveTtxm6AvatarSource());
+      function readTelegramUser() {
+        try {
+          const liveTg = getTelegramWebApp();
+          if (liveTg && liveTg.initDataUnsafe && liveTg.initDataUnsafe.user) {
+            return liveTg.initDataUnsafe.user;
+          }
+        } catch (_err) {
+          // Ignore outside Telegram
+        }
+        return null;
       }
 
-      if (ttxm6AvatarImgEl) {
-        ttxm6AvatarImgEl.addEventListener("load", function () {
-          if (ttxm6AvatarImgEl.naturalWidth > 0) {
-            if (ttxm6AvatarFallbackEl) {
-              ttxm6AvatarFallbackEl.classList.remove("is-visible");
-            }
-            ttxm6AvatarImgEl.classList.remove("is-hidden");
+      /* ======================================================================
+         2. Avatars & Clean SVG Fallbacks (@ttxm6 and @legent_pro)
+         ====================================================================== */
+      const LEGENT_PRO_URL = "https://t.me/legent_pro";
+      const LEGENT_PRO_AVATAR_URL = "https://t.me/i/userpic/320/legent_pro.jpg";
+
+      const TTXM6_FALLBACK_SVG =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'>" +
+            "<rect width='240' height='240' fill='#e6e7ea'/>" +
+            "<ellipse cx='120' cy='144' rx='66' ry='60' fill='#f4f5f7' stroke='#111111' stroke-width='4'/>" +
+            "<polygon points='62,106 54,54 102,88' fill='#2c2d30' stroke='#111111' stroke-width='4' stroke-linejoin='round'/>" +
+            "<polygon points='178,106 186,54 138,88' fill='#2c2d30' stroke='#111111' stroke-width='4' stroke-linejoin='round'/>" +
+            "<path d='M52,118 C56,74 90,54 126,54 C162,54 188,76 190,114 L52,118 Z' fill='#141416'/>" +
+            "<path d='M132,106 L204,114 C208,115 208,122 202,123 L126,118 Z' fill='#000000'/>" +
+            "<path d='M82,138 Q97,130 112,138' fill='none' stroke='#111111' stroke-width='4.5' stroke-linecap='round'/>" +
+            "<path d='M128,138 Q143,130 158,138' fill='none' stroke='#111111' stroke-width='4.5' stroke-linecap='round'/>" +
+            "<polygon points='115,152 125,152 120,160' fill='#111111'/>" +
+          "</svg>"
+        );
+
+      const LEGENT_PRO_FALLBACK_SVG =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>" +
+            "<rect width='200' height='200' fill='#111111'/>" +
+            "<circle cx='100' cy='100' r='82' fill='none' stroke='#ffffff' stroke-width='4' stroke-opacity='0.22'/>" +
+            "<text x='100' y='124' text-anchor='middle' fill='#ffffff' font-family='Arial Black, sans-serif' font-size='76' font-weight='900'>L</text>" +
+          "</svg>"
+        );
+
+      function getInitialLetter(label) {
+        const clean = String(label || "F").trim();
+        return clean ? clean.charAt(0).toUpperCase() : "F";
+      }
+
+      function renderCircularAvatar(container, photoUrl, fallbackLabel, fallbackSrc) {
+        if (!container) return;
+        const src = String(photoUrl || "").trim();
+        if (!src) {
+          container.textContent = getInitialLetter(fallbackLabel);
+          return;
+        }
+        const existingImg = container.querySelector("img");
+        if (existingImg && existingImg.getAttribute("data-bound-src") === src) {
+          return;
+        }
+        container.textContent = "";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = fallbackLabel || "Profil rasmi";
+        img.referrerPolicy = "no-referrer";
+        img.setAttribute("data-bound-src", src);
+        img.addEventListener("error", function () {
+          if (fallbackSrc && img.getAttribute("src") !== fallbackSrc) {
+            img.setAttribute("src", fallbackSrc);
           } else {
-            showAvatarFallback();
+            container.textContent = getInitialLetter(fallbackLabel);
           }
         });
-
-        ttxm6AvatarImgEl.addEventListener("error", function () {
-          showAvatarFallback();
-        });
+        container.appendChild(img);
       }
 
-      if (ttxm6PhotoPickerBtn && ttxm6PhotoFileInput) {
-        ttxm6PhotoPickerBtn.addEventListener("click", function (event) {
-          event.stopPropagation();
-          hapticImpact("light");
-          ttxm6PhotoFileInput.click();
-        });
+      /* ======================================================================
+         3. Per-User Unique 8+ Digit ID & Automatic Telegram Profile Sync
+         ====================================================================== */
+      const STORAGE_KEY = "lktpro_user_record_v2";
+      const USED_IDS_KEY = "lktpro_used_unique_ids_v2";
 
-        ttxm6PhotoFileInput.addEventListener("change", function () {
+      function readUsedIdsSet() {
+        try {
+          const raw = window.localStorage.getItem(USED_IDS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      function recordUsedId(idStr) {
+        try {
+          const list = readUsedIdsSet();
+          if (list.indexOf(idStr) === -1) {
+            list.push(idStr);
+            window.localStorage.setItem(USED_IDS_KEY, JSON.stringify(list.slice(-500)));
+          }
+        } catch (_err) {
+          // Ignore storage limitations
+        }
+      }
+
+      function generateUniqueEightPlusDigitId(seedHint) {
+        const used = readUsedIdsSet();
+        let attempt = 0;
+        while (attempt < 50) {
+          let digits = "";
           try {
-            const file = ttxm6PhotoFileInput.files && ttxm6PhotoFileInput.files[0];
-            if (!file) return;
-            if (activeObjectUrl && typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
-              URL.revokeObjectURL(activeObjectUrl);
-              activeObjectUrl = null;
-            }
-            if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
-              activeObjectUrl = URL.createObjectURL(file);
-              window.LKTPRO_TTXM6_PHOTO = activeObjectUrl;
-              showAvatarImage(activeObjectUrl);
-            }
+            const buf = new Uint32Array(3);
+            window.crypto.getRandomValues(buf);
+            digits = String(buf[0]) + String(buf[1]) + String(buf[2]);
           } catch (_err) {
-            showAvatarFallback();
-          } finally {
-            ttxm6PhotoFileInput.value = "";
+            const nowPart = String(Date.now()).slice(-5);
+            const randPart = String(Math.floor(1000 + Math.random() * 9000));
+            const hintPart = String(seedHint || "").replace(/\D/g, "").slice(-4);
+            digits = randPart + nowPart + hintPart;
           }
+          digits = digits.replace(/\D/g, "");
+          if (digits.length < 8) {
+            digits = (digits + "94827163").slice(0, 9);
+          } else if (digits.length > 10) {
+            digits = digits.slice(0, 10);
+          }
+          if (digits.charAt(0) === "0") {
+            digits = "1" + digits.slice(1);
+          }
+          if (used.indexOf(digits) === -1) {
+            recordUsedId(digits);
+            return digits;
+          }
+          attempt += 1;
+        }
+        const fallbackId = "7" + String(Date.now()).slice(-8);
+        recordUsedId(fallbackId);
+        return fallbackId;
+      }
+
+      function loadUserState() {
+        let saved = null;
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          saved = raw ? JSON.parse(raw) : null;
+        } catch (_err) {
+          saved = null;
+        }
+
+        const tgUser = readTelegramUser();
+        const tgIdStr = tgUser && tgUser.id !== undefined && tgUser.id !== null
+          ? String(tgUser.id).trim()
+          : "";
+
+        let uniqueId =
+          saved && typeof saved.uniqueId === "string" && /^\d{8,}$/.test(saved.uniqueId)
+            ? saved.uniqueId
+            : "";
+
+        if (!uniqueId) {
+          uniqueId = generateUniqueEightPlusDigitId(tgIdStr);
+        } else {
+          recordUsedId(uniqueId);
+        }
+
+        const tgName = tgUser
+          ? [tgUser.first_name || "", tgUser.last_name || ""].join(" ").trim()
+          : "";
+
+        const displayName =
+          tgName ||
+          (saved && typeof saved.name === "string" && saved.name.trim()) ||
+          "Foydalanuvchi";
+
+        const photoUrl =
+          tgUser && typeof tgUser.photo_url === "string" && tgUser.photo_url.trim()
+            ? tgUser.photo_url.trim()
+            : (saved && typeof saved.photoUrl === "string" ? saved.photoUrl.trim() : "");
+
+        const linked = Boolean(saved && saved.linked);
+
+        const state = {
+          uniqueId: uniqueId,
+          tgUserId: tgIdStr || (saved && saved.tgUserId ? saved.tgUserId : ""),
+          name: displayName,
+          photoUrl: photoUrl,
+          linked: linked
+        };
+
+        saveUserState(state);
+        return state;
+      }
+
+      function saveUserState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage limitations
+        }
+      }
+
+      let userState = loadUserState();
+
+      function syncFromTelegramAutomatically() {
+        const tgUser = readTelegramUser();
+        if (!tgUser) return;
+
+        const nextName = [tgUser.first_name || "", tgUser.last_name || ""]
+          .join(" ")
+          .trim();
+        const nextPhoto = typeof tgUser.photo_url === "string"
+          ? tgUser.photo_url.trim()
+          : "";
+        const nextTgId = tgUser.id !== undefined && tgUser.id !== null
+          ? String(tgUser.id).trim()
+          : userState.tgUserId;
+
+        let changed = false;
+        if (nextName && nextName !== userState.name) {
+          userState.name = nextName;
+          changed = true;
+        }
+        if (nextPhoto !== userState.photoUrl) {
+          userState.photoUrl = nextPhoto;
+          changed = true;
+        }
+        if (nextTgId && nextTgId !== userState.tgUserId) {
+          userState.tgUserId = nextTgId;
+          changed = true;
+        }
+
+        if (changed) {
+          saveUserState(userState);
+          renderAllUserViews();
+        }
+      }
+
+      /* ======================================================================
+         4. View & Tab Rendering
+         ====================================================================== */
+      const splashView = document.getElementById("splash");
+      const mainView = document.getElementById("main");
+      const statusModal = document.getElementById("status-modal");
+      const statusModalPanel = document.getElementById("statusModalPanel");
+      const verifyView = document.getElementById("verify-view");
+      const workspaceView = document.getElementById("workspace");
+      const toastBox = document.getElementById("toastMsg");
+      let toastTimer = null;
+
+      function showToast(text) {
+        if (!toastBox) return;
+        toastBox.textContent = text;
+        toastBox.classList.add("is-visible");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastBox.classList.remove("is-visible");
+        }, 2000);
+      }
+
+      function activateScreen(targetEl) {
+        [mainView, verifyView, workspaceView].forEach(function (view) {
+          if (!view) return;
+          const isCurrent = view === targetEl;
+          view.classList.toggle("is-active", isCurrent);
+          view.setAttribute("aria-hidden", isCurrent ? "false" : "true");
         });
       }
 
-      /* ----------------------------------------------------------------------
-         3. Splash Screen (#splash) — Strictly 3000ms, No Early Skip on Tap
-         ---------------------------------------------------------------------- */
-      const SPLASH_DURATION_MS = 3000;
-      const splashEl = document.getElementById("splash");
-      const mainEl = document.getElementById("main");
+      function renderAllUserViews() {
+        renderCircularAvatar(
+          document.getElementById("linkAvatarBox"),
+          userState.photoUrl,
+          userState.name,
+          ""
+        );
+        const linkNameEl = document.getElementById("linkDisplayName");
+        if (linkNameEl) linkNameEl.textContent = userState.name;
 
-      function finishSplash() {
-        if (splashEl) {
-          splashEl.classList.add("is-dismissed");
-          splashEl.setAttribute("aria-hidden", "true");
-        }
-        if (mainEl) {
-          mainEl.classList.add("is-ready");
-          mainEl.setAttribute("aria-hidden", "false");
+        renderCircularAvatar(
+          document.getElementById("profilePhotoBox"),
+          userState.photoUrl,
+          userState.name,
+          ""
+        );
+        const profileNameEl = document.getElementById("profileDisplayName");
+        const profileIdEl = document.getElementById("profileUniqueId");
+        if (profileNameEl) profileNameEl.textContent = userState.name;
+        if (profileIdEl) profileIdEl.textContent = userState.uniqueId;
+      }
+
+      function populateComingSoonTabs() {
+        const hosts = document.querySelectorAll("[data-coming-soon-host]");
+        const tgUser = readTelegramUser();
+        const chatTitle =
+          (tgUser && [tgUser.first_name || "", tgUser.last_name || ""].join(" ").trim()) ||
+          "legent_pro";
+
+        hosts.forEach(function (host) {
+          host.innerHTML = "";
+
+          const noticeCard = document.createElement("div");
+          noticeCard.className = "coming-soon-card";
+          const noticeTitle = document.createElement("h2");
+          noticeTitle.className = "coming-soon-title";
+          noticeTitle.textContent = "Bot 2 kun ichida tayor holatda bo'ladi";
+          noticeCard.appendChild(noticeTitle);
+
+          const chatCard = document.createElement("div");
+          chatCard.className = "chat-invite-card";
+
+          const topRow = document.createElement("div");
+          topRow.className = "chat-invite-top";
+
+          const avatarRing = document.createElement("div");
+          avatarRing.className = "chat-avatar-ring";
+          const avatarInner = document.createElement("div");
+          avatarInner.className = "chat-avatar-inner";
+          renderCircularAvatar(
+            avatarInner,
+            LEGENT_PRO_AVATAR_URL,
+            chatTitle,
+            LEGENT_PRO_FALLBACK_SVG
+          );
+          avatarRing.appendChild(avatarInner);
+
+          const metaCol = document.createElement("div");
+          metaCol.className = "chat-meta-col";
+          const chatNameHeading = document.createElement("h3");
+          chatNameHeading.className = "chat-display-name";
+          chatNameHeading.textContent = chatTitle;
+          metaCol.appendChild(chatNameHeading);
+
+          topRow.appendChild(avatarRing);
+          topRow.appendChild(metaCol);
+
+          const joinBtn = document.createElement("button");
+          joinBtn.type = "button";
+          joinBtn.className = "join-chat-btn";
+          joinBtn.textContent = "Kirish";
+          joinBtn.addEventListener("click", function () {
+            triggerHapticImpact("medium");
+            openTelegramExternalLink(LEGENT_PRO_URL);
+          });
+
+          chatCard.appendChild(topRow);
+          chatCard.appendChild(joinBtn);
+
+          host.appendChild(noticeCard);
+          host.appendChild(chatCard);
+        });
+      }
+
+      /* ======================================================================
+         5. 4-Tab Bottom Navigation
+         ====================================================================== */
+      const navButtons = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+      const tabPanes = {
+        home: document.getElementById("pane-home"),
+        games: document.getElementById("pane-games"),
+        inventory: document.getElementById("pane-inventory"),
+        profilm: document.getElementById("panel-profilm")
+      };
+
+      function selectTab(tabKey) {
+        if (!tabPanes[tabKey]) return;
+        triggerHapticImpact("light");
+
+        navButtons.forEach(function (btn) {
+          const active = btn.getAttribute("data-tab") === tabKey;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        Object.keys(tabPanes).forEach(function (key) {
+          const pane = tabPanes[key];
+          if (pane) pane.classList.toggle("is-active", key === tabKey);
+        });
+
+        syncFromTelegramAutomatically();
+        if (tabKey === "profilm") {
+          renderAllUserViews();
+        } else {
+          populateComingSoonTabs();
         }
       }
 
-      /* ----------------------------------------------------------------------
-         4. Premium Modal (#status-modal) — Open / Close / Backdrop / Escape
-         ---------------------------------------------------------------------- */
+      /* ======================================================================
+         6. Event Listeners & 3000ms Splash Timer
+         ====================================================================== */
       const openFreeBtn = document.getElementById("openFreeBtn");
-      const statusModalEl = document.getElementById("status-modal");
-      const statusModalPanelEl = document.getElementById("statusModalPanel");
       const closeModalBtn = document.getElementById("closeModalBtn");
+      const ttxm6Img = document.getElementById("ttxm6AvatarImg");
+      const linkAccountBtn = document.getElementById("linkAccountBtn");
+      const copyIdBtn = document.getElementById("copyIdBtn");
 
-      function openStatusModal() {
-        hapticImpact("medium");
-        syncTtxm6Avatar();
-        if (statusModalEl) {
-          statusModalEl.classList.add("is-open");
-          statusModalEl.setAttribute("aria-hidden", "false");
-        }
-      }
-
-      function closeStatusModal() {
-        hapticImpact("light");
-        if (statusModalEl) {
-          statusModalEl.classList.remove("is-open");
-          statusModalEl.setAttribute("aria-hidden", "true");
-        }
+      if (ttxm6Img) {
+        ttxm6Img.addEventListener("error", function () {
+          if (ttxm6Img.getAttribute("src") !== TTXM6_FALLBACK_SVG) {
+            ttxm6Img.setAttribute("src", TTXM6_FALLBACK_SVG);
+          }
+        });
       }
 
       if (openFreeBtn) {
-        openFreeBtn.addEventListener("click", openStatusModal);
-      }
-
-      if (closeModalBtn) {
-        closeModalBtn.addEventListener("click", closeStatusModal);
-      }
-
-      if (statusModalEl) {
-        statusModalEl.addEventListener("click", function (event) {
-          if (event.target === statusModalEl) {
-            closeStatusModal();
+        openFreeBtn.addEventListener("click", function () {
+          triggerHapticImpact("medium");
+          if (statusModal) {
+            statusModal.classList.add("is-open");
+            statusModal.setAttribute("aria-hidden", "false");
           }
         });
       }
 
-      if (statusModalPanelEl) {
-        statusModalPanelEl.addEventListener("click", function (event) {
-          event.stopPropagation();
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", function () {
+          triggerHapticImpact("medium");
+          if (statusModal) {
+            statusModal.classList.remove("is-open");
+            statusModal.setAttribute("aria-hidden", "true");
+          }
+          syncFromTelegramAutomatically();
+          renderAllUserViews();
+          populateComingSoonTabs();
+          if (userState.linked) {
+            selectTab("profilm");
+            activateScreen(workspaceView);
+          } else {
+            activateScreen(verifyView);
+          }
         });
       }
 
-      document.addEventListener("keydown", function (event) {
-        if (
-          event.key === "Escape" &&
-          statusModalEl &&
-          statusModalEl.classList.contains("is-open")
-        ) {
-          closeStatusModal();
+      if (statusModalPanel) {
+        statusModalPanel.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+        });
+      }
+
+      if (linkAccountBtn) {
+        linkAccountBtn.addEventListener("click", function () {
+          triggerHapticImpact("medium");
+          syncFromTelegramAutomatically();
+          userState.linked = true;
+          saveUserState(userState);
+          renderAllUserViews();
+          populateComingSoonTabs();
+          selectTab("profilm");
+          activateScreen(workspaceView);
+          showToast("Telegram akkaunt ulandi");
+        });
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tabKey = btn.getAttribute("data-tab");
+          if (tabKey) selectTab(tabKey);
+        });
+      });
+
+      if (copyIdBtn) {
+        copyIdBtn.addEventListener("click", function () {
+          const idVal = userState.uniqueId || "";
+          if (!idVal) return;
+          let copied = false;
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = idVal;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_err) {
+            copied = false;
+          }
+          if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(idVal).catch(function () {});
+          }
+          triggerHapticImpact("light");
+          showToast("ID nusxalandi");
+        });
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          syncFromTelegramAutomatically();
+          populateComingSoonTabs();
         }
       });
 
-      initTelegram();
-      syncTtxm6Avatar();
-      window.setTimeout(finishSplash, SPLASH_DURATION_MS);
+      window.addEventListener("focus", function () {
+        syncFromTelegramAutomatically();
+        populateComingSoonTabs();
+      });
+
+      initTelegramWebApp();
+      renderAllUserViews();
+      populateComingSoonTabs();
+
+      window.setTimeout(function () {
+        if (splashView) {
+          splashView.classList.add("is-dismissed");
+          splashView.setAttribute("aria-hidden", "true");
+        }
+        syncFromTelegramAutomatically();
+        renderAllUserViews();
+        populateComingSoonTabs();
+        if (userState.linked) {
+          selectTab("profilm");
+          activateScreen(workspaceView);
+        } else {
+          activateScreen(mainView);
+        }
+      }, 3000);
     })();
   </script>
 </body>
