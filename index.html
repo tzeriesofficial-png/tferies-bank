@@ -1,1166 +1,2738 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>DRIFT.UZ — 2.5D Drift Game</title>
+  <title>DRIFT.UZ</title>
+  <!-- Optional Telegram Mini App SDK (safely guarded for browser & iframe preview) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- High-contrast geometric sans typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #ffffff;
-      --fg: #000000;
-      --muted: #666666;
-      --border: #000000;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
-    }
-
-    * {
+    /* Strict #ffffff / #000000 Monochrome Reset & Full-Viewport Lock */
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overscroll-behavior: none;
       touch-action: none;
     }
 
-    #app {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--bg);
-    }
-
-    /* Splash & 11s Loader */
-    #splash-screen {
+    /* 1. Splash Stage & 11-Second Horizontal Loading Bar */
+    .splash-stage {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: #ffffff;
-      color: #000000;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: calc(18px + var(--safe-top)) calc(22px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(22px + var(--safe-left));
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-top-spacer {
-      height: 8px;
-      flex: 0 0 auto;
-    }
-
-    .splash-title-wrap {
       width: 100%;
-      flex: 1 1 auto;
+      height: 100dvh;
+      background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 50;
       overflow: hidden;
+      padding:
+        calc(16px + env(safe-area-inset-top, 0px))
+        calc(20px + env(safe-area-inset-right, 0px))
+        calc(20px + env(safe-area-inset-bottom, 0px))
+        calc(20px + env(safe-area-inset-left, 0px));
     }
 
-    #splash-title {
-      display: inline-block;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      line-height: 1;
+    /* Horizontal frame that fills across the wide axis in both landscape and portrait */
+    .splash-horizontal-frame {
+      width: min(94vw, 860px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 24px;
+      transform-origin: center center;
+    }
+
+    /* Rotate sideways on upright portrait viewports so title and MB bar span wide horizontally */
+    @media (orientation: portrait) {
+      .splash-horizontal-frame {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(88dvh, 780px);
+        max-width: none;
+        transform: translate3d(-50%, -50%, 0) rotate(90deg);
+        gap: 18px;
+      }
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: clamp(2.6rem, 9.5vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
       color: #000000;
-      white-space: nowrap;
-      transform: translateY(-220px);
+      text-align: center;
+      transform: translate3d(0, -140vh, 0);
       opacity: 0;
-      animation: gravityDrop 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+      will-change: transform, opacity;
     }
 
-    @keyframes gravityDrop {
+    /* Plays strictly once on initial load */
+    .splash-title.is-dropping {
+      animation: gravityDropOnce 0.92s cubic-bezier(0.22, 1.18, 0.36, 1) forwards;
+    }
+
+    @keyframes gravityDropOnce {
       0% {
-        transform: translateY(-220px) scaleY(1.08);
+        transform: translate3d(0, -140vh, 0);
         opacity: 0;
       }
-      72% {
-        transform: translateY(8px) scaleY(0.92);
+      14% {
         opacity: 1;
       }
-      88% {
-        transform: translateY(-4px) scaleY(1.02);
+      72% {
+        transform: translate3d(0, 12px, 0);
+        opacity: 1;
+      }
+      86% {
+        transform: translate3d(0, -5px, 0);
         opacity: 1;
       }
       100% {
-        transform: translateY(0px) scaleY(1);
+        transform: translate3d(0, 0, 0);
         opacity: 1;
       }
     }
 
-    .loader-bottom {
+    .loading-footer {
       width: 100%;
-      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .loader-meta {
-      width: 100%;
+    .loading-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 900;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #000000;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      font-size: clamp(13px, 2.2vw, 18px);
     }
 
-    .loader-track {
+    .loading-track {
       width: 100%;
-      height: clamp(14px, 2.6vh, 24px);
+      height: 16px;
+      background-color: #ffffff;
       border: 3px solid #000000;
-      background: #ffffff;
-      position: relative;
+      border-radius: 9999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .loading-fill {
+      width: 1%;
+      height: 100%;
+      background-color: #000000;
+      border-radius: 9999px;
+      transition: width 60ms linear;
+    }
+
+    /* 2. Active Drift Stage */
+    .game-stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      background-color: #ffffff;
       overflow: hidden;
     }
 
-    #loader-fill {
-      width: 1%;
-      height: 100%;
-      background: #000000;
-      transition: width 0.06s linear;
+    .game-stage.is-active {
+      display: block;
     }
 
-    /* Game Canvas */
-    #game-canvas {
+    .drift-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      background: #ffffff;
+      background-color: #ffffff;
+      touch-action: none;
+      z-index: 10;
     }
 
-    /* Top-edge compact bar */
-    #top-bar {
+    /* Top-Edge Mode Switcher Bar (strictly monochrome #ffffff / #000000) */
+    .mode-switcher {
       position: fixed;
-      top: calc(6px + var(--safe-top));
-      left: calc(128px + var(--safe-left));
-      right: calc(8px + var(--safe-right));
-      z-index: 25;
-      display: flex;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      z-index: 32;
+      display: inline-flex;
+      flex-wrap: nowrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      pointer-events: none;
-    }
-
-    .mode-tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: auto;
+      justify-content: flex-end;
+      max-width: calc(100vw - 148px);
+      background-color: #ffffff;
+      border: 2.5px solid #000000;
+      border-radius: 9999px;
+      padding: 2px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      gap: 2px;
       overflow-x: auto;
       scrollbar-width: none;
-      max-width: 62%;
     }
 
-    .mode-tabs::-webkit-scrollbar {
+    .mode-switcher::-webkit-scrollbar {
       display: none;
     }
 
-    .mode-btn {
-      background: #ffffff;
+    .mode-tab {
+      border: 0;
+      background-color: #ffffff;
       color: #000000;
-      border: 2px solid #000000;
-      padding: 4px 7px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 8px;
+      border-radius: 9999px;
       cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 120ms ease, color 120ms ease;
       white-space: nowrap;
-      line-height: 1.1;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    .mode-btn.active {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    .mode-btn svg {
-      width: 11px;
-      height: 11px;
-      flex: 0 0 auto;
-    }
-
-    .hud-strip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      pointer-events: auto;
+      gap: 3px;
       flex-shrink: 0;
     }
 
-    .hud-chip {
-      background: #ffffff;
-      color: #000000;
-      border: 2px solid #000000;
-      padding: 4px 7px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      line-height: 1.1;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .mode-tab svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
     }
 
-    .hud-chip.callout {
-      background: #000000;
+    .mode-tab.is-selected {
+      background-color: #000000;
       color: #ffffff;
     }
 
-    .color-dot {
-      width: 9px;
-      height: 9px;
-      border: 1.5px solid #ffffff;
-      display: inline-block;
-      flex: 0 0 auto;
-    }
-
-    /* Top-left 112px / 42px manual joystick */
-    #joystick-zone {
+    /* Compact Top-Edge Telemetry Strip (strictly monochrome #ffffff / #000000) */
+    .mode-hud {
+      display: none;
       position: fixed;
-      top: calc(10px + var(--safe-top));
-      left: calc(10px + var(--safe-left));
-      width: 112px;
-      height: 112px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: auto;
-    }
-
-    #joystick-base {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: calc(138px + env(safe-area-inset-left, 0px));
+      z-index: 31;
+      background-color: #ffffff;
       border: 2.5px solid #000000;
-      background: rgba(255, 255, 255, 0.88);
-      position: relative;
-      display: flex;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      padding: 4px 8px;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      max-width: min(230px, 38vw);
+      pointer-events: none;
     }
 
-    #joystick-knob {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #000000;
-      border: 2px solid #ffffff;
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      transition: transform 0.11s cubic-bezier(0.2, 1.35, 0.35, 1);
-      will-change: transform;
+    .mode-hud.is-visible {
+      display: inline-flex;
     }
 
-    #joystick-knob.dragging {
-      transition: none;
+    .hud-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
     }
 
-    /* Game Over Overlay */
-    #gameover-overlay {
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #000000;
+    }
+
+    .hud-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      border: 1.8px solid #000000;
+      background-color: #000000;
+      flex-shrink: 0;
+    }
+
+    .hud-metric {
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+    }
+
+    .hud-bar {
+      width: 34px;
+      height: 6px;
+      border: 1.5px solid #000000;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hud-bar-fill {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      transition: width 50ms linear;
+    }
+
+    .hud-sub-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #000000;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      .mode-hud {
+        max-width: min(260px, 32vw);
+      }
+
+      .mode-switcher {
+        max-width: min(46vw, 430px);
+      }
+    }
+
+    /* Post-Loading Mode Selection Overlay */
+    .mode-picker-overlay {
+      display: none;
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.9);
-      display: none;
+      z-index: 38;
+      background-color: rgba(255, 255, 255, 0.92);
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
 
-    #gameover-overlay.visible {
+    .mode-picker-overlay.is-visible {
       display: flex;
     }
 
-    .gameover-box {
-      background: #ffffff;
+    .mode-picker-card {
+      width: min(92vw, 400px);
+      background-color: #ffffff;
+      border: 4px solid #000000;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: #000000;
+    }
+
+    .mode-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-picker-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    .mode-picker-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border: 2px solid #000000;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .mode-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .mode-option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
+      color: #000000;
       border: 3px solid #000000;
-      padding: 22px 26px;
-      min-width: 240px;
-      max-width: 90vw;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 120ms ease, color 120ms ease, transform 90ms ease;
+    }
+
+    .mode-option-btn:active {
+      transform: scale(0.98);
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .mode-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-option-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .mode-option-name {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .mode-option-desc {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .mode-option-arrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    /* Top-left round manual joystick: 112px outer ring, 42px inner knob */
+    .joystick-dock {
+      position: fixed;
+      left: calc(14px + env(safe-area-inset-left, 0px));
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      z-index: 30;
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      .joystick-dock {
+        top: calc(64px + env(safe-area-inset-top, 0px));
+      }
+    }
+
+    .joystick-base {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      border: 4px solid #000000;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      touch-action: none;
+      cursor: grab;
+      outline: none;
+    }
+
+    .joystick-base:active {
+      cursor: grabbing;
+    }
+
+    .joystick-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background-color: #000000;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Standardized Monochrome Game Over Overlay */
+    .gameover-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .gameover-overlay.is-visible {
+      display: flex;
+    }
+
+    .gameover-card {
+      width: min(86vw, 344px);
+      background-color: #ffffff;
+      border: 4px solid #000000;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-align: center;
+      color: #000000;
     }
 
     .gameover-title {
-      font-size: 22px;
-      font-weight: 950;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #000000;
-    }
-
-    .gameover-stats {
-      font-size: 13px;
+      margin: 0;
+      font-size: 1.65rem;
       font-weight: 800;
+      letter-spacing: -0.03em;
       color: #000000;
+    }
+
+    .gameover-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #000000;
+      line-height: 1.38;
+    }
+
+    .gameover-stat {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #000000;
+      padding: 6px 12px;
+      border: 2px solid #000000;
+      border-radius: 9999px;
+      background-color: #ffffff;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
     }
 
-    #restart-btn {
-      background: #000000;
+    .restart-button {
+      margin-top: 4px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 9999px;
+      border: 3px solid #000000;
+      background-color: #000000;
       color: #ffffff;
-      border: 2.5px solid #000000;
-      padding: 11px 22px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 120ms ease, color 120ms ease, transform 90ms ease;
     }
 
-    #restart-btn:active {
-      background: #ffffff;
+    .restart-button:active {
+      transform: scale(0.96);
+      background-color: #ffffff;
       color: #000000;
     }
 
-    @media (max-height: 460px) and (orientation: landscape) {
-      #joystick-zone, #joystick-base {
-        width: 96px;
-        height: 96px;
-      }
-      #top-bar {
-        left: calc(112px + var(--safe-left));
+    .gameover-mode-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 2px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-title.is-dropping {
+        animation: none;
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
       }
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <!-- Splash & 11s Loader -->
-    <div id="splash-screen">
-      <div class="splash-top-spacer"></div>
-      <div class="splash-title-wrap">
-        <div id="splash-title">DRIFT.UZ</div>
-      </div>
-      <div class="loader-bottom">
-        <div class="loader-meta">
-          <span id="loader-mb">1 MB / 100 MB</span>
-          <span id="loader-pct">1%</span>
+  <!-- 1. One-Time Gravity-Drop Splash Screen & 11-Second Horizontal Loading Bar -->
+  <section id="splashStage" class="splash-stage" aria-label="DRIFT.UZ Loading">
+    <div class="splash-horizontal-frame">
+      <h1 id="splashTitle" class="splash-title">DRIFT.UZ</h1>
+
+      <div class="loading-footer" aria-live="polite">
+        <div class="loading-meta">
+          <span id="loadingSizeText">1 MB / 100 MB</span>
+          <span id="loadingPercentText">1%</span>
         </div>
-        <div class="loader-track">
-          <div id="loader-fill"></div>
+        <div
+          class="loading-track"
+          role="progressbar"
+          aria-valuemin="1"
+          aria-valuemax="100"
+          aria-valuenow="1"
+          id="loadingProgressBar"
+        >
+          <div id="loadingFill" class="loading-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Active 2.5D Drift Car Arena -->
+  <main id="gameStage" class="game-stage" aria-label="DRIFT.UZ 2.5D Drift Arena">
+    <canvas id="driftCanvas" class="drift-canvas"></canvas>
+
+    <!-- Top Mode Switcher Bar across all 4 modes -->
+    <div class="mode-switcher" role="group" aria-label="4 Rejim Tanlash">
+      <button id="modeTilesBtn" class="mode-tab is-selected" type="button" title="Uziladigan Yer">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="2" width="5" height="5" />
+          <rect x="9" y="2" width="5" height="5" stroke-dasharray="2 1.5" />
+          <rect x="2" y="9" width="5" height="5" />
+          <rect x="9" y="9" width="5" height="5" />
+        </svg>
+        <span>1. YER</span>
+      </button>
+      <button id="modeColorsBtn" class="mode-tab" type="button" title="Rangga Kirish">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="6" cy="6" r="3.5" />
+          <circle cx="10.5" cy="10" r="3.2" />
+        </svg>
+        <span>2. RANG</span>
+      </button>
+      <button id="modeCheckpointBtn" class="mode-tab" type="button" title="Navbatdagi Nuqta">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8" cy="8" r="5" />
+          <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+        </svg>
+        <span>3. NUQTA</span>
+      </button>
+      <button id="modeChaseBtn" class="mode-tab" type="button" title="Qochish / Ta'qib">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <polygon points="8,2 14,13 2,13" />
+        </svg>
+        <span>4. TA'QIB</span>
+      </button>
+    </div>
+
+    <!-- Compact Top-Edge Telemetry Strip -->
+    <div id="modeHud" class="mode-hud" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-badge">
+          <span id="hudSwatch" class="hud-swatch"></span>
+          <span id="hudPrimaryLabel">BOT: RANG</span>
+        </div>
+        <span id="hudMetricValue" class="hud-metric">4.0s</span>
+      </div>
+      <div class="hud-bar">
+        <div id="hudBarFill" class="hud-bar-fill"></div>
+      </div>
+      <div class="hud-sub-row">
+        <span id="hudCounterText">R1</span>
+      </div>
+    </div>
+
+    <!-- Post-Loading Mode Selection Overlay -->
+    <div id="modePickerOverlay" class="mode-picker-overlay" role="dialog" aria-modal="true" aria-labelledby="modePickerTitle">
+      <div class="mode-picker-card">
+        <div class="mode-picker-header">
+          <h2 id="modePickerTitle" class="mode-picker-title">DRIFT.UZ</h2>
+          <span class="mode-picker-tag">4 TA REJIM</span>
+        </div>
+
+        <div class="mode-picker-grid">
+          <button id="pickTilesBtn" class="mode-option-btn" type="button">
+            <span class="mode-option-left">
+              <span class="mode-option-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" />
+                  <rect x="9" y="2" width="5" height="5" stroke-dasharray="2 1.5" />
+                  <rect x="2" y="9" width="5" height="5" />
+                  <rect x="9" y="9" width="5" height="5" />
+                </svg>
+              </span>
+              <span>
+                <span class="mode-option-name">1. UZILADIGAN YER</span>
+                <span class="mode-option-desc">0.9s qizish, 0.4s uzilish, uzilgan joyga tushmang</span>
+              </span>
+            </span>
+            <span class="mode-option-arrow">BOSHLASH</span>
+          </button>
+
+          <button id="pickColorsBtn" class="mode-option-btn" type="button">
+            <span class="mode-option-left">
+              <span class="mode-option-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="5.8" cy="6.2" r="3.4" />
+                  <circle cx="10.4" cy="9.8" r="3.2" />
+                </svg>
+              </span>
+              <span>
+                <span class="mode-option-name">2. RANGGA KIRISH</span>
+                <span class="mode-option-desc">Chalkashuvchi rangli zonalar va bot buyrug'i</span>
+              </span>
+            </span>
+            <span class="mode-option-arrow">BOSHLASH</span>
+          </button>
+
+          <button id="pickCheckpointBtn" class="mode-option-btn" type="button">
+            <span class="mode-option-left">
+              <span class="mode-option-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.2" />
+                  <circle cx="8" cy="8" r="2" fill="currentColor" />
+                </svg>
+              </span>
+              <span>
+                <span class="mode-option-name">3. NAVBATDAGI NUQTA</span>
+                <span class="mode-option-desc">Keskin burilish bilan nishonlarni vaqtida oling</span>
+              </span>
+            </span>
+            <span class="mode-option-arrow">BOSHLASH</span>
+          </button>
+
+          <button id="pickChaseBtn" class="mode-option-btn" type="button">
+            <span class="mode-option-left">
+              <span class="mode-option-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polygon points="8,2.2 14,13.2 2,13.2" />
+                </svg>
+              </span>
+              <span>
+                <span class="mode-option-name">4. QOCHISH / TA'QIB</span>
+                <span class="mode-option-desc">Qora ovchi botlardan drift qilib qoching</span>
+              </span>
+            </span>
+            <span class="mode-option-arrow">BOSHLASH</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Main Playfield -->
-    <canvas id="game-canvas"></canvas>
-
-    <!-- Top-edge Mode Switcher & Telemetry -->
-    <div id="top-bar">
-      <div class="mode-tabs" role="tablist" aria-label="Rejimlar">
-        <button class="mode-btn active" data-mode="yer" type="button">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="5" height="5" />
-            <rect x="9" y="2" width="5" height="5" stroke-dasharray="2 1" />
-            <rect x="2" y="9" width="5" height="5" stroke-dasharray="2 1" />
-            <rect x="9" y="9" width="5" height="5" />
-          </svg>
-          <span>1. YER</span>
-        </button>
-        <button class="mode-btn" data-mode="rang" type="button">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="12" height="12" />
-            <circle cx="8" cy="8" r="3" />
-          </svg>
-          <span>2. RANG</span>
-        </button>
-        <button class="mode-btn" data-mode="nuqta" type="button">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="8" cy="8" r="5" />
-            <circle cx="8" cy="8" r="1.5" fill="currentColor" />
-          </svg>
-          <span>3. NUQTA</span>
-        </button>
-        <button class="mode-btn" data-mode="taqib" type="button">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="8,2 14,13 8,10 2,13" />
-          </svg>
-          <span>4. TA'QIB</span>
-        </button>
-      </div>
-
-      <div class="hud-strip" id="hud-strip">
-        <div class="hud-chip" id="hud-primary">0.0s</div>
-        <div class="hud-chip" id="hud-secondary">0</div>
+    <!-- Top-left round manual joystick: 112px outer ring, 42px inner knob -->
+    <div class="joystick-dock">
+      <div
+        id="joystickBase"
+        class="joystick-base"
+        role="slider"
+        aria-label="Drift Joystick"
+        aria-valuemin="-100"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        tabindex="0"
+      >
+        <div id="joystickKnob" class="joystick-knob"></div>
       </div>
     </div>
 
-    <!-- Top-left 112px / 42px Manual Joystick -->
-    <div id="joystick-zone">
-      <div id="joystick-base">
-        <div id="joystick-knob"></div>
+    <!-- Standardized Monochrome Game Over Overlay -->
+    <div id="gameoverOverlay" class="gameover-overlay" role="dialog" aria-modal="true" aria-labelledby="gameoverTitle">
+      <div class="gameover-card">
+        <h2 id="gameoverTitle" class="gameover-title">YUTQIZDINGIZ</h2>
+        <p id="gameoverSub" class="gameover-sub">GAME OVER — Yer bitmasidan oldin bosib tushib ketdingiz.</p>
+        <p id="gameoverStat" class="gameover-stat">NATIJA: 0</p>
+        <button id="restartButton" class="restart-button" type="button">QAYTA BOSHLASH</button>
+        <button id="gameoverModeBtn" class="gameover-mode-btn" type="button">REJIMNI ALMASHTIRISH</button>
       </div>
     </div>
-
-    <!-- Standardized Game Over Overlay -->
-    <div id="gameover-overlay" aria-live="assertive">
-      <div class="gameover-box">
-        <div class="gameover-title">YUTQAZDINGIZ</div>
-        <div class="gameover-stats" id="gameover-stats">REJIM: 1. YER • 0.0s</div>
-        <button id="restart-btn" type="button">QAYTA BOSHLASH</button>
-      </div>
-    </div>
-  </div>
+  </main>
 
   <script>
-    (() => {
-      const splashEl = document.getElementById('splash-screen');
-      const splashTitleEl = document.getElementById('splash-title');
-      const loaderMbEl = document.getElementById('loader-mb');
-      const loaderPctEl = document.getElementById('loader-pct');
-      const loaderFillEl = document.getElementById('loader-fill');
+    (function () {
+      "use strict";
 
-      const canvas = document.getElementById('game-canvas');
-      const ctx = canvas.getContext('2d');
+      // Safely initialize Telegram WebApp if available
+      const tgApp =
+        window.Telegram && window.Telegram.WebApp
+          ? window.Telegram.WebApp
+          : null;
 
-      const skidCanvas = document.createElement('canvas');
-      const skidCtx = skidCanvas.getContext('2d');
-
-      const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
-      const hudStripEl = document.getElementById('hud-strip');
-      const gameoverOverlay = document.getElementById('gameover-overlay');
-      const gameoverStatsEl = document.getElementById('gameover-stats');
-      const restartBtn = document.getElementById('restart-btn');
-
-      const joyZone = document.getElementById('joystick-zone');
-      const joyBase = document.getElementById('joystick-base');
-      const joyKnob = document.getElementById('joystick-knob');
-
-      let viewW = 1;
-      let viewH = 1;
-      let dpr = 1;
-
-      function fitSplashTitle() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const spanW = Math.max(220, w - 48);
-        const spanH = Math.max(48, h * 0.34);
-        let size = Math.min(spanW / 4.2, spanH * 0.72, 160);
-        size = Math.max(34, Math.floor(size));
-        splashTitleEl.style.fontSize = size + 'px';
-      }
-
-      function resizeAll() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        viewW = Math.max(1, window.innerWidth);
-        viewH = Math.max(1, window.innerHeight);
-
-        canvas.width = Math.floor(viewW * dpr);
-        canvas.height = Math.floor(viewH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const prevSkid = document.createElement('canvas');
-        prevSkid.width = skidCanvas.width;
-        prevSkid.height = skidCanvas.height;
-        if (skidCanvas.width > 0 && skidCanvas.height > 0) {
-          prevSkid.getContext('2d').drawImage(skidCanvas, 0, 0);
-        }
-
-        skidCanvas.width = Math.floor(viewW * dpr);
-        skidCanvas.height = Math.floor(viewH * dpr);
-        skidCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (prevSkid.width > 0 && prevSkid.height > 0) {
-          skidCtx.drawImage(prevSkid, 0, 0, viewW, viewH);
-        }
-
-        fitSplashTitle();
-        buildGrid();
-        if (currentMode === 'rang') {
-          layoutColorZones(false);
-        }
-        clampCarInsideArena();
-      }
-
-      // 11-second splash loader (1 MB / 100 MB -> 100 MB / 100 MB)
-      const LOADER_DURATION_MS = 11000;
-      const loaderStart = performance.now();
-      let loadingDone = false;
-
-      function updateLoader(now) {
-        const elapsed = now - loaderStart;
-        const t = Math.min(1, Math.max(0, elapsed / LOADER_DURATION_MS));
-        const mb = Math.min(100, Math.max(1, Math.round(1 + t * 99)));
-        const pct = mb;
-
-        loaderMbEl.textContent = `${mb} MB / 100 MB`;
-        loaderPctEl.textContent = `${pct}%`;
-        loaderFillEl.style.width = `${pct}%`;
-
-        if (t < 1) {
-          requestAnimationFrame(updateLoader);
-        } else {
-          loadingDone = true;
-          splashEl.classList.add('hidden');
-          resetMode(currentMode);
-        }
-      }
-
-      fitSplashTitle();
-      requestAnimationFrame(updateLoader);
-
-      // Optional Web Audio tone cue for Rang mode
+      // Subtle Web Audio cue generator (no external audio URLs)
       let audioCtx = null;
-      function playCueTone(freq = 660, duration = 0.08) {
+
+      function playBotTone(freq, durationS, type) {
         try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === 'suspended') {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
             audioCtx.resume().catch(() => {});
           }
+          const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq || 520, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + (durationS || 0.14));
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (_) {}
-      }
-
-      // Manual snap-flick joystick (112px base / 42px knob) + WASD/Arrows (no brake)
-      const JOY_RADIUS = 112 / 2;
-      const MAX_KNOB_OFFSET = (112 - 42) / 2; // 35px
-      let joyPointerId = null;
-      let joyInput = { x: 0, y: 0 };
-      let prevJoyMag = 0;
-      let flickBoostTimer = 0;
-
-      const keysDown = new Set();
-
-      function setKnobVisual(nx, ny, dragging) {
-        const px = nx * MAX_KNOB_OFFSET;
-        const py = ny * MAX_KNOB_OFFSET;
-        joyKnob.classList.toggle('dragging', dragging);
-        joyKnob.style.transform = `translate(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px))`;
-      }
-
-      function updateJoyFromClient(clientX, clientY) {
-        const rect = joyBase.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        let dx = clientX - cx;
-        let dy = clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        if (dist > MAX_KNOB_OFFSET && dist > 0) {
-          dx = (dx / dist) * MAX_KNOB_OFFSET;
-          dy = (dy / dist) * MAX_KNOB_OFFSET;
-        }
-        const nx = dist < 4 ? 0 : dx / MAX_KNOB_OFFSET;
-        const ny = dist < 4 ? 0 : dy / MAX_KNOB_OFFSET;
-        const mag = Math.min(1, Math.hypot(nx, ny));
-
-        // Snap-flick responsiveness when flicking outward rapidly
-        if (mag - prevJoyMag > 0.36 && mag > 0.55) {
-          flickBoostTimer = 0.22;
-        }
-        prevJoyMag = mag;
-        joyInput.x = nx;
-        joyInput.y = ny;
-        setKnobVisual(nx, ny, true);
-      }
-
-      function releaseJoystick() {
-        joyPointerId = null;
-        joyInput.x = 0;
-        joyInput.y = 0;
-        prevJoyMag = 0;
-        setKnobVisual(0, 0, false);
-      }
-
-      joyZone.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        joyPointerId = e.pointerId;
-        joyZone.setPointerCapture(e.pointerId);
-        updateJoyFromClient(e.clientX, e.clientY);
-      }, { passive: false });
-
-      joyZone.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== joyPointerId) return;
-        e.preventDefault();
-        updateJoyFromClient(e.clientX, e.clientY);
-      }, { passive: false });
-
-      joyZone.addEventListener('pointerup', (e) => {
-        if (e.pointerId === joyPointerId) {
-          releaseJoystick();
-        }
-      });
-
-      joyZone.addEventListener('pointercancel', (e) => {
-        if (e.pointerId === joyPointerId) {
-          releaseJoystick();
-        }
-      });
-
-      window.addEventListener('keydown', (e) => {
-        const k = e.key.toLowerCase();
-        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
-          e.preventDefault();
-          keysDown.add(k);
-        }
-      }, { passive: false });
-
-      window.addEventListener('keyup', (e) => {
-        keysDown.delete(e.key.toLowerCase());
-      });
-
-      function getControlVector() {
-        let kx = 0;
-        let ky = 0;
-        if (keysDown.has('a') || keysDown.has('arrowleft')) kx -= 1;
-        if (keysDown.has('d') || keysDown.has('arrowright')) kx += 1;
-        if (keysDown.has('w') || keysDown.has('arrowup')) ky -= 1;
-        if (keysDown.has('s') || keysDown.has('arrowdown')) ky += 1;
-
-        if (kx !== 0 || ky !== 0) {
-          const len = Math.hypot(kx, ky);
-          kx /= len;
-          ky /= len;
-          return { x: kx, y: ky, mag: 1 };
-        }
-
-        const mag = Math.min(1, Math.hypot(joyInput.x, joyInput.y));
-        return { x: joyInput.x, y: joyInput.y, mag };
-      }
-
-      // Game State & Modes
-      const MODES = ['yer', 'rang', 'nuqta', 'taqib'];
-      const MODE_LABELS = {
-        yer: '1. YER',
-        rang: '2. RANG',
-        nuqta: '3. NUQTA',
-        taqib: "4. TA'QIB"
-      };
-
-      let currentMode = 'yer';
-      let isGameOver = false;
-      let runTime = 0;
-
-      // 2.5D Drift Car state (decoupled velocity and heading)
-      const car = {
-        x: 300,
-        y: 220,
-        vx: 0,
-        vy: 0,
-        angle: -Math.PI / 2,
-        w: 34,
-        h: 18,
-        prevRearL: null,
-        prevRearR: null
-      };
-
-      // Mode 1: Uziladigan Yer (0.9s primed crumble, 0.4s broken gap, rebuild)
-      const TILE_SIZE = 54;
-      let gridCols = 0;
-      let gridRows = 0;
-      let gridOffsetX = 0;
-      let gridOffsetY = 0;
-      let tiles = [];
-
-      function buildGrid() {
-        const topReserve = 52;
-        const padX = 12;
-        const padBottom = 12;
-        const usableW = Math.max(TILE_SIZE * 3, viewW - padX * 2);
-        const usableH = Math.max(TILE_SIZE * 3, viewH - topReserve - padBottom);
-
-        gridCols = Math.max(3, Math.floor(usableW / TILE_SIZE));
-        gridRows = Math.max(3, Math.floor(usableH / TILE_SIZE));
-        gridOffsetX = Math.floor((viewW - gridCols * TILE_SIZE) / 2);
-        gridOffsetY = topReserve + Math.floor((usableH - gridRows * TILE_SIZE) / 2);
-
-        tiles = [];
-        for (let r = 0; r < gridRows; r++) {
-          for (let c = 0; c < gridCols; c++) {
-            tiles.push({
-              c,
-              r,
-              x: gridOffsetX + c * TILE_SIZE,
-              y: gridOffsetY + r * TILE_SIZE,
-              state: 'solid', // 'solid' | 'primed' | 'broken'
-              timer: 0
-            });
-          }
+          osc.start(now);
+          osc.stop(now + (durationS || 0.14) + 0.02);
+        } catch (err) {
+          // Ignore audio context errors when autoplay is blocked
         }
       }
 
-      function getTileAt(px, py) {
-        const c = Math.floor((px - gridOffsetX) / TILE_SIZE);
-        const r = Math.floor((py - gridOffsetY) / TILE_SIZE);
-        if (c < 0 || c >= gridCols || r < 0 || r >= gridRows) return null;
-        return tiles[r * gridCols + c] || null;
-      }
+      // DOM elements
+      const splashStage = document.getElementById("splashStage");
+      const splashTitle = document.getElementById("splashTitle");
+      const loadingSizeText = document.getElementById("loadingSizeText");
+      const loadingPercentText = document.getElementById("loadingPercentText");
+      const loadingProgressBar = document.getElementById("loadingProgressBar");
+      const loadingFill = document.getElementById("loadingFill");
 
-      // Mode 2: Rangga Kirish (large shuffling color zones + bot callout)
-      const COLOR_DEFS = [
-        { key: 'QIZIL', fill: '#E53935' },
-        { key: "KO'K", fill: '#1E88E5' },
-        { key: 'YASHIL', fill: '#2E7D32' },
-        { key: 'SARIQ', fill: '#FDD835' },
-        { key: 'BINAFSHA', fill: '#8E24AA' },
-        { key: "TO'Q SARIQ", fill: '#FB8C00' },
-        { key: 'MOVIY', fill: '#00ACC1' },
-        { key: 'QORA', fill: '#111111' }
+      const gameStage = document.getElementById("gameStage");
+      const driftCanvas = document.getElementById("driftCanvas");
+      const driftCtx = driftCanvas ? driftCanvas.getContext("2d") : null;
+
+      const modeTilesBtn = document.getElementById("modeTilesBtn");
+      const modeColorsBtn = document.getElementById("modeColorsBtn");
+      const modeCheckpointBtn = document.getElementById("modeCheckpointBtn");
+      const modeChaseBtn = document.getElementById("modeChaseBtn");
+
+      const modePickerOverlay = document.getElementById("modePickerOverlay");
+      const pickTilesBtn = document.getElementById("pickTilesBtn");
+      const pickColorsBtn = document.getElementById("pickColorsBtn");
+      const pickCheckpointBtn = document.getElementById("pickCheckpointBtn");
+      const pickChaseBtn = document.getElementById("pickChaseBtn");
+
+      const modeHud = document.getElementById("modeHud");
+      const hudSwatch = document.getElementById("hudSwatch");
+      const hudPrimaryLabel = document.getElementById("hudPrimaryLabel");
+      const hudMetricValue = document.getElementById("hudMetricValue");
+      const hudBarFill = document.getElementById("hudBarFill");
+      const hudCounterText = document.getElementById("hudCounterText");
+
+      const joystickBase = document.getElementById("joystickBase");
+      const joystickKnob = document.getElementById("joystickKnob");
+      const gameoverOverlay = document.getElementById("gameoverOverlay");
+      const gameoverSub = document.getElementById("gameoverSub");
+      const gameoverStat = document.getElementById("gameoverStat");
+      const restartButton = document.getElementById("restartButton");
+      const gameoverModeBtn = document.getElementById("gameoverModeBtn");
+
+      // 11-second loading sequence from 1 MB / 100 MB (1%) to 100 MB / 100 MB (100%)
+      const LOADING_DURATION_MS = 11000;
+      const MIN_MB = 1;
+      const MAX_MB = 100;
+
+      // Mode 1 timing constants: 0.9s crumble countdown, 0.4s broken gap, then rebuild
+      const TILE_TARGET_SIZE = 54;
+      const TILE_CRUMBLE_DELAY_S = 0.9;
+      const TILE_BROKEN_GAP_S = 0.4;
+
+      // Mode 2 color zone definitions
+      const COLOR_PALETTE = [
+        { id: "qizil", name: "QIZIL", fill: "#ef4444", tone: 440 },
+        { id: "kok", name: "KO'K", fill: "#2563eb", tone: 494 },
+        { id: "yashil", name: "YASHIL", fill: "#16a34a", tone: 523 },
+        { id: "sariq", name: "SARIQ", fill: "#eab308", tone: 587 },
+        { id: "binafsha", name: "BINAFSHA", fill: "#9333ea", tone: 659 },
+        { id: "toq_sariq", name: "TO'Q SARIQ", fill: "#f97316", tone: 698 },
+        { id: "moviy", name: "MOVIY", fill: "#06b6d4", tone: 784 },
+        { id: "qora", name: "QORA", fill: "#111111", tone: 392 }
       ];
 
-      let colorZones = [];
-      let targetColor = COLOR_DEFS[0];
-      let rangRound = 1;
-      let rangTimer = 4.5;
-      let rangShuffleCooldown = 1.35;
+      let splashDropStarted = false;
+      let loadingStartTime = null;
+      let hasTransitionedToGame = false;
+      let isGameOver = false;
+      let fallProgress = 0;
+      let driftLoopId = null;
+      let lastFrameTime = null;
 
-      function layoutColorZones(reshuffleOrder = true) {
-        const topReserve = 50;
-        const pad = 8;
-        const areaX = pad;
-        const areaY = topReserve;
-        const areaW = Math.max(120, viewW - pad * 2);
-        const areaH = Math.max(120, viewH - topReserve - pad);
+      let viewportWidth = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 360);
+      let viewportHeight = Math.max(320, window.innerHeight || document.documentElement.clientHeight || 640);
 
-        const cols = areaW >= areaH ? 4 : 2;
-        const rows = Math.ceil(COLOR_DEFS.length / cols);
-        const cellW = areaW / cols;
-        const cellH = areaH / rows;
+      // Active mode: "tiles" | "colors" | "checkpoint" | "chase"
+      let currentMode = "tiles";
+      let isModePickerOpen = false;
+      let runElapsedS = 0;
 
-        if (reshuffleOrder || colorZones.length !== COLOR_DEFS.length) {
-          const indices = COLOR_DEFS.map((_, i) => i);
-          for (let i = indices.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [indices[i], indices[j]] = [indices[j], indices[i]];
+      // WASD + Arrow keys only (no Spacebar brake)
+      const pressedKeys = new Set();
+
+      // Spring-returning joystick with snap-flick turn detection
+      const joystick = {
+        activePointerId: null,
+        baseRadius: 56,
+        knobRadius: 21,
+        currentX: 0,
+        currentY: 0,
+        targetX: 0,
+        targetY: 0,
+        lastSampleX: 0,
+        lastSampleY: 0,
+        lastSampleTime: 0,
+        snapBoostTimer: 0,
+        snapDirectionSign: 0,
+        rafId: null
+      };
+
+      // 2.5D shaded drift car state (decoupled heading & velocity)
+      const car = {
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        heading: -Math.PI / 2,
+        angularVel: 0,
+        steerAngle: 0,
+        visualSteerAngle: 0,
+        rollAngle: 0,
+        pitchAngle: 0,
+        driftSlip: 0,
+        isDrifting: false,
+        hasSpawned: false,
+        prevRearLeft: null,
+        prevRearRight: null,
+        prevFrontLeft: null,
+        prevFrontRight: null,
+        length: 72,
+        width: 38,
+        extrusionDepth: 14
+      };
+
+      // Mode 1: UZILADIGAN YER
+      const groundGrid = {
+        cols: 0,
+        rows: 0,
+        tileW: TILE_TARGET_SIZE,
+        tileH: TILE_TARGET_SIZE,
+        tiles: []
+      };
+
+      // Mode 2: RANGGA KIRISH
+      const colorChallenge = {
+        zones: [],
+        targetColor: null,
+        round: 1,
+        roundDuration: 4.4,
+        roundTimeLeft: 4.4,
+        scrambleTimer: 0,
+        scrambleInterval: 1.55,
+        carFitsTarget: false,
+        hudSyncAccum: 0
+      };
+
+      // Mode 3: NAVBATDAGI NUQTA
+      const checkpointMode = {
+        targetX: 0,
+        targetY: 0,
+        radius: 34,
+        score: 0,
+        timeLimit: 5.2,
+        timeLeft: 5.2,
+        hudSyncAccum: 0
+      };
+
+      // Mode 4: QOCHISH / TA'QIB
+      const chaseMode = {
+        hunters: [],
+        survivalTime: 0,
+        spawnTimer: 0,
+        jukes: 0,
+        hudSyncAccum: 0
+      };
+
+      // Persistent offscreen canvas for tire skid marks
+      const skidCanvas = document.createElement("canvas");
+      const skidCtx = skidCanvas.getContext("2d");
+
+      function normalizeAngle(angle) {
+        let a = angle;
+        while (a > Math.PI) a -= Math.PI * 2;
+        while (a < -Math.PI) a += Math.PI * 2;
+        return a;
+      }
+
+      function syncTelegramViewport() {
+        if (tgApp) {
+          try {
+            tgApp.ready();
+            tgApp.expand();
+          } catch (err) {
+            // Ignore errors outside Telegram client
           }
-          colorZones = indices.map((defIdx, slotIdx) => {
-            const c = slotIdx % cols;
-            const r = Math.floor(slotIdx / cols);
-            return {
-              def: COLOR_DEFS[defIdx],
-              x: areaX + c * cellW,
-              y: areaY + r * cellH,
-              w: cellW,
-              h: cellH
-            };
-          });
+        }
+
+        if (tgApp && typeof tgApp.viewportStableHeight === "number" && tgApp.viewportStableHeight > 0) {
+          viewportHeight = Math.round(tgApp.viewportStableHeight);
+        } else if (window.visualViewport && window.visualViewport.height > 0) {
+          viewportHeight = Math.round(window.visualViewport.height);
         } else {
-          colorZones.forEach((z, slotIdx) => {
-            const c = slotIdx % cols;
-            const r = Math.floor(slotIdx / cols);
-            z.x = areaX + c * cellW;
-            z.y = areaY + r * cellH;
-            z.w = cellW;
-            z.h = cellH;
+          viewportHeight = Math.max(320, window.innerHeight || document.documentElement.clientHeight || 640);
+        }
+
+        if (window.visualViewport && window.visualViewport.width > 0) {
+          viewportWidth = Math.round(window.visualViewport.width);
+        } else {
+          viewportWidth = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 360);
+        }
+      }
+
+      function clearSkidCanvas() {
+        if (!skidCtx || skidCanvas.width === 0 || skidCanvas.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        skidCtx.save();
+        skidCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        skidCtx.clearRect(0, 0, viewportWidth, viewportHeight);
+        skidCtx.restore();
+      }
+
+      function buildGroundTiles(width, height, preserveExisting) {
+        const cols = Math.max(4, Math.ceil(width / TILE_TARGET_SIZE));
+        const rows = Math.max(6, Math.ceil(height / TILE_TARGET_SIZE));
+        const tileW = width / cols;
+        const tileH = height / rows;
+
+        const prevTiles = preserveExisting ? groundGrid.tiles : null;
+        const prevCols = groundGrid.cols;
+        const prevRows = groundGrid.rows;
+
+        const nextTiles = new Array(cols * rows);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            if (prevTiles && c < prevCols && r < prevRows) {
+              const old = prevTiles[r * prevCols + c];
+              nextTiles[idx] = {
+                col: c,
+                row: r,
+                state: old.state,
+                timer: old.timer
+              };
+            } else {
+              nextTiles[idx] = {
+                col: c,
+                row: r,
+                state: "solid",
+                timer: 0
+              };
+            }
+          }
+        }
+
+        groundGrid.cols = cols;
+        groundGrid.rows = rows;
+        groundGrid.tileW = tileW;
+        groundGrid.tileH = tileH;
+        groundGrid.tiles = nextTiles;
+      }
+
+      function generateColorZones(width, height, keepCurrentTarget) {
+        const shuffledPalette = COLOR_PALETTE.slice();
+        for (let i = shuffledPalette.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = shuffledPalette[i];
+          shuffledPalette[i] = shuffledPalette[j];
+          shuffledPalette[j] = temp;
+        }
+
+        const zoneCount = Math.min(8, Math.max(5, Math.floor((width * height) / 72000) + 4));
+        const selected = shuffledPalette.slice(0, zoneCount);
+
+        const topSafe = Math.max(58, height * 0.12);
+        const usableH = Math.max(150, height - topSafe - 10);
+        const cols = width >= 540 ? 3 : 2;
+        const rows = Math.ceil(zoneCount / cols);
+        const cellW = width / cols;
+        const cellH = usableH / rows;
+
+        const zones = [];
+        for (let i = 0; i < zoneCount; i++) {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const colorDef = selected[i];
+
+          const scaleW = 0.9 + Math.random() * 0.34;
+          const scaleH = 0.9 + Math.random() * 0.34;
+          const zw = Math.max(102, Math.min(width * 0.78, cellW * scaleW));
+          const zh = Math.max(88, Math.min(usableH * 0.78, cellH * scaleH));
+
+          const jitterX = (Math.random() - 0.5) * Math.max(14, cellW * 0.28);
+          const jitterY = (Math.random() - 0.5) * Math.max(14, cellH * 0.28);
+
+          const centerX = col * cellW + cellW * 0.5 + jitterX;
+          const centerY = topSafe + row * cellH + cellH * 0.5 + jitterY;
+
+          const x = Math.max(8, Math.min(width - zw - 8, centerX - zw * 0.5));
+          const y = Math.max(topSafe, Math.min(height - zh - 8, centerY - zh * 0.5));
+
+          zones.push({
+            id: colorDef.id,
+            name: colorDef.name,
+            fill: colorDef.fill,
+            tone: colorDef.tone,
+            x,
+            y,
+            w: zw,
+            h: zh
           });
         }
+
+        colorChallenge.zones = zones;
+
+        if (!keepCurrentTarget || !colorChallenge.targetColor) {
+          const pickIdx = Math.floor(Math.random() * zones.length);
+          colorChallenge.targetColor = zones[pickIdx];
+        } else {
+          const matching = zones.find((z) => z.id === colorChallenge.targetColor.id);
+          colorChallenge.targetColor = matching || zones[0];
+        }
       }
 
-      function pickNextTargetColor() {
-        const candidates = COLOR_DEFS.filter((d) => d.key !== targetColor.key);
-        targetColor = candidates[Math.floor(Math.random() * candidates.length)] || COLOR_DEFS[0];
-        playCueTone(720, 0.08);
+      function pickNewTargetColor() {
+        if (!colorChallenge.zones || colorChallenge.zones.length === 0) return;
+        const currentId = colorChallenge.targetColor ? colorChallenge.targetColor.id : null;
+        const candidates = colorChallenge.zones.filter((z) => z.id !== currentId);
+        const pool = candidates.length > 0 ? candidates : colorChallenge.zones;
+        const nextZone = pool[Math.floor(Math.random() * pool.length)];
+        colorChallenge.targetColor = nextZone;
+        playBotTone(nextZone.tone || 520, 0.14, "triangle");
+        syncModeHudUI(true);
       }
 
-      function isCarInsideTargetColor() {
-        const r = 11;
-        const pts = [
-          [car.x, car.y],
-          [car.x - r, car.y - r],
-          [car.x + r, car.y - r],
-          [car.x - r, car.y + r],
-          [car.x + r, car.y + r]
-        ];
-        return pts.every(([px, py]) => {
-          const hit = colorZones.find((z) => px >= z.x && px <= z.x + z.w && py >= z.y && py <= z.y + z.h);
-          return hit && hit.def.key === targetColor.key;
-        });
-      }
-
-      // Mode 3: Navbatdagi Nuqta (sequential sharp/behind checkpoints + tightening timer)
-      let checkpoint = { x: 200, y: 200, radius: 34 };
-      let checkpointCount = 0;
-      let checkpointTimer = 5.0;
-
-      function spawnNextCheckpoint() {
-        const topReserve = 62;
-        const margin = 46;
-        const minX = margin;
-        const maxX = Math.max(minX + 40, viewW - margin);
-        const minY = topReserve + margin;
-        const maxY = Math.max(minY + 40, viewH - margin);
-
-        // Favor behind or sharp-angled positions relative to current travel/heading
-        const backAngle = car.angle + Math.PI + (Math.random() - 0.5) * 1.45;
-        const dist = Math.min(viewW, viewH) * (0.34 + Math.random() * 0.26);
-
-        let nx = car.x + Math.cos(backAngle) * dist;
-        let ny = car.y + Math.sin(backAngle) * dist;
-
-        if (nx < minX || nx > maxX || ny < minY || ny > maxY || Math.hypot(nx - car.x, ny - car.y) < 90) {
-          nx = minX + Math.random() * (maxX - minX);
-          ny = minY + Math.random() * (maxY - minY);
+      function checkCarFitsInsideColor(targetColorId) {
+        if (!targetColorId || !colorChallenge.zones || colorChallenge.zones.length === 0) {
+          return false;
         }
 
-        checkpoint.x = nx;
-        checkpoint.y = ny;
-        checkpoint.radius = Math.max(24, 36 - Math.min(10, checkpointCount * 0.4));
-        checkpointTimer = Math.max(1.75, 4.8 - checkpointCount * 0.14);
+        const halfL = car.length * 0.36;
+        const halfW = car.width * 0.36;
+        const cosH = Math.cos(car.heading);
+        const sinH = Math.sin(car.heading);
+
+        const localPts = [
+          { lx: 0, ly: 0 },
+          { lx: halfL, ly: halfW },
+          { lx: halfL, ly: -halfW },
+          { lx: -halfL, ly: halfW },
+          { lx: -halfL, ly: -halfW }
+        ];
+
+        const matchingZones = colorChallenge.zones.filter((z) => z.id === targetColorId);
+        if (matchingZones.length === 0) return false;
+
+        for (let p = 0; p < localPts.length; p++) {
+          const pt = localPts[p];
+          const wx = car.x + pt.lx * cosH - pt.ly * sinH;
+          const wy = car.y + pt.lx * sinH + pt.ly * cosH;
+
+          let pointInTarget = false;
+          for (let z = 0; z < matchingZones.length; z++) {
+            const zone = matchingZones[z];
+            if (wx >= zone.x && wx <= zone.x + zone.w && wy >= zone.y && wy <= zone.y + zone.h) {
+              pointInTarget = true;
+              break;
+            }
+          }
+
+          if (!pointInTarget) {
+            return false;
+          }
+        }
+
+        return true;
       }
 
-      // Mode 4: Qochish / Ta'qib (black hunter bots scaling in speed and count)
-      let hunters = [];
+      function spawnNextCheckpoint(preferSharpOrBehind) {
+        const padX = Math.max(52, viewportWidth * 0.09);
+        const padTop = Math.max(66, viewportHeight * 0.13);
+        const padBottom = Math.max(48, viewportHeight * 0.09);
 
-      function createHunter(index) {
-        const topReserve = 56;
-        const side = index % 4;
-        let hx = viewW * 0.5;
-        let hy = topReserve + 20;
-        if (side === 0) { hx = 24; hy = topReserve + 24; }
-        else if (side === 1) { hx = viewW - 24; hy = topReserve + 24; }
-        else if (side === 2) { hx = 24; hy = viewH - 24; }
-        else { hx = viewW - 24; hy = viewH - 24; }
+        const minX = padX;
+        const maxX = Math.max(minX + 40, viewportWidth - padX);
+        const minY = padTop;
+        const maxY = Math.max(minY + 40, viewportHeight - padBottom);
 
+        let bestX = (minX + maxX) * 0.5;
+        let bestY = (minY + maxY) * 0.5;
+
+        const moveAngle =
+          Math.hypot(car.vx, car.vy) > 25 ? Math.atan2(car.vy, car.vx) : car.heading;
+
+        for (let attempt = 0; attempt < 14; attempt++) {
+          const candX = minX + Math.random() * (maxX - minX);
+          const candY = minY + Math.random() * (maxY - minY);
+          const dist = Math.hypot(candX - car.x, candY - car.y);
+          const toTargetAngle = Math.atan2(candY - car.y, candX - car.x);
+          const angleDiff = Math.abs(normalizeAngle(toTargetAngle - moveAngle));
+
+          if (dist < 110) continue;
+          if (!preferSharpOrBehind || angleDiff >= 1.15 || attempt > 9) {
+            bestX = candX;
+            bestY = candY;
+            break;
+          }
+        }
+
+        checkpointMode.targetX = bestX;
+        checkpointMode.targetY = bestY;
+        checkpointMode.radius = Math.max(28, 36 - Math.min(8, checkpointMode.score * 0.35));
+        checkpointMode.timeLimit = Math.max(2.15, 5.2 - checkpointMode.score * 0.16);
+        checkpointMode.timeLeft = checkpointMode.timeLimit;
+      }
+
+      function createHunterBot(index) {
+        const pad = 42;
+        const edge = index % 4;
+        let sx = viewportWidth * 0.5;
+        let sy = pad;
+
+        if (edge === 0) {
+          sx = pad + Math.random() * Math.max(20, viewportWidth - pad * 2);
+          sy = Math.max(64, pad);
+        } else if (edge === 1) {
+          sx = Math.max(pad, viewportWidth - pad);
+          sy = Math.max(64, pad + Math.random() * Math.max(20, viewportHeight - pad * 2));
+        } else if (edge === 2) {
+          sx = pad + Math.random() * Math.max(20, viewportWidth - pad * 2);
+          sy = Math.max(64, viewportHeight - pad);
+        } else {
+          sx = pad;
+          sy = Math.max(64, pad + Math.random() * Math.max(20, viewportHeight - pad * 2));
+        }
+
+        if (Math.hypot(sx - car.x, sy - car.y) < 150) {
+          sx = sx < viewportWidth * 0.5 ? Math.max(pad, viewportWidth - pad - 24) : pad + 24;
+        }
+
+        const initialHeading = Math.atan2(car.y - sy, car.x - sx);
         return {
-          x: hx,
-          y: hy,
+          x: sx,
+          y: sy,
           vx: 0,
           vy: 0,
-          size: 24,
-          baseSpeed: 128 + index * 14
+          heading: initialHeading,
+          speed: 122 + index * 10,
+          turnRate: 3.1 + Math.min(1.1, index * 0.18),
+          size: 28,
+          jukeCooldown: 0
         };
       }
 
-      function clampCarInsideArena() {
-        const topReserve = 52;
-        const pad = 16;
-        car.x = Math.max(pad, Math.min(viewW - pad, car.x));
-        car.y = Math.max(topReserve + pad, Math.min(viewH - pad, car.y));
+      function syncModeHudUI(force) {
+        if (!modeHud) return;
+
+        if (currentMode === "colors") {
+          modeHud.classList.add("is-visible");
+          const target = colorChallenge.targetColor;
+          const targetName = target ? target.name : "RANG";
+          const targetFill = target ? target.fill : "#000000";
+
+          if (hudSwatch) {
+            hudSwatch.style.backgroundColor = targetFill;
+          }
+          if (hudPrimaryLabel) {
+            hudPrimaryLabel.textContent = `BOT: ${targetName}`;
+          }
+          if (hudMetricValue) {
+            hudMetricValue.textContent = `${Math.max(0, colorChallenge.roundTimeLeft).toFixed(1)}s`;
+          }
+          if (hudBarFill) {
+            const pct = Math.max(
+              0,
+              Math.min(100, (colorChallenge.roundTimeLeft / Math.max(0.1, colorChallenge.roundDuration)) * 100)
+            );
+            hudBarFill.style.width = `${pct}%`;
+          }
+          if (hudCounterText) {
+            hudCounterText.textContent = `R${colorChallenge.round}`;
+          }
+        } else if (currentMode === "checkpoint") {
+          modeHud.classList.add("is-visible");
+          if (hudSwatch) {
+            hudSwatch.style.backgroundColor = "#000000";
+          }
+          if (hudPrimaryLabel) {
+            hudPrimaryLabel.textContent = "NUQTA";
+          }
+          if (hudMetricValue) {
+            hudMetricValue.textContent = `${Math.max(0, checkpointMode.timeLeft).toFixed(1)}s`;
+          }
+          if (hudBarFill) {
+            const pct = Math.max(
+              0,
+              Math.min(100, (checkpointMode.timeLeft / Math.max(0.1, checkpointMode.timeLimit)) * 100)
+            );
+            hudBarFill.style.width = `${pct}%`;
+          }
+          if (hudCounterText) {
+            hudCounterText.textContent = `${checkpointMode.score}x`;
+          }
+        } else if (currentMode === "chase") {
+          modeHud.classList.add("is-visible");
+          if (hudSwatch) {
+            hudSwatch.style.backgroundColor = "#000000";
+          }
+          if (hudPrimaryLabel) {
+            hudPrimaryLabel.textContent = `OVCHI ${chaseMode.hunters.length}`;
+          }
+          if (hudMetricValue) {
+            hudMetricValue.textContent = `${chaseMode.survivalTime.toFixed(1)}s`;
+          }
+          if (hudBarFill) {
+            const threatPct = Math.min(100, (chaseMode.survivalTime / 45) * 100);
+            hudBarFill.style.width = `${threatPct}%`;
+          }
+          if (hudCounterText) {
+            hudCounterText.textContent = `${chaseMode.jukes}J`;
+          }
+        } else {
+          if (force || modeHud.classList.contains("is-visible")) {
+            modeHud.classList.remove("is-visible");
+          }
+        }
       }
 
-      function clearSkids() {
-        skidCtx.clearRect(0, 0, viewW, viewH);
-        car.prevRearL = null;
-        car.prevRearR = null;
+      function updateModeTabSelection() {
+        if (modeTilesBtn) {
+          modeTilesBtn.classList.toggle("is-selected", currentMode === "tiles");
+        }
+        if (modeColorsBtn) {
+          modeColorsBtn.classList.toggle("is-selected", currentMode === "colors");
+        }
+        if (modeCheckpointBtn) {
+          modeCheckpointBtn.classList.toggle("is-selected", currentMode === "checkpoint");
+        }
+        if (modeChaseBtn) {
+          modeChaseBtn.classList.toggle("is-selected", currentMode === "chase");
+        }
+      }
+
+      function getCurrentResultSummary() {
+        if (currentMode === "colors") {
+          return `NATIJA: ${colorChallenge.round - 1} RAUND`;
+        }
+        if (currentMode === "checkpoint") {
+          return `NATIJA: ${checkpointMode.score} TA NUQTA`;
+        }
+        if (currentMode === "chase") {
+          return `NATIJA: ${chaseMode.survivalTime.toFixed(1)}s • ${chaseMode.jukes} JUKE`;
+        }
+        return `VAQT: ${runElapsedS.toFixed(1)}s`;
       }
 
       function triggerGameOver(reasonText) {
         if (isGameOver) return;
         isGameOver = true;
-        playCueTone(180, 0.22);
-        gameoverStatsEl.textContent = `${MODE_LABELS[currentMode]} • ${reasonText} • ${runTime.toFixed(1)}s`;
-        gameoverOverlay.classList.add('visible');
+        fallProgress = 0;
+
+        joystick.activePointerId = null;
+        joystick.targetX = 0;
+        joystick.targetY = 0;
+        joystick.snapBoostTimer = 0;
+
+        playBotTone(190, 0.24, "sawtooth");
+
+        if (gameoverSub) {
+          gameoverSub.textContent = reasonText || "GAME OVER — Qayta urinib ko'ring.";
+        }
+        if (gameoverStat) {
+          gameoverStat.textContent = getCurrentResultSummary();
+        }
+        if (gameoverOverlay) {
+          gameoverOverlay.classList.add("is-visible");
+        }
       }
 
-      function resetMode(modeKey) {
-        currentMode = modeKey;
+      function resetDriftArena(targetMode, openPicker) {
+        if (targetMode === "tiles" || targetMode === "colors" || targetMode === "checkpoint" || targetMode === "chase") {
+          currentMode = targetMode;
+        }
+        updateModeTabSelection();
+
         isGameOver = false;
-        runTime = 0;
-        flickBoostTimer = 0;
-        gameoverOverlay.classList.remove('visible');
-        clearSkids();
+        fallProgress = 0;
+        runElapsedS = 0;
+        lastFrameTime = null;
+        isModePickerOpen = Boolean(openPicker);
 
-        modeButtons.forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.mode === currentMode);
-        });
+        if (modePickerOverlay) {
+          modePickerOverlay.classList.toggle("is-visible", isModePickerOpen);
+        }
 
-        car.x = viewW * 0.5;
-        car.y = Math.max(90, viewH * 0.55);
+        if (gameoverOverlay) {
+          gameoverOverlay.classList.remove("is-visible");
+        }
+
+        syncTelegramViewport();
+
+        car.x = viewportWidth * 0.5;
+        car.y = Math.max(150, viewportHeight * 0.58);
         car.vx = 0;
         car.vy = 0;
-        car.angle = -Math.PI / 2;
+        car.heading = -Math.PI / 2;
+        car.angularVel = 0;
+        car.steerAngle = 0;
+        car.visualSteerAngle = 0;
+        car.rollAngle = 0;
+        car.pitchAngle = 0;
+        car.driftSlip = 0;
+        car.isDrifting = false;
+        car.hasSpawned = true;
+        car.prevRearLeft = null;
+        car.prevRearRight = null;
+        car.prevFrontLeft = null;
+        car.prevFrontRight = null;
 
-        if (currentMode === 'yer') {
-          buildGrid();
-        } else if (currentMode === 'rang') {
-          rangRound = 1;
-          rangTimer = 4.6;
-          rangShuffleCooldown = 1.25;
-          layoutColorZones(true);
-          targetColor = COLOR_DEFS[Math.floor(Math.random() * COLOR_DEFS.length)];
-          // Place car safely inside target color zone at start
-          const matchZone = colorZones.find((z) => z.def.key === targetColor.key);
-          if (matchZone) {
-            car.x = matchZone.x + matchZone.w * 0.5;
-            car.y = matchZone.y + matchZone.h * 0.5;
-          }
-          playCueTone(720, 0.08);
-        } else if (currentMode === 'nuqta') {
-          checkpointCount = 0;
-          spawnNextCheckpoint();
-        } else if (currentMode === 'taqib') {
-          hunters = [createHunter(0)];
-        }
+        joystick.activePointerId = null;
+        joystick.currentX = 0;
+        joystick.currentY = 0;
+        joystick.targetX = 0;
+        joystick.targetY = 0;
+        joystick.snapBoostTimer = 0;
+        joystick.snapDirectionSign = 0;
+        applyKnobTransform(0, 0);
 
-        updateTopHud();
+        resizeCanvasAndSkids();
+        clearSkidCanvas();
+        buildGroundTiles(viewportWidth, viewportHeight, false);
+
+        // Reset Mode 2 state
+        colorChallenge.round = 1;
+        colorChallenge.roundDuration = 4.4;
+        colorChallenge.roundTimeLeft = 4.4;
+        colorChallenge.scrambleTimer = 0;
+        colorChallenge.scrambleInterval = 1.55;
+        colorChallenge.hudSyncAccum = 0;
+        generateColorZones(viewportWidth, viewportHeight, false);
+        pickNewTargetColor();
+        colorChallenge.carFitsTarget = checkCarFitsInsideColor(
+          colorChallenge.targetColor ? colorChallenge.targetColor.id : null
+        );
+
+        // Reset Mode 3 state
+        checkpointMode.score = 0;
+        checkpointMode.hudSyncAccum = 0;
+        spawnNextCheckpoint(false);
+
+        // Reset Mode 4 state
+        chaseMode.survivalTime = 0;
+        chaseMode.spawnTimer = 0;
+        chaseMode.jukes = 0;
+        chaseMode.hudSyncAccum = 0;
+        chaseMode.hunters = [
+          createHunterBot(0),
+          createHunterBot(1)
+        ];
+
+        syncModeHudUI(true);
+        renderDriftScene();
       }
 
-      modeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          resetMode(btn.dataset.mode);
+      function transitionToGameStage() {
+        if (hasTransitionedToGame) return;
+        hasTransitionedToGame = true;
+
+        if (splashStage) {
+          splashStage.style.display = "none";
+        }
+        if (gameStage) {
+          gameStage.classList.add("is-active");
+        }
+
+        resetDriftArena(currentMode, true);
+
+        if (!joystick.rafId) {
+          joystick.rafId = requestAnimationFrame(stepJoystickSpring);
+        }
+        if (!driftLoopId) {
+          driftLoopId = requestAnimationFrame(stepDriftLoop);
+        }
+      }
+
+      // Mode switcher & picker event bindings
+      if (modeTilesBtn) {
+        modeTilesBtn.addEventListener("click", () => resetDriftArena("tiles", false));
+      }
+      if (modeColorsBtn) {
+        modeColorsBtn.addEventListener("click", () => resetDriftArena("colors", false));
+      }
+      if (modeCheckpointBtn) {
+        modeCheckpointBtn.addEventListener("click", () => resetDriftArena("checkpoint", false));
+      }
+      if (modeChaseBtn) {
+        modeChaseBtn.addEventListener("click", () => resetDriftArena("chase", false));
+      }
+
+      if (pickTilesBtn) {
+        pickTilesBtn.addEventListener("click", () => resetDriftArena("tiles", false));
+      }
+      if (pickColorsBtn) {
+        pickColorsBtn.addEventListener("click", () => resetDriftArena("colors", false));
+      }
+      if (pickCheckpointBtn) {
+        pickCheckpointBtn.addEventListener("click", () => resetDriftArena("checkpoint", false));
+      }
+      if (pickChaseBtn) {
+        pickChaseBtn.addEventListener("click", () => resetDriftArena("chase", false));
+      }
+
+      if (restartButton) {
+        restartButton.addEventListener("click", () => {
+          resetDriftArena(currentMode, false);
         });
-      });
+      }
 
-      restartBtn.addEventListener('click', () => {
-        resetMode(currentMode);
-      });
+      if (gameoverModeBtn) {
+        gameoverModeBtn.addEventListener("click", () => {
+          resetDriftArena(currentMode, true);
+        });
+      }
 
-      function updateTopHud() {
-        if (currentMode === 'yer') {
-          const brokenCount = tiles.filter((t) => t.state === 'broken').length;
-          hudStripEl.innerHTML = `
-            <div class="hud-chip">${runTime.toFixed(1)}s</div>
-            <div class="hud-chip">UZILGAN: ${brokenCount}</div>
-          `;
-        } else if (currentMode === 'rang') {
-          hudStripEl.innerHTML = `
-            <div class="hud-chip callout"><span class="color-dot" style="background:${targetColor.fill}"></span>${targetColor.key}</div>
-            <div class="hud-chip">${rangTimer.toFixed(1)}s</div>
-            <div class="hud-chip">R:${rangRound}</div>
-          `;
-        } else if (currentMode === 'nuqta') {
-          hudStripEl.innerHTML = `
-            <div class="hud-chip">NUQTA: ${checkpointCount}</div>
-            <div class="hud-chip">${checkpointTimer.toFixed(1)}s</div>
-          `;
-        } else if (currentMode === 'taqib') {
-          hudStripEl.innerHTML = `
-            <div class="hud-chip">${runTime.toFixed(1)}s</div>
-            <div class="hud-chip">OVCHI: ${hunters.length}</div>
-          `;
+      // One-time gravity drop for DRIFT.UZ title
+      function runSplashGravityDropOnce() {
+        if (!splashTitle || splashDropStarted) return;
+        splashDropStarted = true;
+        splashTitle.classList.remove("is-dropping");
+        void splashTitle.offsetWidth;
+        splashTitle.classList.add("is-dropping");
+      }
+
+      // 11-second progress sequence: 1 MB / 100 MB (1%) -> 100 MB / 100 MB (100%)
+      function stepLoadingProgress(timestamp) {
+        if (loadingStartTime === null) {
+          loadingStartTime = timestamp;
+        }
+
+        const elapsed = timestamp - loadingStartTime;
+        const progress = Math.min(1, Math.max(0, elapsed / LOADING_DURATION_MS));
+        const currentMb = Math.min(
+          MAX_MB,
+          Math.max(MIN_MB, Math.round(MIN_MB + progress * (MAX_MB - MIN_MB)))
+        );
+
+        if (loadingSizeText) {
+          loadingSizeText.textContent = `${currentMb} MB / ${MAX_MB} MB`;
+        }
+        if (loadingPercentText) {
+          loadingPercentText.textContent = `${currentMb}%`;
+        }
+        if (loadingProgressBar) {
+          loadingProgressBar.setAttribute("aria-valuenow", String(currentMb));
+        }
+        if (loadingFill) {
+          loadingFill.style.width = `${currentMb}%`;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(stepLoadingProgress);
+        } else {
+          transitionToGameStage();
         }
       }
 
-      // 2.5D Drift Physics & Skid Marks
-      function stepCarPhysics(dt) {
-        const ctrl = getControlVector();
-        if (flickBoostTimer > 0) {
-          flickBoostTimer = Math.max(0, flickBoostTimer - dt);
+      // Joystick knob transform & snap-flick detection
+      function applyKnobTransform(x, y) {
+        if (!joystickKnob) return;
+        joystickKnob.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px), 0)`;
+      }
+
+      function getMaxKnobRadius() {
+        return joystick.baseRadius - joystick.knobRadius - 4;
+      }
+
+      function updateJoystickFromClientPoint(clientX, clientY, nowMs) {
+        if (!joystickBase) return;
+        const rect = joystickBase.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const maxR = getMaxKnobRadius();
+
+        let clampedX = dx;
+        let clampedY = dy;
+        if (dist > maxR && dist > 0.0001) {
+          clampedX = (dx / dist) * maxR;
+          clampedY = (dy / dist) * maxR;
         }
 
-        const speed = Math.hypot(car.vx, car.vy);
-        const targetAngle = ctrl.mag > 0.08 ? Math.atan2(ctrl.y, ctrl.x) : car.angle;
+        const sampleTime = nowMs || performance.now();
+        const dtMs = Math.max(8, sampleTime - (joystick.lastSampleTime || sampleTime));
+        const stepDx = clampedX - joystick.lastSampleX;
+        const stepDy = clampedY - joystick.lastSampleY;
+        const flickSpeed = Math.hypot(stepDx, stepDy) / dtMs;
 
-        // Shortest angular difference for aggressive snap-flick turning
-        let diff = targetAngle - car.angle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
+        const prevAngle = Math.atan2(joystick.lastSampleY, joystick.lastSampleX);
+        const nextAngle = Math.atan2(clampedY, clampedX);
+        const prevMag = Math.hypot(joystick.lastSampleX, joystick.lastSampleY) / Math.max(1, maxR);
+        const nextMag = Math.hypot(clampedX, clampedY) / Math.max(1, maxR);
 
-        const turnRate = flickBoostTimer > 0 ? 15.5 : 10.5;
-        const maxStep = turnRate * dt;
-        if (ctrl.mag > 0.08) {
-          if (Math.abs(diff) <= maxStep) {
-            car.angle = targetAngle;
-          } else {
-            car.angle += Math.sign(diff) * maxStep;
+        if (
+          nextMag > 0.35 &&
+          (flickSpeed > 0.48 ||
+            (prevMag > 0.25 && Math.abs(normalizeAngle(nextAngle - prevAngle)) > 0.55))
+        ) {
+          const turnDelta = normalizeAngle(nextAngle - prevAngle);
+          joystick.snapBoostTimer = 0.24;
+          joystick.snapDirectionSign =
+            turnDelta !== 0 ? Math.sign(turnDelta) : (clampedX >= 0 ? 1 : -1);
+        }
+
+        joystick.targetX = clampedX;
+        joystick.targetY = clampedY;
+        joystick.lastSampleX = clampedX;
+        joystick.lastSampleY = clampedY;
+        joystick.lastSampleTime = sampleTime;
+
+        if (joystickBase) {
+          const normMag = Math.round(Math.min(1, Math.hypot(clampedX, clampedY) / maxR) * 100);
+          joystickBase.setAttribute("aria-valuenow", String(normMag));
+        }
+      }
+
+      function stepJoystickSpring() {
+        if (joystick.snapBoostTimer > 0) {
+          joystick.snapBoostTimer = Math.max(0, joystick.snapBoostTimer - 0.016);
+        }
+
+        if (joystick.activePointerId === null) {
+          joystick.targetX *= 0.72;
+          joystick.targetY *= 0.72;
+          if (Math.hypot(joystick.targetX, joystick.targetY) < 0.35) {
+            joystick.targetX = 0;
+            joystick.targetY = 0;
           }
         }
 
-        // Decoupled drift acceleration: heading snaps fast while velocity carries momentum laterally
-        const fwdX = Math.cos(car.angle);
-        const fwdY = Math.sin(car.angle);
-        const thrust = ctrl.mag * (flickBoostTimer > 0 ? 860 : 680);
+        const stiffness = joystick.activePointerId !== null ? 0.62 : 0.28;
+        joystick.currentX += (joystick.targetX - joystick.currentX) * stiffness;
+        joystick.currentY += (joystick.targetY - joystick.currentY) * stiffness;
 
-        car.vx += fwdX * thrust * dt;
-        car.vy += fwdY * thrust * dt;
-
-        // Lateral grip vs drift slip so car slides realistically and leaves skid marks
-        const rightX = -fwdY;
-        const rightY = fwdX;
-        const fwdVel = car.vx * fwdX + car.vy * fwdY;
-        const latVel = car.vx * rightX + car.vy * rightY;
-
-        const lateralGrip = Math.exp(-3.4 * dt);
-        const forwardDrag = Math.exp(-1.55 * dt);
-
-        const nextFwd = fwdVel * forwardDrag;
-        const nextLat = latVel * lateralGrip;
-
-        car.vx = fwdX * nextFwd + rightX * nextLat;
-        car.vy = fwdY * nextFwd + rightY * nextLat;
-
-        const maxSpeed = 370;
-        const newSpeed = Math.hypot(car.vx, car.vy);
-        if (newSpeed > maxSpeed) {
-          car.vx = (car.vx / newSpeed) * maxSpeed;
-          car.vy = (car.vy / newSpeed) * maxSpeed;
+        if (
+          joystick.activePointerId === null &&
+          Math.hypot(joystick.currentX, joystick.currentY) < 0.15 &&
+          Math.hypot(joystick.targetX, joystick.targetY) < 0.15
+        ) {
+          joystick.currentX = 0;
+          joystick.currentY = 0;
         }
 
-        car.x += car.vx * dt;
-        car.y += car.vy * dt;
-        clampCarInsideArena();
+        applyKnobTransform(joystick.currentX, joystick.currentY);
+        joystick.rafId = requestAnimationFrame(stepJoystickSpring);
+      }
 
-        // Persistent tire skid marks when drifting or moving briskly
-        const slipRatio = newSpeed > 40 ? Math.abs(nextLat) / newSpeed : 0;
-        const shouldSkid = newSpeed > 75 && (slipRatio > 0.16 || Math.abs(diff) > 0.35 || flickBoostTimer > 0);
+      function releaseJoystick(event) {
+        if (joystick.activePointerId === null) return;
+        if (event && event.pointerId !== undefined && event.pointerId !== joystick.activePointerId) {
+          return;
+        }
+        if (joystickBase && joystick.activePointerId !== null && joystickBase.hasPointerCapture) {
+          try {
+            if (joystickBase.hasPointerCapture(joystick.activePointerId)) {
+              joystickBase.releasePointerCapture(joystick.activePointerId);
+            }
+          } catch (err) {
+            // Ignore pointer capture release errors
+          }
+        }
+        joystick.activePointerId = null;
+        joystick.targetX = 0;
+        joystick.targetY = 0;
+        if (joystickBase) {
+          joystickBase.setAttribute("aria-valuenow", "0");
+        }
+      }
 
-        const rearOffset = -car.w * 0.36;
-        const trackHalf = car.h * 0.42;
-        const rearCenterX = car.x + fwdX * rearOffset;
-        const rearCenterY = car.y + fwdY * rearOffset;
-        const rearL = {
-          x: rearCenterX - rightX * trackHalf,
-          y: rearCenterY - rightY * trackHalf
+      if (joystickBase) {
+        joystickBase.addEventListener("pointerdown", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          joystick.activePointerId = event.pointerId;
+          joystick.lastSampleX = 0;
+          joystick.lastSampleY = 0;
+          joystick.lastSampleTime = performance.now();
+          try {
+            joystickBase.setPointerCapture(event.pointerId);
+          } catch (err) {
+            // Ignore if unsupported
+          }
+          updateJoystickFromClientPoint(event.clientX, event.clientY, joystick.lastSampleTime);
+        });
+
+        joystickBase.addEventListener("pointermove", (event) => {
+          if (joystick.activePointerId !== event.pointerId) return;
+          event.preventDefault();
+          updateJoystickFromClientPoint(event.clientX, event.clientY, performance.now());
+        });
+
+        joystickBase.addEventListener("pointerup", releaseJoystick);
+        joystickBase.addEventListener("pointercancel", releaseJoystick);
+        joystickBase.addEventListener("lostpointercapture", releaseJoystick);
+      }
+
+      function getControlVector() {
+        const maxR = Math.max(1, getMaxKnobRadius());
+        let jx = joystick.currentX / maxR;
+        let jy = joystick.currentY / maxR;
+        const jMag = Math.hypot(jx, jy);
+        if (jMag > 1) {
+          jx /= jMag;
+          jy /= jMag;
+        }
+
+        let kx = 0;
+        let ky = 0;
+        if (pressedKeys.has("ArrowLeft") || pressedKeys.has("KeyA")) kx -= 1;
+        if (pressedKeys.has("ArrowRight") || pressedKeys.has("KeyD")) kx += 1;
+        if (pressedKeys.has("ArrowUp") || pressedKeys.has("KeyW")) ky -= 1;
+        if (pressedKeys.has("ArrowDown") || pressedKeys.has("KeyS")) ky += 1;
+
+        if (kx !== 0 || ky !== 0) {
+          const kLen = Math.hypot(kx, ky);
+          kx /= kLen;
+          ky /= kLen;
+          return { x: kx, y: ky };
+        }
+
+        return { x: jx, y: jy };
+      }
+
+      function getWheelWorldPositions() {
+        const cosH = Math.cos(car.heading);
+        const sinH = Math.sin(car.heading);
+        const rearXOffset = -car.length * 0.31;
+        const frontXOffset = car.length * 0.31;
+        const trackHalfW = car.width * 0.46;
+
+        function toWorld(lx, ly) {
+          return {
+            x: car.x + lx * cosH - ly * sinH,
+            y: car.y + lx * sinH + ly * cosH
+          };
+        }
+
+        return {
+          rearLeft: toWorld(rearXOffset, -trackHalfW),
+          rearRight: toWorld(rearXOffset, trackHalfW),
+          frontLeft: toWorld(frontXOffset, -trackHalfW),
+          frontRight: toWorld(frontXOffset, trackHalfW)
         };
-        const rearR = {
-          x: rearCenterX + rightX * trackHalf,
-          y: rearCenterY + rightY * trackHalf
-        };
+      }
 
-        if (shouldSkid && car.prevRearL && car.prevRearR) {
+      function recordTireSkidMarks() {
+        if (!skidCtx || isGameOver) {
+          car.prevRearLeft = null;
+          car.prevRearRight = null;
+          car.prevFrontLeft = null;
+          car.prevFrontRight = null;
+          return;
+        }
+
+        const wheels = getWheelWorldPositions();
+        const speed = Math.hypot(car.vx, car.vy);
+        const shouldSkid = speed > 65 && (car.isDrifting || car.driftSlip > 0.24);
+
+        if (shouldSkid) {
+          const alpha = Math.min(0.46, 0.14 + car.driftSlip * 0.34);
           skidCtx.save();
-          skidCtx.strokeStyle = 'rgba(0, 0, 0, 0.34)';
-          skidCtx.lineWidth = 2.4;
-          skidCtx.lineCap = 'round';
+          skidCtx.strokeStyle = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+          skidCtx.lineCap = "round";
 
-          skidCtx.beginPath();
-          skidCtx.moveTo(car.prevRearL.x, car.prevRearL.y);
-          skidCtx.lineTo(rearL.x, rearL.y);
-          skidCtx.stroke();
+          if (car.prevRearLeft && car.prevRearRight) {
+            skidCtx.lineWidth = 4.6;
+            skidCtx.beginPath();
+            skidCtx.moveTo(car.prevRearLeft.x, car.prevRearLeft.y);
+            skidCtx.lineTo(wheels.rearLeft.x, wheels.rearLeft.y);
+            skidCtx.stroke();
 
-          skidCtx.beginPath();
-          skidCtx.moveTo(car.prevRearR.x, car.prevRearR.y);
-          skidCtx.lineTo(rearR.x, rearR.y);
-          skidCtx.stroke();
+            skidCtx.beginPath();
+            skidCtx.moveTo(car.prevRearRight.x, car.prevRearRight.y);
+            skidCtx.lineTo(wheels.rearRight.x, wheels.rearRight.y);
+            skidCtx.stroke();
+          }
+
+          if (car.prevFrontLeft && car.prevFrontRight && car.driftSlip > 0.42) {
+            skidCtx.strokeStyle = `rgba(0, 0, 0, ${(alpha * 0.55).toFixed(3)})`;
+            skidCtx.lineWidth = 3.2;
+            skidCtx.beginPath();
+            skidCtx.moveTo(car.prevFrontLeft.x, car.prevFrontLeft.y);
+            skidCtx.lineTo(wheels.frontLeft.x, wheels.frontLeft.y);
+            skidCtx.stroke();
+
+            skidCtx.beginPath();
+            skidCtx.moveTo(car.prevFrontRight.x, car.prevFrontRight.y);
+            skidCtx.lineTo(wheels.frontRight.x, wheels.frontRight.y);
+            skidCtx.stroke();
+          }
+
           skidCtx.restore();
         }
 
-        car.prevRearL = rearL;
-        car.prevRearR = rearR;
+        car.prevRearLeft = wheels.rearLeft;
+        car.prevRearRight = wheels.rearRight;
+        car.prevFrontLeft = wheels.frontLeft;
+        car.prevFrontRight = wheels.frontRight;
       }
 
-      // Mode Update Logic
-      function stepMode(dt) {
-        runTime += dt;
-
-        if (currentMode === 'yer') {
-          // 0.9s primed -> 0.4s broken -> rebuild
-          for (let i = 0; i < tiles.length; i++) {
-            const t = tiles[i];
-            if (t.state === 'primed') {
-              t.timer -= dt;
-              if (t.timer <= 0) {
-                t.state = 'broken';
-                t.timer = 0.4;
-              }
-            } else if (t.state === 'broken') {
-              t.timer -= dt;
-              if (t.timer <= 0) {
-                t.state = 'solid';
-                t.timer = 0;
-              }
+      // Mode 1: 0.9s primed -> 0.4s broken -> solid rebuild; entering broken tile triggers Game Over
+      function updateGroundTilesAndCheckFall(dt) {
+        for (let i = 0; i < groundGrid.tiles.length; i++) {
+          const tile = groundGrid.tiles[i];
+          if (tile.state === "primed") {
+            tile.timer -= dt;
+            if (tile.timer <= 0) {
+              tile.state = "broken";
+              tile.timer = TILE_BROKEN_GAP_S;
+            }
+          } else if (tile.state === "broken") {
+            tile.timer -= dt;
+            if (tile.timer <= 0) {
+              tile.state = "solid";
+              tile.timer = 0;
             }
           }
+        }
 
-          const currentTile = getTileAt(car.x, car.y);
-          if (currentTile) {
-            if (currentTile.state === 'broken') {
-              triggerGameOver('UZILGAN YER');
-              return;
-            }
-            if (currentTile.state === 'solid') {
-              currentTile.state = 'primed';
-              currentTile.timer = 0.9;
-            }
-          }
-        } else if (currentMode === 'rang') {
-          rangTimer -= dt;
-          rangShuffleCooldown -= dt;
+        if (groundGrid.cols <= 0 || groundGrid.rows <= 0) return;
 
-          if (rangShuffleCooldown <= 0) {
-            layoutColorZones(true);
-            rangShuffleCooldown = Math.max(0.65, 1.35 - rangRound * 0.04);
-          }
+        const sampleOffsets = [
+          { dx: 0, dy: 0 },
+          { dx: car.length * 0.24, dy: 0 },
+          { dx: -car.length * 0.24, dy: 0 },
+          { dx: 0, dy: car.width * 0.24 },
+          { dx: 0, dy: -car.width * 0.24 }
+        ];
+        const cosH = Math.cos(car.heading);
+        const sinH = Math.sin(car.heading);
 
-          if (rangTimer <= 0) {
-            if (isCarInsideTargetColor()) {
-              rangRound += 1;
-              rangTimer = Math.max(1.85, 4.6 - rangRound * 0.14);
-              layoutColorZones(true);
-              pickNextTargetColor();
-            } else {
-              triggerGameOver('RANGGA KIRMADI');
-              return;
-            }
-          }
-        } else if (currentMode === 'nuqta') {
-          checkpointTimer -= dt;
-          const dist = Math.hypot(car.x - checkpoint.x, car.y - checkpoint.y);
-          if (dist <= checkpoint.radius + 14) {
-            checkpointCount += 1;
-            playCueTone(880, 0.06);
-            spawnNextCheckpoint();
-          } else if (checkpointTimer <= 0) {
-            triggerGameOver('VAQT TUGADI');
+        const touchedIndices = new Set();
+
+        for (let i = 0; i < sampleOffsets.length; i++) {
+          const off = sampleOffsets[i];
+          const wx = car.x + off.dx * cosH - off.dy * sinH;
+          const wy = car.y + off.dx * sinH + off.dy * cosH;
+
+          const col = Math.max(0, Math.min(groundGrid.cols - 1, Math.floor(wx / groundGrid.tileW)));
+          const row = Math.max(0, Math.min(groundGrid.rows - 1, Math.floor(wy / groundGrid.tileH)));
+          const idx = row * groundGrid.cols + col;
+          const tile = groundGrid.tiles[idx];
+
+          if (!tile) continue;
+
+          if (tile.state === "broken") {
+            triggerGameOver("GAME OVER — Yer bitmasidan oldin bosib tushib ketdingiz.");
             return;
           }
-        } else if (currentMode === 'taqib') {
-          const desiredCount = Math.min(6, 1 + Math.floor(runTime / 11));
-          while (hunters.length < desiredCount) {
-            hunters.push(createHunter(hunters.length));
+
+          touchedIndices.add(idx);
+        }
+
+        touchedIndices.forEach((idx) => {
+          const tile = groundGrid.tiles[idx];
+          if (tile && tile.state === "solid") {
+            tile.state = "primed";
+            tile.timer = TILE_CRUMBLE_DELAY_S;
+          }
+        });
+      }
+
+      // Mode 2: shuffling color zones + bot callout + round timer
+      function updateColorZoneChallenge(dt) {
+        colorChallenge.roundTimeLeft -= dt;
+        colorChallenge.scrambleTimer += dt;
+
+        const interval = Math.max(0.85, colorChallenge.scrambleInterval - (colorChallenge.round - 1) * 0.06);
+        if (colorChallenge.scrambleTimer >= interval) {
+          colorChallenge.scrambleTimer = 0;
+          generateColorZones(viewportWidth, viewportHeight, true);
+        }
+
+        colorChallenge.carFitsTarget = checkCarFitsInsideColor(
+          colorChallenge.targetColor ? colorChallenge.targetColor.id : null
+        );
+
+        if (colorChallenge.roundTimeLeft <= 0) {
+          if (colorChallenge.carFitsTarget) {
+            colorChallenge.round += 1;
+            colorChallenge.roundDuration = Math.max(2.1, 4.35 - (colorChallenge.round - 1) * 0.18);
+            colorChallenge.roundTimeLeft = colorChallenge.roundDuration;
+            colorChallenge.scrambleTimer = 0;
+            generateColorZones(viewportWidth, viewportHeight, false);
+            pickNewTargetColor();
+            colorChallenge.carFitsTarget = checkCarFitsInsideColor(
+              colorChallenge.targetColor ? colorChallenge.targetColor.id : null
+            );
+            syncModeHudUI(true);
+          } else {
+            colorChallenge.roundTimeLeft = 0;
+            syncModeHudUI(true);
+            const targetName = colorChallenge.targetColor ? colorChallenge.targetColor.name : "RANG";
+            triggerGameOver(
+              `GAME OVER — Vaqt tugadi! Moshina ${targetName} rangiga sig'madi.`
+            );
+            return;
+          }
+        }
+
+        colorChallenge.hudSyncAccum -= dt;
+        if (colorChallenge.hudSyncAccum <= 0) {
+          colorChallenge.hudSyncAccum = 0.05;
+          syncModeHudUI(false);
+        }
+      }
+
+      // Mode 3: sequential angled/behind checkpoints with tightening countdown timer
+      function updateCheckpointChallenge(dt) {
+        checkpointMode.timeLeft -= dt;
+
+        const dist = Math.hypot(checkpointMode.targetX - car.x, checkpointMode.targetY - car.y);
+        const reachRadius = checkpointMode.radius + car.width * 0.45;
+
+        if (dist <= reachRadius) {
+          checkpointMode.score += 1;
+          playBotTone(620 + Math.min(280, checkpointMode.score * 18), 0.11, "triangle");
+          spawnNextCheckpoint(true);
+          syncModeHudUI(true);
+          return;
+        }
+
+        if (checkpointMode.timeLeft <= 0) {
+          checkpointMode.timeLeft = 0;
+          syncModeHudUI(true);
+          triggerGameOver(
+            `GAME OVER — Navbatdagi nuqtaga vaqtida yetib kelolmadingiz (${checkpointMode.score} ta).`
+          );
+          return;
+        }
+
+        checkpointMode.hudSyncAccum -= dt;
+        if (checkpointMode.hudSyncAccum <= 0) {
+          checkpointMode.hudSyncAccum = 0.05;
+          syncModeHudUI(false);
+        }
+      }
+
+      // Mode 4: black hunter bots scaling in speed and count over time
+      function updateHunterChaseChallenge(dt) {
+        chaseMode.survivalTime += dt;
+        chaseMode.spawnTimer += dt;
+
+        if (chaseMode.spawnTimer >= 9.0 && chaseMode.hunters.length < 6) {
+          chaseMode.spawnTimer = 0;
+          const nextHunter = createHunterBot(chaseMode.hunters.length);
+          chaseMode.hunters.push(nextHunter);
+          playBotTone(310, 0.14, "square");
+        }
+
+        const carHitRadius = car.width * 0.56;
+
+        for (let i = 0; i < chaseMode.hunters.length; i++) {
+          const h = chaseMode.hunters[i];
+          if (h.jukeCooldown > 0) {
+            h.jukeCooldown = Math.max(0, h.jukeCooldown - dt);
           }
 
-          const speedScale = 1 + Math.min(1.1, runTime * 0.032);
-          for (let i = 0; i < hunters.length; i++) {
-            const h = hunters[i];
-            const dx = car.x - h.x;
-            const dy = car.y - h.y;
-            const dist = Math.hypot(dx, dy) || 1;
-            const spd = h.baseSpeed * speedScale;
-            const desiredVx = (dx / dist) * spd;
-            const desiredVy = (dy / dist) * spd;
+          const leadTime = 0.24;
+          const aimX = car.x + car.vx * leadTime;
+          const aimY = car.y + car.vy * leadTime;
 
-            // Slight lag so drift jukes can outmaneuver hunters
-            const steer = Math.min(1, (3.4 + i * 0.25) * dt);
-            h.vx += (desiredVx - h.vx) * steer;
-            h.vy += (desiredVy - h.vy) * steer;
-            h.x += h.vx * dt;
-            h.y += h.vy * dt;
+          const desiredAngle = Math.atan2(aimY - h.y, aimX - h.x);
+          const angleDiff = normalizeAngle(desiredAngle - h.heading);
 
-            if (Math.hypot(car.x - h.x, car.y - h.y) < h.size * 0.55 + 11
+          const maxTurn = (h.turnRate + Math.min(1.5, chaseMode.survivalTime * 0.03)) * dt;
+          const stepAngle = Math.sign(angleDiff) * Math.min(Math.abs(angleDiff), maxTurn);
+          h.heading = normalizeAngle(h.heading + stepAngle);
+
+          const distToCar = Math.hypot(car.x - h.x, car.y - h.y);
+          if (car.isDrifting && distToCar < 115 && Math.abs(angleDiff) > 1.15 && h.jukeCooldown <= 0) {
+            chaseMode.jukes += 1;
+            h.jukeCooldown = 1.4;
+            playBotTone(740, 0.08, "sine");
+          }
+
+          const targetSpeed = 128 + Math.min(125, chaseMode.survivalTime * 3.2) + i * 9;
+          h.speed += (targetSpeed - h.speed) * Math.min(1, dt * 3.5);
+
+          h.vx = Math.cos(h.heading) * h.speed;
+          h.vy = Math.sin(h.heading) * h.speed;
+
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+
+          const hPad = 24;
+          h.x = Math.min(Math.max(h.x, hPad), Math.max(hPad, viewportWidth - hPad));
+          h.y = Math.min(Math.max(h.y, hPad), Math.max(hPad, viewportHeight - hPad));
+
+          for (let j = i + 1; j < chaseMode.hunters.length; j++) {
+            const other = chaseMode.hunters[j];
+            const dx = other.x - h.x;
+            const dy = other.y - h.y;
+            const d = Math.hypot(dx, dy);
+            const minSep = 34;
+            if (d > 0.001 && d < minSep) {
+              const push = (minSep - d) * 0.5;
+              const nx = dx / d;
+              const ny = dy / d;
+              h.x -= nx * push;
+              h.y -= ny * push;
+              other.x += nx * push;
+              other.y += ny * push;
+            }
+          }
+
+          if (Math.hypot(car.x - h.x, car.y - h.y) < carHitRadius + carHitRadius) {
+            triggerGameOver(
+              `GAME OVER — Qora ovchi bot sizga yetib oldi (${chaseMode.survivalTime.toFixed(1)}s).`
+            );
+            return;
+          }
+        }
+
+        chaseMode.hudSyncAccum -= dt;
+        if (chaseMode.hudSyncAccum <= 0) {
+          chaseMode.hudSyncAccum = 0.06;
+          syncModeHudUI(false);
+        }
+      }
+
+      // Decoupled 2.5D drift physics with snap-flick turning
+      function updateDriftPhysics(dt) {
+        const clampedDt = Math.min(dt, 0.04);
+
+        if (isModePickerOpen) {
+          return;
+        }
+
+        if (isGameOver) {
+          fallProgress = Math.min(1, fallProgress + clampedDt * 2.6);
+          return;
+        }
+
+        runElapsedS += clampedDt;
+
+        const vec = getControlVector();
+        const mag = Math.min(1, Math.hypot(vec.x, vec.y));
+        const deadzone = 0.07;
+        const active = mag > deadzone ? (mag - deadzone) / (1 - deadzone) : 0;
+
+        const fwdX = Math.cos(car.heading);
+        const fwdY = Math.sin(car.heading);
+        const rightX = -fwdY;
+        const rightY = fwdX;
+
+        let forwardSpeed = car.vx * fwdX + car.vy * fwdY;
+        let lateralSpeed = car.vx * rightX + car.vy * rightY;
+
+        let sharpTurnActive = false;
+
+        if (active > 0.001) {
+          const desiredHeading = Math.atan2(vec.y, vec.x);
+          const angleError = normalizeAngle(desiredHeading - car.heading);
+
+          const isSnapping = joystick.snapBoostTimer > 0;
+          const speedAuthority = Math.min(1.32, 0.68 + Math.abs(forwardSpeed) / 330);
+          const turnRate = (isSnapping ? 14.2 : 8.5) * speedAuthority * active;
+
+          const desiredSteer = Math.max(-1, Math.min(1, angleError * 1.65)) * active;
+          car.steerAngle += (desiredSteer - car.steerAngle) * Math.min(1, clampedDt * 30);
+
+          let turnStep = Math.sign(angleError) * Math.min(Math.abs(angleError), turnRate * clampedDt);
+          if (isSnapping && Math.abs(angleError) > 0.12) {
+            const snapKick = angleError * Math.min(1, clampedDt * 14);
+            if (Math.abs(snapKick) > Math.abs(turnStep)) {
+              turnStep = snapKick;
+            }
+          }
+
+          car.heading = normalizeAngle(car.heading + turnStep);
+          car.angularVel = turnStep / Math.max(0.004, clampedDt);
+
+          sharpTurnActive =
+            active > 0.28 &&
+            (Math.abs(angleError) > 0.32 ||
+              Math.abs(car.angularVel) > 2.2 ||
+              isSnapping);
+
+          const alignment = Math.cos(angleError);
+          const driveAccel = (520 + Math.max(0, alignment) * 380) * active;
+          forwardSpeed += driveAccel * clampedDt;
+
+          const currentSpeed = Math.hypot(forwardSpeed, lateralSpeed);
+          if (sharpTurnActive && currentSpeed > 65) {
+            const slipKick = (isSnapping ? 280 : 155) * active;
+            lateralSpeed -=
+              Math.sign(angleError || joystick.snapDirectionSign || 1) * slipKick * clampedDt * 4.5;
+          }
+        } else {
+          car.steerAngle += (0 - car.steerAngle) * Math.min(1, clampedDt * 20);
+          car.angularVel *= Math.pow(0.03, clampedDt);
+          forwardSpeed *= Math.pow(0.45, clampedDt);
+        }
+
+        forwardSpeed = Math.max(-190, Math.min(570, forwardSpeed));
+
+        const totalSpeed = Math.hypot(forwardSpeed, lateralSpeed);
+        const travelAngle = totalSpeed > 12 ? Math.atan2(car.vy, car.vx) : car.heading;
+        const slipAngle = totalSpeed > 20 ? Math.abs(normalizeAngle(car.heading - travelAngle)) : 0;
+
+        const lateralRetention = sharpTurnActive ? 0.36 : 0.04;
+        lateralSpeed *= Math.pow(lateralRetention, clampedDt);
+
+        const nextFwdX = Math.cos(car.heading);
+        const nextFwdY = Math.sin(car.heading);
+        const nextRightX = -nextFwdY;
+        const nextRightY = nextFwdX;
+
+        car.vx = nextFwdX * forwardSpeed + nextRightX * lateralSpeed;
+        car.vy = nextFwdY * forwardSpeed + nextRightY * lateralSpeed;
+
+        car.x += car.vx * clampedDt;
+        car.y += car.vy * clampedDt;
+
+        const margin = 36;
+        if (car.x < margin) {
+          car.x = margin;
+          if (car.vx < 0) {
+            car.vx = -car.vx * 0.42;
+            car.vy *= 0.85;
+          }
+        } else if (car.x > viewportWidth - margin) {
+          car.x = Math.max(margin, viewportWidth - margin);
+          if (car.vx > 0) {
+            car.vx = -car.vx * 0.42;
+            car.vy *= 0.85;
+          }
+        }
+
+        if (car.y < margin) {
+          car.y = margin;
+          if (car.vy < 0) {
+            car.vy = -car.vy * 0.42;
+            car.vx *= 0.85;
+          }
+        } else if (car.y > viewportHeight - margin) {
+          car.y = Math.max(margin, viewportHeight - margin);
+          if (car.vy > 0) {
+            car.vy = -car.vy * 0.42;
+            car.vx *= 0.85;
+          }
+        }
+
+        car.driftSlip = Math.min(
+          1,
+          slipAngle * 1.85 + (joystick.snapBoostTimer > 0 ? 0.36 : 0)
+        );
+        car.isDrifting =
+          totalSpeed > 55 &&
+          (car.driftSlip > 0.32 || (sharpTurnActive && totalSpeed > 120));
+
+        const targetRoll = Math.max(
+          -1,
+          Math.min(1, -lateralSpeed / 170 - car.steerAngle * 0.35)
+        );
+        car.rollAngle += (targetRoll - car.rollAngle) * Math.min(1, clampedDt * 18);
+
+        const targetPitch = Math.max(
+          -1,
+          Math.min(1, (forwardSpeed - 220) / 520)
+        );
+        car.pitchAngle += (targetPitch - car.pitchAngle) * Math.min(1, clampedDt * 14);
+
+        car.visualSteerAngle +=
+          (car.steerAngle * 0.65 - car.visualSteerAngle) * Math.min(1, clampedDt * 32);
+
+        recordTireSkidMarks();
+
+        if (currentMode === "tiles") {
+          updateGroundTilesAndCheckFall(clampedDt);
+        } else if (currentMode === "colors") {
+          updateColorZoneChallenge(clampedDt);
+        } else if (currentMode === "checkpoint") {
+          updateCheckpointChallenge(clampedDt);
+        } else if (currentMode === "chase") {
+          updateHunterChaseChallenge(clampedDt);
+        }
+      }
+
+      function renderGroundTiles(ctx) {
+        if (!ctx || groundGrid.cols <= 0 || groundGrid.rows <= 0) return;
+
+        const tw = groundGrid.tileW;
+        const th = groundGrid.tileH;
+
+        ctx.save();
+        for (let i = 0; i < groundGrid.tiles.length; i++) {
+          const tile = groundGrid.tiles[i];
+          const x = tile.col * tw;
+          const y = tile.row * th;
+
+          if (tile.state === "solid") {
+            ctx.strokeStyle = "rgba(0, 0, 0, 0.11)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, y + 0.5, Math.max(0, tw - 1), Math.max(0, th - 1));
+          } else if (tile.state === "primed") {
+            const ratio = Math.max(0, Math.min(1, tile.timer / TILE_CRUMBLE_DELAY_S));
+            const pulse = 0.5 + 0.5 * Math.sin((1 - ratio) * Math.PI * 10);
+            const shade = Math.round(215 - (1 - ratio) * 145 - pulse * 22);
+            const clampedShade = Math.max(30, Math.min(235, shade));
+
+            ctx.fillStyle = `rgb(${clampedShade}, ${clampedShade}, ${clampedShade})`;
+            ctx.fillRect(x + 1, y + 1, Math.max(0, tw - 2), Math.max(0, th - 2));
+
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x + 1.5, y + 1.5, Math.max(0, tw - 3), Math.max(0, th - 3));
+
+            const barW = Math.max(0, (tw - 8) * ratio);
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(x + 4, y + th - 7, barW, 3);
+          } else if (tile.state === "broken") {
+            const rebuildRatio = 1 - Math.max(0, Math.min(1, tile.timer / TILE_BROKEN_GAP_S));
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(x, y, tw, th);
+
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(x + 2, y + 2, Math.max(0, tw - 4), Math.max(0, th - 4));
+            ctx.setLineDash([]);
+
+            ctx.strokeStyle = "rgba(0, 0, 0, 0.45)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(x + 5, y + 5);
+            ctx.lineTo(x + tw - 5, y + th - 5);
+            ctx.moveTo(x + tw - 5, y + 5);
+            ctx.lineTo(x + 5, y + th - 5);
+            ctx.stroke();
+
+            if (rebuildRatio > 0.05) {
+              ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+              ctx.fillRect(x + 2, y + th - 5, Math.max(0, (tw - 4) * rebuildRatio), 3);
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function renderColorZones(ctx) {
+        if (!ctx || !colorChallenge.zones || colorChallenge.zones.length === 0) return;
+
+        ctx.save();
+        for (let i = 0; i < colorChallenge.zones.length; i++) {
+          const zone = colorChallenge.zones[i];
+          const isTarget = colorChallenge.targetColor && zone.id === colorChallenge.targetColor.id;
+          const r = 16;
+
+          ctx.fillStyle = zone.fill;
+          ctx.beginPath();
+          ctx.roundRect(zone.x, zone.y, zone.w, zone.h, r);
+          ctx.fill();
+
+          if (isTarget) {
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.roundRect(
+              zone.x + 2.5,
+              zone.y + 2.5,
+              Math.max(0, zone.w - 5),
+              Math.max(0, zone.h - 5),
+              r
+            );
+            ctx.stroke();
+
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = "#000000";
+            ctx.beginPath();
+            ctx.roundRect(zone.x, zone.y, zone.w, zone.h, r);
+            ctx.stroke();
+          } else {
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+            ctx.beginPath();
+            ctx.roundRect(zone.x, zone.y, zone.w, zone.h, r);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      function renderCheckpointTarget(ctx) {
+        if (!ctx) return;
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.lineWidth = 1;
+        const step = 64;
+        for (let gx = step; gx < viewportWidth; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, viewportHeight);
+          ctx.stroke();
+        }
+        for (let gy = step; gy < viewportHeight; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(viewportWidth, gy);
+          ctx.stroke();
+        }
+
+        const tx = checkpointMode.targetX;
+        const ty = checkpointMode.targetY;
+        const r = checkpointMode.radius;
+        const pulse = 0.5 + 0.5 * Math.sin(runElapsedS * 7);
+
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.arc(tx, ty, r + pulse * 5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.beginPath();
+        ctx.arc(tx, ty, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(tx, ty, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const angleToTarget = Math.atan2(ty - car.y, tx - car.x);
+        const indicatorDist = 56;
+        const ix = car.x + Math.cos(angleToTarget) * indicatorDist;
+        const iy = car.y + Math.sin(angleToTarget) * indicatorDist;
+
+        ctx.save();
+        ctx.translate(ix, iy);
+        ctx.rotate(angleToTarget);
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.moveTo(9, 0);
+        ctx.lineTo(-5, -5.5);
+        ctx.lineTo(-5, 5.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function renderHunterBots(ctx) {
+        if (!ctx) return;
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+        ctx.lineWidth = 1;
+        const step = 64;
+        for (let gx = step; gx < viewportWidth; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, viewportHeight);
+          ctx.stroke();
+        }
+        for (let gy = step; gy < viewportHeight; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(viewportWidth, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        for (let i = 0; i < chaseMode.hunters.length; i++) {
+          const h = chaseMode.hunters[i];
+          const half = h.size * 0.5;
+
+          ctx.save();
+          ctx.translate(h.x, h.y);
+
+          ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+          ctx.beginPath();
+          ctx.roundRect(-half + 3, -half + 6, h.size, h.size, 7);
+          ctx.fill();
+
+          ctx.rotate(h.heading);
+
+          ctx.fillStyle = "#000000";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-half, -half, h.size, h.size, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(half - 4, 0);
+          ctx.lineTo(half - 12, -6);
+          ctx.lineTo(half - 12, 6);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      function drawWheel25D(ctx, wx, wy, angle, width, length, isFront) {
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.rotate(angle);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+        ctx.beginPath();
+        ctx.roundRect(-length * 0.5 + 2, -width * 0.5 + 3, length, width, 3);
+        ctx.fill();
+
+        ctx.fillStyle = "#0a0a0a";
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-length * 0.5, -width * 0.5, length, width, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#525252";
+        ctx.fillRect(-length * 0.22, -width * 0.5 + 1.5, length * 0.44, 2);
+
+        if (isFront) {
+          ctx.fillStyle = "#d4d4d4";
+          ctx.fillRect(-2, -1.5, 4, 3);
+        }
+
+        ctx.restore();
+      }
+
+      function render25DCar(ctx) {
+        if (!ctx) return;
+
+        const L = car.length;
+        const W = car.width;
+        const halfL = L * 0.5;
+        const halfW = W * 0.5;
+        const depth = car.extrusionDepth;
+
+        const fallScale = isGameOver ? Math.max(0.15, 1 - fallProgress * 0.85) : 1;
+        const fallDropY = isGameOver ? fallProgress * 46 : 0;
+        const fallAlpha = isGameOver ? Math.max(0, 1 - fallProgress * 0.9) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = fallAlpha;
+        ctx.translate(car.x, car.y + fallDropY);
+        ctx.scale(fallScale, fallScale);
+
+        const shadowShiftX = 5 - car.rollAngle * 4;
+        const shadowShiftY = 9 - car.pitchAngle * 2.5;
+        ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+        ctx.beginPath();
+        ctx.roundRect(-halfL + shadowShiftX, -halfW + shadowShiftY, L, W, 11);
+        ctx.fill();
+
+        ctx.rotate(car.heading);
+
+        const rearWheelX = -L * 0.31;
+        const frontWheelX = L * 0.31;
+        const wheelY = W * 0.48;
+        const wheelL = 16;
+        const wheelW = 7.5;
+
+        drawWheel25D(ctx, rearWheelX, -wheelY, 0, wheelW, wheelL, false);
+        drawWheel25D(ctx, rearWheelX, wheelY, 0, wheelW, wheelL, false);
+        drawWheel25D(ctx, frontWheelX, -wheelY, car.visualSteerAngle, wheelW, wheelL, true);
+        drawWheel25D(ctx, frontWheelX, wheelY, car.visualSteerAngle, wheelW, wheelL, true);
+
+        const bodyLiftY = -depth * 0.45 + car.rollAngle * 2.2;
+        const bodyShiftX = -car.pitchAngle * 1.8;
+
+        ctx.save();
+        ctx.translate(bodyShiftX, bodyLiftY);
+
+        const sideWallOffset = depth * 0.55;
+        ctx.fillStyle = "#262626";
+        ctx.beginPath();
+        ctx.roundRect(-halfL, -halfW + sideWallOffset, L, W, 10);
+        ctx.fill();
+
+        const bodyGrad = ctx.createLinearGradient(0, -halfW, 0, halfW);
+        bodyGrad.addColorStop(0, "#ffffff");
+        bodyGrad.addColorStop(0.28, "#f3f4f6");
+        bodyGrad.addColorStop(0.72, "#d1d5db");
+        bodyGrad.addColorStop(1, "#6b7280");
+
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(-halfL, -halfW, L, W, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-halfL + 10, -halfW + 3);
+        ctx.lineTo(halfL - 10, -halfW + 3);
+        ctx.stroke();
+
+        const cabinShiftY = car.rollAngle * 2.6;
+        const cabinShiftX = -car.pitchAngle * 2.2;
+        ctx.save();
+        ctx.translate(cabinShiftX, cabinShiftY);
+
+        ctx.fillStyle = "#171717";
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-halfL * 0.48, -halfW * 0.68, L * 0.54, W * 0.68, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        const glassGrad = ctx.createLinearGradient(0, -halfW * 0.55, 0, halfW * 0.55);
+        glassGrad.addColorStop(0, "#e5e7eb");
+        glassGrad.addColorStop(0.5, "#9ca3af");
+        glassGrad.addColorStop(1, "#374151");
+
+        ctx.fillStyle = glassGrad;
+        ctx.beginPath();
+        ctx.roundRect(-halfL * 0.14, -halfW * 0.54, L * 0.24, W * 0.54, 3.5);
+        ctx.fill();
+
+        ctx.fillStyle = "#f9fafb";
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(-halfL * 0.4, -halfW * 0.46, L * 0.2, W * 0.46, 2.5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.roundRect(halfL - 4.5, -halfW + 5, 3.5, 7, 1.5);
+        ctx.roundRect(halfL - 4.5, halfW - 12, 3.5, 7, 1.5);
+        ctx.fill();
+
+        ctx.fillStyle = "#111111";
+        ctx.beginPath();
+        ctx.roundRect(-halfL + 1, -halfW + 5, 3, 7, 1.2);
+        ctx.roundRect(-halfL + 1, halfW - 12, 3, 7, 1.2);
+        ctx.fill();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function renderDriftScene() {
+        if (!driftCanvas || !driftCtx) return;
+
+        driftCtx.clearRect(0, 0, viewportWidth, viewportHeight);
+        driftCtx.fillStyle = "#ffffff";
+        driftCtx.fillRect(0, 0, viewportWidth, viewportHeight);
+
+        if (currentMode === "tiles") {
+          renderGroundTiles(driftCtx);
+        } else if (currentMode === "colors") {
+          renderColorZones(driftCtx);
+        } else if (currentMode === "checkpoint") {
+          renderCheckpointTarget(driftCtx);
+        } else if (currentMode === "chase") {
+          renderHunterBots(driftCtx);
+        }
+
+        if (skidCanvas.width > 0 && skidCanvas.height > 0) {
+          driftCtx.drawImage(skidCanvas, 0, 0, viewportWidth, viewportHeight);
+        }
+
+        render25DCar(driftCtx);
+      }
+
+      function stepDriftLoop(now) {
+        if (!hasTransitionedToGame) return;
+
+        if (lastFrameTime === null) {
+          lastFrameTime = now;
+        }
+        const dt = Math.max(0.001, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        updateDriftPhysics(dt);
+        renderDriftScene();
+
+        driftLoopId = requestAnimationFrame(stepDriftLoop);
+      }
+
+      function resizeCanvasAndSkids() {
+        if (!driftCanvas || !driftCtx) return;
+
+        const prevW = viewportWidth || 1;
+        const prevH = viewportHeight || 1;
+
+        syncTelegramViewport();
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const tempSkid = document.createElement("canvas");
+        tempSkid.width = skidCanvas.width;
+        tempSkid.height = skidCanvas.height;
+        const tempCtx = tempSkid.getContext("2d");
+        if (tempCtx && skidCanvas.width > 0 && skidCanvas.height > 0) {
+          tempCtx.drawImage(skidCanvas, 0, 0);
+        }
+
+        driftCanvas.width = Math.max(1, Math.floor(viewportWidth * dpr));
+        driftCanvas.height = Math.max(1, Math.floor(viewportHeight * dpr));
+        driftCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        skidCanvas.width = Math.max(1, Math.floor(viewportWidth * dpr));
+        skidCanvas.height = Math.max(1, Math.floor(viewportHeight * dpr));
+        if (skidCtx) {
+          skidCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (tempSkid.width > 0 && tempSkid.height > 0) {
+            skidCtx.drawImage(tempSkid, 0, 0, viewportWidth, viewportHeight);
+          }
+        }
+
+        buildGroundTiles(viewportWidth, viewportHeight, car.hasSpawned);
+        if (colorChallenge.zones.length > 0) {
+          generateColorZones(viewportWidth, viewportHeight, true);
+        }
+
+        if (!car.hasSpawned) {
+          car.x = viewportWidth * 0.5;
+          car.y = Math.max(150, viewportHeight * 0.58);
+          car.hasSpawned = true;
+        } else {
+          const scaleX = viewportWidth / prevW;
+          const scaleY = viewportHeight / prevH;
+          car.x = Math.min(Math.max(car.x * scaleX, 36), Math.max(36, viewportWidth - 36));
+          car.y = Math.min(Math.max(car.y * scaleY, 36), Math.max(36, viewportHeight - 36));
+          checkpointMode.targetX = Math.min(
+            Math.max(checkpointMode.targetX * scaleX, 52),
+            Math.max(52, viewportWidth - 52)
+          );
+          checkpointMode.targetY = Math.min(
+            Math.max(checkpointMode.targetY * scaleY, 66),
+            Math.max(66, viewportHeight - 48)
+          );
+        }
+      }
+
+      // Keyboard fallback: WASD + Arrow keys only (no Spacebar brake)
+      window.addEventListener("keydown", (event) => {
+        if (isGameOver) return;
+
+        const codes = [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "KeyW",
+          "KeyA",
+          "KeyS",
+          "KeyD"
+        ];
+        if (codes.indexOf(event.code) !== -1) {
+          pressedKeys.add(event.code);
+          if (gameStage && gameStage.classList.contains("is-active")) {
+            event.preventDefault();
+          }
+        }
+      });
+
+      window.addEventListener("keyup", (event) => {
+        pressedKeys.delete(event.code);
+      });
+
+      window.addEventListener("blur", () => {
+        pressedKeys.clear();
+      });
+
+      function handleViewportResize() {
+        syncTelegramViewport();
+        const maxR = getMaxKnobRadius();
+        const dist = Math.hypot(joystick.targetX, joystick.targetY);
+        if (dist > maxR && dist > 0.0001) {
+          joystick.targetX = (joystick.targetX / dist) * maxR;
+          joystick.targetY = (joystick.targetY / dist) * maxR;
+        }
+        if (gameStage && gameStage.classList.contains("is-active")) {
+          resizeCanvasAndSkids();
+          renderDriftScene();
+        }
+      }
+
+      window.addEventListener("resize", handleViewportResize);
+      window.addEventListener("orientationchange", () => {
+        setTimeout(handleViewportResize, 120);
+      });
+
+      if (tgApp && typeof tgApp.onEvent === "function") {
+        tgApp.onEvent("viewportChanged", handleViewportResize);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        syncTelegramViewport();
+        requestAnimationFrame(() => {
+          runSplashGravityDropOnce();
+          requestAnimationFrame(stepLoadingProgress);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+```
