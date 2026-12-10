@@ -1,3422 +1,1166 @@
-```html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DAREN.UZ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DRIFT.UZ — 2.5D Drift Game</title>
   <style>
     :root {
-      --bg-app: #050505;
-      --bg-card: #0e0e0e;
-      --bg-card-alt: #131413;
-      --bg-elevated: #151515;
-      --accent: #19e66b;
-      --accent-hover: #22f576;
-      --accent-soft: rgba(25, 230, 107, 0.14);
-      --accent-border: rgba(25, 230, 107, 0.28);
-      --text-main: #ffffff;
-      --text-muted: #8a948e;
-      --text-dim: #5d6660;
-      --border-subtle: rgba(255, 255, 255, 0.07);
-      --danger: #ff4558;
-      --danger-soft: rgba(255, 69, 88, 0.14);
-      --warn: #ffbe2e;
-      --warn-soft: rgba(255, 190, 46, 0.14);
+      --bg: #ffffff;
+      --fg: #000000;
+      --muted: #666666;
+      --border: #000000;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      min-height: 100%;
-      background-color: var(--bg-app);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
-      line-height: 1.45;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      touch-action: none;
     }
 
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Splash Screen */
-    #splashScreen {
+    /* Splash & 11s Loader */
+    #splash-screen {
       position: fixed;
       inset: 0;
-      z-index: 95;
-      background-color: var(--bg-app);
+      z-index: 100;
+      background: #ffffff;
+      color: #000000;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 24px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      justify-content: space-between;
+      padding: calc(18px + var(--safe-top)) calc(22px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(22px + var(--safe-left));
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    #splashScreen.hidden {
+    #splash-screen.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .splash-mark {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(25, 230, 107, 0.22), rgba(14, 14, 14, 0.96));
-      border: 1px solid var(--accent-border);
+    .splash-top-spacer {
+      height: 8px;
+      flex: 0 0 auto;
+    }
+
+    .splash-title-wrap {
+      width: 100%;
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 36px rgba(25, 230, 107, 0.18);
-    }
-
-    .splash-wordmark {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: var(--text-main);
-    }
-
-    .splash-wordmark span {
-      color: var(--accent);
-    }
-
-    .splash-bar {
-      width: 148px;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
-    .splash-bar-fill {
-      width: 45%;
-      height: 100%;
-      border-radius: 999px;
-      background: var(--accent);
-      animation: splashSlide 1.1s ease-in-out infinite;
-    }
-
-    @keyframes splashSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(300%); }
-    }
-
-    /* Verification Screen */
-    #verifyScreen {
-      display: none;
-      min-height: 100vh;
-      padding: 36px 20px 28px;
-      background-color: var(--bg-app);
-      align-items: center;
-      justify-content: center;
-    }
-
-    #verifyScreen.active {
-      display: flex;
-    }
-
-    .verify-box {
-      width: 100%;
-      max-width: 420px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 22px 18px;
-    }
-
-    .verify-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    #splash-title {
+      display: inline-block;
+      font-weight: 950;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .phone-input-shell {
-      display: flex;
-      align-items: center;
-      background-color: var(--bg-app);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 13px 14px;
-      gap: 10px;
-    }
-
-    .phone-input-shell:focus-within {
-      border-color: var(--accent);
-    }
-
-    .phone-prefix {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding-right: 10px;
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
-      user-select: none;
-    }
-
-    .phone-input {
-      flex: 1;
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-main);
-      letter-spacing: 0.04em;
-    }
-
-    .verify-hint {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .verify-error {
-      margin-top: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--danger);
-      min-height: 18px;
-    }
-
-    .verify-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background-color: var(--accent);
-      color: #041209;
-      font-size: 15px;
-      font-weight: 800;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .verify-btn:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .verify-btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    /* Temporary 3000ms Status Banner */
-    #statusBanner {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translate(-50%, -140%);
-      z-index: 120;
-      width: calc(100% - 32px);
-      max-width: 400px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background-color: #0e1f15;
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    #statusBanner.visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* Main App Shell */
-    #appShell {
-      display: none;
-      min-height: 100vh;
-      padding-bottom: 92px;
-      background-color: var(--bg-app);
-    }
-
-    #appShell.active {
-      display: block;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 16px 16px 24px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .brand-title {
-      font-size: 19px;
-      font-weight: 900;
       letter-spacing: 0.08em;
-    }
-
-    .brand-title span {
-      color: var(--accent);
-    }
-
-    .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      max-width: 210px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1;
+      color: #000000;
       white-space: nowrap;
+      transform: translateY(-220px);
+      opacity: 0;
+      animation: gravityDrop 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      flex-shrink: 0;
+    @keyframes gravityDrop {
+      0% {
+        transform: translateY(-220px) scaleY(1.08);
+        opacity: 0;
+      }
+      72% {
+        transform: translateY(8px) scaleY(0.92);
+        opacity: 1;
+      }
+      88% {
+        transform: translateY(-4px) scaleY(1.02);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0px) scaleY(1);
+        opacity: 1;
+      }
     }
 
-    /* Tab Panels */
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Cards & Surfaces */
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .card-alt {
-      background-color: var(--bg-card-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    /* Balance Card */
-    .balance-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .balance-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .balance-amount {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-
-    .balance-unit {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .wallet-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      padding: 13px 16px;
-      border-radius: 13px;
-      background-color: var(--accent);
-      color: #041209;
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .btn-secondary {
-      padding: 13px 16px;
-      border-radius: 13px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.22);
-      background-color: #202321;
-    }
-
-    .btn-danger-soft {
-      padding: 11px 14px;
-      border-radius: 12px;
-      background-color: var(--danger-soft);
-      border: 1px solid rgba(255, 69, 88, 0.35);
-      color: #ff8a95;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* Top-up & Withdraw Panels */
-    .drawer-box {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .drawer-box.open {
-      display: block;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 10px 0 12px;
-    }
-
-    .preset-chip {
-      padding: 8px 4px;
-      border-radius: 10px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-align: center;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .preset-chip.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .calc-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .calc-summary strong {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .card-receipt-box {
-      display: none;
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--accent-border);
-    }
-
-    .card-receipt-box.open {
-      display: block;
-    }
-
-    .card-pan {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .card-holder {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .card-amount-line {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .exact-rule-note {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background-color: var(--warn-soft);
-      border: 1px solid rgba(255, 190, 46, 0.35);
-      color: #ffd778;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .fake-payment-alert {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background-color: var(--danger-soft);
-      border: 1px solid rgba(255, 69, 88, 0.45);
-      color: #ff9ba5;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .fake-payment-alert.open {
-      display: block;
-    }
-
-    .withdraw-box {
-      display: none;
-      margin-top: 14px;
-      padding: 15px;
-      border-radius: 14px;
-      background-color: var(--bg-app);
-      border: 1px solid rgba(255, 69, 88, 0.35);
-    }
-
-    .withdraw-box.open {
-      display: block;
-    }
-
-    .withdraw-text {
-      white-space: pre-line;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffd2d6;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .support-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background-color: var(--accent);
-      color: #041209;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    /* Section Headers */
-    .section-heading {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    /* 4 Core Games Grid (CRASH, MINALAR, UPGRADER, DO'KON) */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .game-art-card {
-      position: relative;
-      border-radius: 22px;
-      padding: 18px 14px 16px;
-      min-height: 184px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .game-art-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    .game-art-card:active {
-      transform: scale(0.985);
-    }
-
-    .game-art-card.card-crash {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(255, 82, 92, 0.28), transparent 62%),
-        linear-gradient(170deg, #3b151a 0%, #190d10 62%, #0c0809 100%);
-    }
-
-    .game-art-card.card-mines {
-      background:
-        radial-gradient(circle at 50% 26%, rgba(255, 128, 36, 0.3), transparent 62%),
-        linear-gradient(170deg, #3e1d0d 0%, #1b100a 62%, #0d0907 100%);
-    }
-
-    .game-art-card.card-upgrader {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(25, 230, 107, 0.26), transparent 62%),
-        linear-gradient(170deg, #113521 0%, #0a1b12 62%, #060e0a 100%);
-    }
-
-    .game-art-card.card-shop {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(255, 148, 36, 0.28), transparent 62%),
-        linear-gradient(170deg, #38220f 0%, #191109 62%, #0c0906 100%);
-    }
-
-    .game-illustration {
-      width: 96px;
-      height: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
-    }
-
-    .game-card-label {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-main);
-      margin-top: 6px;
-      line-height: 1.25;
-      z-index: 2;
-    }
-
-    /* Active Game Stage */
-    .stage-panel {
-      display: none;
-    }
-
-    .stage-panel.open {
-      display: block;
-    }
-
-    .stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 11px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .back-btn:hover {
-      color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .input-field {
+    .loader-bottom {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background-color: var(--bg-app);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      outline: none;
-    }
-
-    .input-field:focus {
-      border-color: var(--accent);
-    }
-
-    .gate-banner {
-      padding: 11px 13px;
-      border-radius: 12px;
-      background-color: var(--danger-soft);
-      border: 1px solid rgba(255, 69, 88, 0.35);
-      color: #ff9ba5;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-
-    .status-note {
-      padding: 11px 13px;
-      border-radius: 12px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-
-    /* CRASH Stage */
-    .crash-history-strip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-
-    .crash-hist-pill {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--accent);
-    }
-
-    .crash-hist-pill.low {
-      color: #ff9ba5;
-      border-color: rgba(255, 69, 88, 0.35);
-      background-color: var(--danger-soft);
-    }
-
-    .crash-screen {
-      position: relative;
-      height: 220px;
-      border-radius: 16px;
-      background: radial-gradient(circle at 35% 75%, rgba(25, 230, 107, 0.09), rgba(5, 5, 5, 0.98) 72%);
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
-      margin-bottom: 12px;
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      gap: 8px;
     }
 
-    .crash-canvas {
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      font-size: clamp(13px, 2.2vw, 18px);
+    }
+
+    .loader-track {
+      width: 100%;
+      height: clamp(14px, 2.6vh, 24px);
+      border: 3px solid #000000;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #loader-fill {
+      width: 1%;
+      height: 100%;
+      background: #000000;
+      transition: width 0.06s linear;
+    }
+
+    /* Game Canvas */
+    #game-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-    }
-
-    .crash-mult-readout {
-      position: relative;
-      z-index: 2;
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
-    }
-
-    .crash-mult-readout.crashed {
-      color: var(--danger);
-    }
-
-    .crash-phase-sub {
-      position: relative;
-      z-index: 2;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-top: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(10, 10, 10, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .quick-stake-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .quick-stake-btn {
-      padding: 7px 6px;
-      border-radius: 9px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .quick-stake-btn:hover {
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .live-bets-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 195px;
-      overflow-y: auto;
-      margin-top: 10px;
-    }
-
-    .live-bet-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-    }
-
-    /* MINALAR Grid */
-    .mines-stats-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .mines-stat-pill {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background-color: var(--bg-app);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-    }
-
-    .mines-stat-pill strong {
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .mines-board {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 14px 0 4px;
-    }
-
-    .mine-tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      background: linear-gradient(160deg, #1d201f, #131514);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .mine-tile:hover:not(:disabled) {
-      border-color: var(--accent);
-      transform: scale(1.03);
-    }
-
-    .mine-tile.safe {
-      background: radial-gradient(circle, rgba(25, 230, 107, 0.25), rgba(25, 230, 107, 0.1));
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .mine-tile.boom {
-      background: radial-gradient(circle, rgba(255, 69, 88, 0.28), rgba(255, 69, 88, 0.12));
-      border-color: var(--danger);
-      color: #ff8a95;
-    }
-
-    /* UPGRADER Ring */
-    .upgrader-ring-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 0;
-    }
-
-    .upgrader-wheel {
-      position: relative;
-      width: 156px;
-      height: 156px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: conic-gradient(var(--accent) 0deg 140deg, rgba(255, 255, 255, 0.08) 140deg 360deg);
-      transition: transform 1.7s cubic-bezier(0.18, 0.89, 0.24, 1);
-    }
-
-    .upgrader-wheel-inner {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      background-color: var(--bg-card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .upgrader-pointer {
-      width: 0;
-      height: 0;
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-top: 14px solid var(--accent);
-      margin-bottom: 6px;
-    }
-
-    /* Shop Grid (All 30 CS2 items clearly visible) */
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .shop-item-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .skin-thumb-box {
-      width: 100%;
-      height: 86px;
-      border-radius: 11px;
-      background-color: var(--bg-app);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 6px;
-    }
-
-    .skin-thumb-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .skin-thumb-box svg {
-      width: 100%;
-      height: 100%;
-      max-width: 112px;
-      max-height: 78px;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+      background: #ffffff;
     }
 
-    .skin-cat-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .skin-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .skin-price-line {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
+    /* Top-edge compact bar */
+    #top-bar {
+      position: fixed;
+      top: calc(6px + var(--safe-top));
+      left: calc(128px + var(--safe-left));
+      right: calc(8px + var(--safe-right));
+      z-index: 25;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 62%;
+    }
+
+    .mode-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 4px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mode-btn.active {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .mode-btn svg {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+    }
+
+    .hud-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+
+    .hud-chip {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 4px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.1;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    /* Inventory List */
-    .inventory-empty-top {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-muted);
-      padding: 18px 4px;
+    .hud-chip.callout {
+      background: #000000;
+      color: #ffffff;
     }
 
-    .inv-block {
-      margin-bottom: 14px;
+    .color-dot {
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid #ffffff;
+      display: inline-block;
+      flex: 0 0 auto;
     }
 
-    .inv-skin-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .inv-skin-thumb {
-      width: 72px;
-      height: 58px;
-      border-radius: 10px;
-      background-color: var(--bg-app);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-
-    .inv-skin-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .inv-skin-thumb svg {
-      width: 100%;
-      height: 100%;
-      max-width: 64px;
-      max-height: 50px;
-      display: block;
-    }
-
-    .inv-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* Profile Card */
-    .profile-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .profile-avatar {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background-color: var(--bg-elevated);
-      border: 1.5px solid var(--accent-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .profile-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .profile-avatar img.ready {
-      display: block;
-    }
-
-    .profile-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .profile-handle {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-
-    /* Bottom Navigation Bar (4 Horizontal Tabs) */
-    .bottom-nav {
+    /* Top-left 112px / 42px manual joystick */
+    #joystick-zone {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 80;
-      background-color: rgba(10, 10, 10, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      top: calc(10px + var(--safe-top));
+      left: calc(10px + var(--safe-left));
+      width: 112px;
+      height: 112px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
     }
 
-    .bottom-nav-inner {
-      max-width: 560px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-
-    .nav-tab {
+    #joystick-base {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2.5px solid #000000;
+      background: rgba(255, 255, 255, 0.88);
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #joystick-knob {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #000000;
+      border: 2px solid #ffffff;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.11s cubic-bezier(0.2, 1.35, 0.35, 1);
+      will-change: transform;
+    }
+
+    #joystick-knob.dragging {
+      transition: none;
+    }
+
+    /* Game Over Overlay */
+    #gameover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #gameover-overlay.visible {
+      display: flex;
+    }
+
+    .gameover-box {
+      background: #ffffff;
+      border: 3px solid #000000;
+      padding: 22px 26px;
+      min-width: 240px;
+      max-width: 90vw;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 4px 10px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      transition: color 0.15s ease, background-color 0.15s ease;
+      gap: 14px;
+      text-align: center;
     }
 
-    .nav-tab.active {
-      color: var(--accent);
-      background-color: var(--accent-soft);
+    .gameover-title {
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
     }
 
-    .nav-tab.active::after {
-      content: "";
-      position: absolute;
-      bottom: 2px;
-      width: 22px;
-      height: 3px;
-      border-radius: 999px;
-      background-color: var(--accent);
+    .gameover-stats {
+      font-size: 13px;
+      font-weight: 800;
+      color: #000000;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    #restart-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 2.5px solid #000000;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    #restart-btn:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    @media (max-height: 460px) and (orientation: landscape) {
+      #joystick-zone, #joystick-base {
+        width: 96px;
+        height: 96px;
+      }
+      #top-bar {
+        left: calc(112px + var(--safe-left));
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Splash Screen -->
-  <div id="splashScreen" aria-hidden="true">
-    <div class="splash-mark">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#19e66b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 20 9 12 22 4 9 12 2"></polygon>
-        <polyline points="4 9 12 13 20 9"></polyline>
-      </svg>
-    </div>
-    <div class="splash-wordmark">DAREN<span>.UZ</span></div>
-    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
-  </div>
-
-  <!-- 3000ms Status Banner -->
-  <div id="statusBanner" role="status" aria-live="polite">Muvaffaqiyatli o'tdi</div>
-
-  <!-- One-Time Phone Verification Screen -->
-  <section id="verifyScreen" aria-label="Telefon raqamni kiritish">
-    <div class="verify-box">
-      <form id="phoneVerifyForm" novalidate>
-        <label for="phoneInput" class="verify-label">Telefon raqami</label>
-        <div class="phone-input-shell">
-          <span class="phone-prefix">+998</span>
-          <input
-            id="phoneInput"
-            class="phone-input"
-            type="tel"
-            inputmode="numeric"
-            autocomplete="tel-national"
-            placeholder="90 123 45 67"
-            maxlength="12"
-          />
+  <div id="app">
+    <!-- Splash & 11s Loader -->
+    <div id="splash-screen">
+      <div class="splash-top-spacer"></div>
+      <div class="splash-title-wrap">
+        <div id="splash-title">DRIFT.UZ</div>
+      </div>
+      <div class="loader-bottom">
+        <div class="loader-meta">
+          <span id="loader-mb">1 MB / 100 MB</span>
+          <span id="loader-pct">1%</span>
         </div>
-        <div class="verify-hint">9 ta raqam kiriting (masalan: 90 123 45 67)</div>
-        <div id="verifyError" class="verify-error"></div>
-        <button type="submit" class="verify-btn">Tasdiqlash</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Main Application Shell -->
-  <div id="appShell">
-    <div class="container">
-      <!-- Top Header -->
-      <header class="topbar">
-        <div class="brand-title">DAREN<span>.UZ</span></div>
-        <div class="user-chip" id="topUserChip">
-          <span class="live-dot"></span>
-          <span id="topUserName">Foydalanuvchi</span>
+        <div class="loader-track">
+          <div id="loader-fill"></div>
         </div>
-      </header>
-
-      <!-- TAB 1: BOSH SAHIFA -->
-      <main id="panel-home" class="tab-panel active" role="tabpanel">
-        <div class="card">
-          <div class="balance-label">Joriy balans</div>
-          <div class="balance-row">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#19e66b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon>
-              <line x1="2" y1="9" x2="22" y2="9"></line>
-              <polyline points="8 3 12 9 16 3"></polyline>
-              <polyline points="6 9 12 21 18 9"></polyline>
-            </svg>
-            <div class="balance-amount" id="homeBalanceVal">0</div>
-            <span class="balance-unit">almaz</span>
-          </div>
-
-          <div class="wallet-actions">
-            <button type="button" id="toggleTopupBtn" class="btn-primary">To'ldirish</button>
-            <button type="button" id="toggleWithdrawBtn" class="btn-secondary">Yechib olish</button>
-          </div>
-
-          <!-- Top-Up Panel -->
-          <div id="topupPanel" class="drawer-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:13px;font-weight:800;">Hisobni to'ldirish</span>
-              <span style="font-size:12px;font-weight:700;color:var(--accent);">15 almaz = 220 so'm</span>
-            </div>
-
-            <input
-              id="topupDiamondsInput"
-              type="number"
-              min="1"
-              step="1"
-              class="input-field"
-              value="15"
-              aria-label="Almaz miqdori"
-            />
-
-            <div class="preset-grid" id="topupPresets">
-              <button type="button" class="preset-chip active" data-diamonds="15">15</button>
-              <button type="button" class="preset-chip" data-diamonds="150">150</button>
-              <button type="button" class="preset-chip" data-diamonds="1500">1 500</button>
-              <button type="button" class="preset-chip" data-diamonds="15000">15 000</button>
-              <button type="button" class="preset-chip" data-diamonds="100000">100 000</button>
-            </div>
-
-            <div class="calc-summary">
-              <span id="calcDiamondsLabel" style="color:var(--text-muted);font-weight:700;">15 almaz</span>
-              <strong id="calcSomValue">220 so'm</strong>
-            </div>
-
-            <button type="button" id="showCardReceiptBtn" class="btn-primary" style="width:100%;">Tasdiqlash</button>
-
-            <div id="cardReceiptPanel" class="card-receipt-box">
-              <div class="card-pan">9860 6067 5865 7385</div>
-              <div class="card-holder">Xolboyeva.S</div>
-              <div class="card-amount-line" id="receiptAmountText">O'tkazma summasi: 220 so'm (15 almaz)</div>
-              <div class="exact-rule-note">Ko'rsatilgan sumadan 1 so'm ham kam yokida ko'p bo'lmasin.</div>
-              <button type="button" id="confirmFakePaymentBtn" class="btn-secondary" style="width:100%;">To'lovni tasdiqlash</button>
-
-              <div id="fakePaymentAlert" class="fake-payment-alert">
-                Siz soxta to'lov qildingiz bizning mablag'imizga haqiqiy pul tushmadi.
-              </div>
-            </div>
-          </div>
-
-          <!-- Withdraw Notice Panel -->
-          <div id="withdrawPanel" class="withdraw-box">
-            <div class="withdraw-text">Bu botda siz yangi siz shuning uchun sizning xaqingiz yo'q.
-1 kun kutib turing yokida yordamchilardan yordam oling.</div>
-            <a
-              href="https://t.me/DarenKroos"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="support-link-btn"
-            >
-              Bog'lanish
-            </a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-heading">DAREN.UZ</div>
-          <p class="section-sub" style="margin-bottom:0;">
-            CRASH, MINALAR, UPGRADER va 30 talik CS2 DO'KON bo'limlaridan foydalanish uchun pastki menyudan O'yinlar bo'limini tanlang.
-          </p>
-        </div>
-      </main>
-
-      <!-- TAB 2: O'YINLAR (ONLY 4 MODES: CRASH, MINALAR, UPGRADER, DO'KON) -->
-      <section id="panel-games" class="tab-panel" role="tabpanel">
-        <div id="gamesMenuView">
-          <div class="section-heading">O'yinlar</div>
-          <div class="games-grid">
-            <!-- 1. CRASH -->
-            <button type="button" class="game-art-card card-crash" data-open-stage="crash">
-              <div class="game-illustration" aria-hidden="true">
-                <svg width="88" height="76" viewBox="0 0 96 78" fill="none">
-                  <rect x="12" y="12" width="72" height="52" rx="14" fill="#231216" stroke="#FF7A86" stroke-width="2.5"/>
-                  <rect x="19" y="19" width="58" height="36" rx="8" fill="#10080a"/>
-                  <path d="M24 44L38 44L48 27L62 34L73 22" stroke="#19E66B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="73" cy="22" r="4.5" fill="#19E66B"/>
-                  <rect x="38" y="64" width="20" height="5" rx="2.5" fill="#FF7A86"/>
-                </svg>
-              </div>
-              <div class="game-card-label">CRASH</div>
-            </button>
-
-            <!-- 2. MINALAR -->
-            <button type="button" class="game-art-card card-mines" data-open-stage="mines">
-              <div class="game-illustration" aria-hidden="true">
-                <svg width="88" height="76" viewBox="0 0 96 78" fill="none">
-                  <path d="M56 22C61 12 72 10 77 16" stroke="#FFBE4D" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="78" cy="15" r="5" fill="#FF5A26"/>
-                  <circle cx="45" cy="44" r="20" fill="#232629" stroke="#FF8B3D" stroke-width="2.4"/>
-                  <polygon points="45,19 49,25 41,25" fill="#FF9E2C"/>
-                  <polygon points="45,69 49,63 41,63" fill="#FF9E2C"/>
-                  <polygon points="20,44 26,40 26,48" fill="#FF9E2C"/>
-                  <polygon points="70,44 64,40 64,48" fill="#FF9E2C"/>
-                  <circle cx="39" cy="38" r="5" fill="rgba(255,255,255,0.16)"/>
-                </svg>
-              </div>
-              <div class="game-card-label">MINALAR</div>
-            </button>
-
-            <!-- 3. UPGRADER -->
-            <button type="button" class="game-art-card card-upgrader" data-open-stage="upgrader">
-              <div class="game-illustration" aria-hidden="true">
-                <svg width="88" height="76" viewBox="0 0 96 78" fill="none">
-                  <circle cx="48" cy="39" r="24" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
-                  <path d="M48 15A24 24 0 0 1 70 48" stroke="#19E66B" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M48 27V49M40 35L48 27L56 35" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="game-card-label">UPGRADER</div>
-            </button>
-
-            <!-- 4. DO'KON -->
-            <button type="button" class="game-art-card card-shop" data-open-stage="shop">
-              <div class="game-illustration" aria-hidden="true">
-                <svg width="88" height="76" viewBox="0 0 96 78" fill="none">
-                  <path d="M16 20H26L34 48H68L76 26H30" stroke="#FF9B38" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="38" cy="57" r="4.5" fill="#FFBE6B"/>
-                  <circle cx="64" cy="57" r="4.5" fill="#FFBE6B"/>
-                  <path d="M52 42V14M45 21L52 14L59 21" stroke="#FF5A36" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="game-card-label">DO'KON</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- STAGE 1: CRASH -->
-        <div id="stage-crash" class="stage-panel">
-          <div class="stage-header">
-            <button type="button" class="back-btn" data-back-menu="1">&lt; O'yinlarga qaytish</button>
-            <div style="font-size:15px;font-weight:900;">CRASH</div>
-            <div style="font-size:12.5px;font-weight:800;color:var(--accent);" id="crashBalBadge">0</div>
-          </div>
-
-          <div class="card">
-            <div id="crashHistoryStrip" class="crash-history-strip"></div>
-
-            <div class="crash-screen">
-              <canvas id="crashCanvas" class="crash-canvas"></canvas>
-              <div id="crashMultText" class="crash-mult-readout">1.00x</div>
-              <div id="crashPhaseText" class="crash-phase-sub">Kutilmoqda</div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label for="crashStakeInput" class="verify-label">Stavka (10 – 100 000)</label>
-                <input id="crashStakeInput" type="number" min="10" max="100000" step="1" class="input-field" value="100" />
-              </div>
-              <div>
-                <label for="crashAutoInput" class="verify-label">Avto yechish (x)</label>
-                <input id="crashAutoInput" type="number" min="1.10" max="900" step="0.05" class="input-field" value="2.00" />
-              </div>
-            </div>
-
-            <div class="quick-stake-row">
-              <button type="button" class="quick-stake-btn" data-crash-quick="100">100</button>
-              <button type="button" class="quick-stake-btn" data-crash-quick="500">500</button>
-              <button type="button" class="quick-stake-btn" data-crash-quick="2500">2 500</button>
-              <button type="button" class="quick-stake-btn" data-crash-quick="10000">10 000</button>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-              <button type="button" id="crashPlaceBetBtn" class="btn-primary">Stavka tikish</button>
-              <button type="button" id="crashCashoutBtn" class="btn-secondary" disabled>Yechib olish</button>
-            </div>
-
-            <div id="crashGateMsg" class="gate-banner" style="display:none;"></div>
-            <div id="crashStatusMsg" class="status-note" style="display:none;"></div>
-          </div>
-
-          <div class="card">
-            <div class="section-heading" style="margin-bottom:6px;">
-              <span>Jonli stavkalar</span>
-              <span style="font-size:11.5px;color:var(--accent);font-weight:700;">Sinxronlangan</span>
-            </div>
-            <div id="crashLiveBetsList" class="live-bets-list"></div>
-          </div>
-        </div>
-
-        <!-- STAGE 2: MINALAR -->
-        <div id="stage-mines" class="stage-panel">
-          <div class="stage-header">
-            <button type="button" class="back-btn" data-back-menu="1">&lt; O'yinlarga qaytish</button>
-            <div style="font-size:15px;font-weight:900;">MINALAR</div>
-            <div style="font-size:12.5px;font-weight:800;color:var(--accent);" id="minesBalBadge">0</div>
-          </div>
-
-          <div class="card">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <label for="minesStakeInput" class="verify-label">Stavka (10 – 100 000)</label>
-                <input id="minesStakeInput" type="number" min="10" max="100000" step="1" class="input-field" value="100" />
-              </div>
-              <div>
-                <label for="minesCountSelect" class="verify-label">Minalar soni</label>
-                <select id="minesCountSelect" class="input-field">
-                  <option value="1">1 ta mina</option>
-                  <option value="3" selected>3 ta mina</option>
-                  <option value="5">5 ta mina</option>
-                  <option value="10">10 ta mina</option>
-                  <option value="24">24 ta mina</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="quick-stake-row">
-              <button type="button" class="quick-stake-btn" data-mines-quick="50">50</button>
-              <button type="button" class="quick-stake-btn" data-mines-quick="250">250</button>
-              <button type="button" class="quick-stake-btn" data-mines-quick="1000">1 000</button>
-              <button type="button" class="quick-stake-btn" data-mines-quick="5000">5 000</button>
-            </div>
-
-            <div class="mines-stats-bar">
-              <div class="mines-stat-pill">
-                <span style="color:var(--text-muted);font-weight:700;">Koeffitsiyent</span>
-                <strong id="minesMultVal">1.00x</strong>
-              </div>
-              <div class="mines-stat-pill">
-                <span style="color:var(--text-muted);font-weight:700;">Yutuq</span>
-                <strong id="minesPotentialVal">0</strong>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-              <button type="button" id="minesStartBtn" class="btn-primary">O'yinni boshlash</button>
-              <button type="button" id="minesCashoutBtn" class="btn-secondary" disabled>Pulni yechish</button>
-            </div>
-
-            <div id="minesGateMsg" class="gate-banner" style="display:none;"></div>
-            <div id="minesStatusMsg" class="status-note" style="display:none;"></div>
-
-            <div class="mines-board" id="minesBoard"></div>
-          </div>
-        </div>
-
-        <!-- STAGE 3: UPGRADER -->
-        <div id="stage-upgrader" class="stage-panel">
-          <div class="stage-header">
-            <button type="button" class="back-btn" data-back-menu="1">&lt; O'yinlarga qaytish</button>
-            <div style="font-size:15px;font-weight:900;">UPGRADER</div>
-            <div style="font-size:12.5px;font-weight:800;color:var(--accent);" id="upgraderBalBadge">0</div>
-          </div>
-
-          <div class="card" id="upgraderZeroLockCard">
-            <div style="font-size:16px;font-weight:800;color:#ff9ba5;margin-bottom:8px;">
-              Upgrade uchun skinlaringiz 0 ta
-            </div>
-            <p class="section-sub" style="margin-bottom:14px;">
-              Upgrader ishlatish uchun avval Do'kondan skin sotib oling.
-            </p>
-            <button type="button" id="upgraderGoShopBtn" class="btn-primary" style="width:100%;">Do'konga o'tish</button>
-          </div>
-
-          <div class="card" id="upgraderPlayCard" style="display:none;">
-            <label for="upgraderSkinSelect" class="verify-label">Inventardagi skinni tanlang</label>
-            <select id="upgraderSkinSelect" class="input-field" style="margin-bottom:12px;"></select>
-
-            <label for="upgraderMultSelect" class="verify-label">Maqsad koeffitsiyent</label>
-            <select id="upgraderMultSelect" class="input-field">
-              <option value="1.5">1.50x</option>
-              <option value="2.0" selected>2.00x</option>
-              <option value="3.0">3.00x</option>
-              <option value="5.0">5.00x</option>
-            </select>
-
-            <div class="upgrader-ring-wrap">
-              <div class="upgrader-pointer"></div>
-              <div id="upgraderWheel" class="upgrader-wheel">
-                <div class="upgrader-wheel-inner">
-                  <div style="font-size:11px;color:var(--text-muted);font-weight:700;">IMKONIYAT</div>
-                  <div id="upgraderChanceText" style="font-size:22px;font-weight:900;color:var(--accent);">45.0%</div>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" id="upgraderSpinBtn" class="btn-primary" style="width:100%;">Upgrade qilish</button>
-            <div id="upgraderResultMsg" class="status-note" style="display:none;"></div>
-          </div>
-        </div>
-
-        <!-- STAGE 4: DO'KON (ALL 30 CS2 SKINS VISIBLE AT ONCE) -->
-        <div id="stage-shop" class="stage-panel">
-          <div class="stage-header">
-            <button type="button" class="back-btn" data-back-menu="1">&lt; O'yinlarga qaytish</button>
-            <div style="font-size:15px;font-weight:900;">DO'KON (30)</div>
-            <div style="font-size:12.5px;font-weight:800;color:var(--accent);" id="shopBalBadge">0</div>
-          </div>
-
-          <div id="shopGateMsg" class="gate-banner" style="display:none;margin-bottom:12px;"></div>
-          <div id="shopGrid" class="shop-grid"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: INVENTAR -->
-      <section id="panel-inventory" class="tab-panel" role="tabpanel">
-        <div id="inventoryEmptyTop" class="inventory-empty-top">Skinlaringiz yo'q</div>
-        <div id="inventoryBlocksList"></div>
-      </section>
-
-      <!-- TAB 4: PROFIL -->
-      <section id="panel-profile" class="tab-panel" role="tabpanel">
-        <div class="card">
-          <div class="profile-row">
-            <div class="profile-avatar" id="profileAvatarBox">
-              <img id="profileAvatarImg" alt="Profil rasmi" />
-              <span id="profileAvatarFallback">DU</span>
-            </div>
-            <div>
-              <div class="profile-name" id="profileFullName">Foydalanuvchi</div>
-              <div class="profile-handle" id="profileUsernameLine">@guest</div>
-            </div>
-          </div>
-
-          <div class="card-alt" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div>
-              <div class="balance-label" style="margin-bottom:2px;">Balans</div>
-              <div id="profileBalanceVal" style="font-size:18px;font-weight:900;color:var(--accent);">0</div>
-            </div>
-            <div>
-              <div class="balance-label" style="margin-bottom:2px;">Skinlar soni</div>
-              <div id="profileSkinsCountVal" style="font-size:18px;font-weight:900;">0</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
 
-    <!-- Horizontal 4-Tab Bottom Navigation -->
-    <nav class="bottom-nav" aria-label="Asosiy menyu">
-      <div class="bottom-nav-inner">
-        <button type="button" class="nav-tab active" data-tab="home" id="nav-home">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
-          </svg>
-          <span>Bosh sahifa</span>
-        </button>
+    <!-- Main Playfield -->
+    <canvas id="game-canvas"></canvas>
 
-        <button type="button" class="nav-tab" data-tab="games" id="nav-games">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
-            <line x1="8" y1="12" x2="12" y2="12"></line>
-            <line x1="10" y1="10" x2="10" y2="14"></line>
-            <circle cx="15.5" cy="11" r="1"></circle>
-            <circle cx="17.5" cy="13" r="1"></circle>
+    <!-- Top-edge Mode Switcher & Telemetry -->
+    <div id="top-bar">
+      <div class="mode-tabs" role="tablist" aria-label="Rejimlar">
+        <button class="mode-btn active" data-mode="yer" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="5" height="5" />
+            <rect x="9" y="2" width="5" height="5" stroke-dasharray="2 1" />
+            <rect x="2" y="9" width="5" height="5" stroke-dasharray="2 1" />
+            <rect x="9" y="9" width="5" height="5" />
           </svg>
-          <span>O'yinlar</span>
+          <span>1. YER</span>
         </button>
-
-        <button type="button" class="nav-tab" data-tab="inventory" id="nav-inventory">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        <button class="mode-btn" data-mode="rang" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="12" height="12" />
+            <circle cx="8" cy="8" r="3" />
           </svg>
-          <span>Inventar</span>
+          <span>2. RANG</span>
         </button>
-
-        <button type="button" class="nav-tab" data-tab="profile" id="nav-profile">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+        <button class="mode-btn" data-mode="nuqta" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="8" r="5" />
+            <circle cx="8" cy="8" r="1.5" fill="currentColor" />
           </svg>
-          <span>Profil</span>
+          <span>3. NUQTA</span>
+        </button>
+        <button class="mode-btn" data-mode="taqib" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="8,2 14,13 8,10 2,13" />
+          </svg>
+          <span>4. TA'QIB</span>
         </button>
       </div>
-    </nav>
+
+      <div class="hud-strip" id="hud-strip">
+        <div class="hud-chip" id="hud-primary">0.0s</div>
+        <div class="hud-chip" id="hud-secondary">0</div>
+      </div>
+    </div>
+
+    <!-- Top-left 112px / 42px Manual Joystick -->
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Standardized Game Over Overlay -->
+    <div id="gameover-overlay" aria-live="assertive">
+      <div class="gameover-box">
+        <div class="gameover-title">YUTQAZDINGIZ</div>
+        <div class="gameover-stats" id="gameover-stats">REJIM: 1. YER • 0.0s</div>
+        <button id="restart-btn" type="button">QAYTA BOSHLASH</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    (function () {
-      "use strict";
+    (() => {
+      const splashEl = document.getElementById('splash-screen');
+      const splashTitleEl = document.getElementById('splash-title');
+      const loaderMbEl = document.getElementById('loader-mb');
+      const loaderPctEl = document.getElementById('loader-pct');
+      const loaderFillEl = document.getElementById('loader-fill');
 
-      // ==========================================
-      // 1. CONSTANTS & STORAGE KEYS
-      // ==========================================
-      const STORAGE_PREFIX = "DAREN_UZ_V4_";
-      const CHANNEL_NAME = "DAREN_UZ_LIVE_SYNC_V4";
-      const CRASH_SHARED_KEY = STORAGE_PREFIX + "CRASH_SHARED_STATE";
-      const MIN_STAKE = 10;
-      const MAX_STAKE = 100000;
-      const CRASH_MAX_MULT = 900.0;
-      const TOPUP_BASE_DIAMONDS = 15;
-      const TOPUP_BASE_SOM = 220;
-      const BYMYKEL_SKINS_URL = "https://raw.githubusercontent.com/ByMykel/CSGO-API/refs/heads/main/public/api/en/skins.json";
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
 
-      // Rich, detailed multi-layered SVG artwork for all 30 items (and fallback for any item if network image is unavailable)
-      const ITEM_ARTWORK_SVGS = {
-        k01: `
-          <svg viewBox="0 0 140 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="kDopplerGrad" x1="20" y1="74" x2="120" y2="16" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0b1338"/>
-                <stop offset="32%" stop-color="#0088ff"/>
-                <stop offset="64%" stop-color="#a626ff"/>
-                <stop offset="92%" stop-color="#00f2c3"/>
-                <stop offset="100%" stop-color="#ff2a85"/>
-              </linearGradient>
-              <linearGradient id="kEdgeShine" x1="34" y1="68" x2="118" y2="20" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#7ef9ff"/>
-                <stop offset="50%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#b4ffea"/>
-              </linearGradient>
-              <radialGradient id="kGlow" cx="65%" cy="38%" r="55%">
-                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="140" height="92" rx="10" fill="url(#kGlow)"/>
-            <ellipse cx="72" cy="81" rx="42" ry="5" fill="rgba(0,0,0,0.65)"/>
-            <!-- Tactical Finger Ring -->
-            <circle cx="24" cy="70" r="10.5" stroke="#394048" stroke-width="4.5" fill="#090b0e"/>
-            <circle cx="24" cy="70" r="6.2" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-            <!-- Ergonomic Grooved Handle -->
-            <path d="M29 61C38 54 49 52 58 57L49 72C41 68 35 68 29 71Z" fill="#181c20" stroke="#4e5761" stroke-width="1.3"/>
-            <path d="M38 56L34 69M45 54L41 70M52 55L47 71" stroke="#080a0c" stroke-width="1.8"/>
-            <circle cx="48" cy="62" r="2.2" fill="#68737e"/>
-            <!-- Swept Karambit Blade with Doppler Wave -->
-            <path d="M51 56C64 31 90 13 120 15C105 30 92 46 80 64C70 58 60 56 51 56Z" fill="url(#kDopplerGrad)" stroke="#111927" stroke-width="1.4"/>
-            <path d="M57 56C69 36 91 21 114 19C101 32 89 45 78 60" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" fill="none"/>
-            <path d="M62 52C75 36 92 25 107 24" stroke="rgba(255,42,133,0.55)" stroke-width="2" fill="none"/>
-            <!-- Razor Edge -->
-            <path d="M52 57C61 57 70 59 80 64C92 46 105 30 120 15" stroke="url(#kEdgeShine)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-          </svg>
-        `,
-        g01: `
-          <svg viewBox="0 0 140 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="viceAqua" x1="20" y1="12" x2="108" y2="68" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4ef8ff"/>
-                <stop offset="100%" stop-color="#0b8ec2"/>
-              </linearGradient>
-              <linearGradient id="viceHotPink" x1="36" y1="14" x2="116" y2="74" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff5ec4"/>
-                <stop offset="100%" stop-color="#c41482"/>
-              </linearGradient>
-              <radialGradient id="viceBgGlow" cx="55%" cy="45%" r="58%">
-                <stop offset="0%" stop-color="#ff47b3" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="140" height="92" rx="10" fill="url(#viceBgGlow)"/>
-            <ellipse cx="70" cy="82" rx="44" ry="5" fill="rgba(0,0,0,0.68)"/>
-            <!-- Sport Gloves | Vice: Cyan & Magenta padded sport fingers -->
-            <path d="M46 37L37 16C35 12 41 10 43 14L54 35Z" fill="url(#viceAqua)" stroke="#0f151d" stroke-width="1.3"/>
-            <path d="M40 19L45 17L48 25L43 27Z" fill="url(#viceHotPink)"/>
-            <path d="M56 35L54 11C54 7 61 7 61 11L64 35Z" fill="url(#viceHotPink)" stroke="#0f151d" stroke-width="1.3"/>
-            <path d="M56 15H60V24H56Z" fill="url(#viceAqua)"/>
-            <path d="M66 35L71 12C72 8 78 10 77 14L74 37Z" fill="url(#viceAqua)" stroke="#0f151d" stroke-width="1.3"/>
-            <path d="M70 17L75 18L73 27L68 26Z" fill="url(#viceHotPink)"/>
-            <path d="M76 38L86 19C88 15 94 18 92 22L83 42Z" fill="url(#viceHotPink)" stroke="#0f151d" stroke-width="1.3"/>
-            <!-- Thumb -->
-            <path d="M37 49L19 41C16 40 18 34 22 36L40 43Z" fill="url(#viceAqua)" stroke="#0f151d" stroke-width="1.3"/>
-            <!-- Glove Backhand & Sport Carbon/Leather Panels -->
-            <path d="M35 39C47 31 72 31 86 41L90 61C73 68 48 68 34 60Z" fill="#171b21" stroke="url(#viceAqua)" stroke-width="1.6"/>
-            <path d="M43 44H80L78 56H45Z" fill="url(#viceHotPink)" fill-opacity="0.32" stroke="#ff5ec4" stroke-width="1.1"/>
-            <path d="M44 48H79M45 53H78" stroke="#4ef8ff" stroke-width="1.6" stroke-linecap="round"/>
-            <!-- Wrist Cuff -->
-            <path d="M36 61H88L91 74C72 78 51 78 34 74Z" fill="url(#viceAqua)" stroke="#0d1218" stroke-width="1.4"/>
-            <path d="M47 63V75M75 63V75" stroke="#11161f" stroke-width="2"/>
-          </svg>
-        `,
-        g02: `
-          <svg viewBox="0 0 140 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="kimonoRed" x1="28" y1="12" x2="108" y2="72" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff384c"/>
-                <stop offset="55%" stop-color="#c41226"/>
-                <stop offset="100%" stop-color="#5a050f"/>
-              </linearGradient>
-              <linearGradient id="kimonoCharcoal" x1="25" y1="16" x2="104" y2="76" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#2f343b"/>
-                <stop offset="100%" stop-color="#0e1014"/>
-              </linearGradient>
-              <radialGradient id="kimonoGlow" cx="56%" cy="44%" r="58%">
-                <stop offset="0%" stop-color="#ff384c" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="140" height="92" rx="10" fill="url(#kimonoGlow)"/>
-            <ellipse cx="70" cy="82" rx="44" ry="5" fill="rgba(0,0,0,0.68)"/>
-            <!-- Specialist Gloves | Crimson Kimono: Black tactical weave + crimson diamond/hex accents -->
-            <path d="M46 37L37 15C35 11 41 9 43 13L54 35Z" fill="url(#kimonoCharcoal)" stroke="#ff384c" stroke-width="1.2"/>
-            <polygon points="41,17 46,20 43,26 38,23" fill="url(#kimonoRed)"/>
-            <path d="M56 35L54 10C54 6 61 6 61 10L64 35Z" fill="url(#kimonoCharcoal)" stroke="#ff384c" stroke-width="1.2"/>
-            <polygon points="58,12 62,16 58,22 54,16" fill="url(#kimonoRed)"/>
-            <path d="M66 35L71 12C72 8 78 10 77 14L74 37Z" fill="url(#kimonoCharcoal)" stroke="#ff384c" stroke-width="1.2"/>
-            <polygon points="73,15 77,19 74,25 70,21" fill="url(#kimonoRed)"/>
-            <path d="M76 38L86 19C88 15 94 18 92 22L83 42Z" fill="url(#kimonoCharcoal)" stroke="#ff384c" stroke-width="1.2"/>
-            <!-- Thumb -->
-            <path d="M37 49L19 41C16 40 18 34 22 36L40 43Z" fill="url(#kimonoRed)" stroke="#180608" stroke-width="1.2"/>
-            <!-- Glove Backhand with Crimson Kimono Pattern -->
-            <path d="M35 39C47 31 72 31 86 41L90 61C73 68 48 68 34 60Z" fill="url(#kimonoCharcoal)" stroke="#474f59" stroke-width="1.4"/>
-            <path d="M46 43H78L75 57H48Z" fill="url(#kimonoRed)" stroke="#ff7c8a" stroke-width="1.1"/>
-            <path d="M54 43L62 57M70 43L62 57M47 50H76" stroke="#240509" stroke-width="1.5"/>
-            <!-- Wrist Cuff -->
-            <path d="M36 61H88L91 74C72 78 51 78 34 74Z" fill="#14171c" stroke="#ff384c" stroke-width="1.4"/>
-            <rect x="50" y="64" width="24" height="7" rx="2" fill="url(#kimonoRed)"/>
-          </svg>
-        `
+      const skidCanvas = document.createElement('canvas');
+      const skidCtx = skidCanvas.getContext('2d');
+
+      const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+      const hudStripEl = document.getElementById('hud-strip');
+      const gameoverOverlay = document.getElementById('gameover-overlay');
+      const gameoverStatsEl = document.getElementById('gameover-stats');
+      const restartBtn = document.getElementById('restart-btn');
+
+      const joyZone = document.getElementById('joystick-zone');
+      const joyBase = document.getElementById('joystick-base');
+      const joyKnob = document.getElementById('joystick-knob');
+
+      let viewW = 1;
+      let viewH = 1;
+      let dpr = 1;
+
+      function fitSplashTitle() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const spanW = Math.max(220, w - 48);
+        const spanH = Math.max(48, h * 0.34);
+        let size = Math.min(spanW / 4.2, spanH * 0.72, 160);
+        size = Math.max(34, Math.floor(size));
+        splashTitleEl.style.fontSize = size + 'px';
+      }
+
+      function resizeAll() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        viewW = Math.max(1, window.innerWidth);
+        viewH = Math.max(1, window.innerHeight);
+
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const prevSkid = document.createElement('canvas');
+        prevSkid.width = skidCanvas.width;
+        prevSkid.height = skidCanvas.height;
+        if (skidCanvas.width > 0 && skidCanvas.height > 0) {
+          prevSkid.getContext('2d').drawImage(skidCanvas, 0, 0);
+        }
+
+        skidCanvas.width = Math.floor(viewW * dpr);
+        skidCanvas.height = Math.floor(viewH * dpr);
+        skidCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prevSkid.width > 0 && prevSkid.height > 0) {
+          skidCtx.drawImage(prevSkid, 0, 0, viewW, viewH);
+        }
+
+        fitSplashTitle();
+        buildGrid();
+        if (currentMode === 'rang') {
+          layoutColorZones(false);
+        }
+        clampCarInsideArena();
+      }
+
+      // 11-second splash loader (1 MB / 100 MB -> 100 MB / 100 MB)
+      const LOADER_DURATION_MS = 11000;
+      const loaderStart = performance.now();
+      let loadingDone = false;
+
+      function updateLoader(now) {
+        const elapsed = now - loaderStart;
+        const t = Math.min(1, Math.max(0, elapsed / LOADER_DURATION_MS));
+        const mb = Math.min(100, Math.max(1, Math.round(1 + t * 99)));
+        const pct = mb;
+
+        loaderMbEl.textContent = `${mb} MB / 100 MB`;
+        loaderPctEl.textContent = `${pct}%`;
+        loaderFillEl.style.width = `${pct}%`;
+
+        if (t < 1) {
+          requestAnimationFrame(updateLoader);
+        } else {
+          loadingDone = true;
+          splashEl.classList.add('hidden');
+          resetMode(currentMode);
+        }
+      }
+
+      fitSplashTitle();
+      requestAnimationFrame(updateLoader);
+
+      // Optional Web Audio tone cue for Rang mode
+      let audioCtx = null;
+      function playCueTone(freq = 660, duration = 0.08) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      // Manual snap-flick joystick (112px base / 42px knob) + WASD/Arrows (no brake)
+      const JOY_RADIUS = 112 / 2;
+      const MAX_KNOB_OFFSET = (112 - 42) / 2; // 35px
+      let joyPointerId = null;
+      let joyInput = { x: 0, y: 0 };
+      let prevJoyMag = 0;
+      let flickBoostTimer = 0;
+
+      const keysDown = new Set();
+
+      function setKnobVisual(nx, ny, dragging) {
+        const px = nx * MAX_KNOB_OFFSET;
+        const py = ny * MAX_KNOB_OFFSET;
+        joyKnob.classList.toggle('dragging', dragging);
+        joyKnob.style.transform = `translate(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px))`;
+      }
+
+      function updateJoyFromClient(clientX, clientY) {
+        const rect = joyBase.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > MAX_KNOB_OFFSET && dist > 0) {
+          dx = (dx / dist) * MAX_KNOB_OFFSET;
+          dy = (dy / dist) * MAX_KNOB_OFFSET;
+        }
+        const nx = dist < 4 ? 0 : dx / MAX_KNOB_OFFSET;
+        const ny = dist < 4 ? 0 : dy / MAX_KNOB_OFFSET;
+        const mag = Math.min(1, Math.hypot(nx, ny));
+
+        // Snap-flick responsiveness when flicking outward rapidly
+        if (mag - prevJoyMag > 0.36 && mag > 0.55) {
+          flickBoostTimer = 0.22;
+        }
+        prevJoyMag = mag;
+        joyInput.x = nx;
+        joyInput.y = ny;
+        setKnobVisual(nx, ny, true);
+      }
+
+      function releaseJoystick() {
+        joyPointerId = null;
+        joyInput.x = 0;
+        joyInput.y = 0;
+        prevJoyMag = 0;
+        setKnobVisual(0, 0, false);
+      }
+
+      joyZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        joyPointerId = e.pointerId;
+        joyZone.setPointerCapture(e.pointerId);
+        updateJoyFromClient(e.clientX, e.clientY);
+      }, { passive: false });
+
+      joyZone.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== joyPointerId) return;
+        e.preventDefault();
+        updateJoyFromClient(e.clientX, e.clientY);
+      }, { passive: false });
+
+      joyZone.addEventListener('pointerup', (e) => {
+        if (e.pointerId === joyPointerId) {
+          releaseJoystick();
+        }
+      });
+
+      joyZone.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === joyPointerId) {
+          releaseJoystick();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+          e.preventDefault();
+          keysDown.add(k);
+        }
+      }, { passive: false });
+
+      window.addEventListener('keyup', (e) => {
+        keysDown.delete(e.key.toLowerCase());
+      });
+
+      function getControlVector() {
+        let kx = 0;
+        let ky = 0;
+        if (keysDown.has('a') || keysDown.has('arrowleft')) kx -= 1;
+        if (keysDown.has('d') || keysDown.has('arrowright')) kx += 1;
+        if (keysDown.has('w') || keysDown.has('arrowup')) ky -= 1;
+        if (keysDown.has('s') || keysDown.has('arrowdown')) ky += 1;
+
+        if (kx !== 0 || ky !== 0) {
+          const len = Math.hypot(kx, ky);
+          kx /= len;
+          ky /= len;
+          return { x: kx, y: ky, mag: 1 };
+        }
+
+        const mag = Math.min(1, Math.hypot(joyInput.x, joyInput.y));
+        return { x: joyInput.x, y: joyInput.y, mag };
+      }
+
+      // Game State & Modes
+      const MODES = ['yer', 'rang', 'nuqta', 'taqib'];
+      const MODE_LABELS = {
+        yer: '1. YER',
+        rang: '2. RANG',
+        nuqta: '3. NUQTA',
+        taqib: "4. TA'QIB"
       };
 
-      // Build rich, realistic weapon-specific SVG illustrations for all 27 weapon skins (positions 4..30)
-      function buildWeaponArtworkSvg(item, index) {
-        const palettes = [
-          { primary: "#e02438", secondary: "#181a1e", accent: "#ff7a88", glow: "#e02438" },
-          { primary: "#2979ff", secondary: "#131722", accent: "#ff4081", glow: "#2979ff" },
-          { primary: "#f5f7fa", secondary: "#1a1d24", accent: "#00e5ff", glow: "#00e5ff" },
-          { primary: "#19e66b", secondary: "#111814", accent: "#8affc1", glow: "#19e66b" },
-          { primary: "#ff6d00", secondary: "#1f140d", accent: "#ffd180", glow: "#ff6d00" },
-          { primary: "#d50000", secondary: "#171717", accent: "#ff8a80", glow: "#ff1744" },
-          { primary: "#00b0ff", secondary: "#101922", accent: "#80d8ff", glow: "#00b0ff" },
-          { primary: "#aa00ff", secondary: "#181022", accent: "#ea80fc", glow: "#aa00ff" },
-          { primary: "#ffab00", secondary: "#1c170c", accent: "#ffe57f", glow: "#ffab00" }
-        ];
-        const pal = palettes[index % palettes.length];
-        const lower = (item.name || "").toLowerCase();
-        const isPistol = lower.includes("deagle") || lower.includes("usp") || lower.includes("glock") || lower.includes("p250") || lower.includes("five-seven") || lower.includes("tec-9") || lower.includes("cz75");
-        const isSniper = lower.includes("awp") || lower.includes("ssg") || lower.includes("scar-20") || lower.includes("g3sg1");
+      let currentMode = 'yer';
+      let isGameOver = false;
+      let runTime = 0;
 
-        if (isPistol) {
-          return `
-            <svg viewBox="0 0 140 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="pGrad_${index}" x1="20" y1="22" x2="118" y2="66" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="${pal.primary}"/>
-                  <stop offset="65%" stop-color="${pal.secondary}"/>
-                  <stop offset="100%" stop-color="${pal.accent}"/>
-                </linearGradient>
-                <radialGradient id="pGlow_${index}" cx="55%" cy="45%" r="58%">
-                  <stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="140" height="92" rx="10" fill="url(#pGlow_${index})"/>
-              <ellipse cx="70" cy="80" rx="40" ry="4.5" fill="rgba(0,0,0,0.65)"/>
-              <!-- Pistol Grip -->
-              <path d="M36 44L27 71L43 74L52 46Z" fill="${pal.secondary}" stroke="${pal.primary}" stroke-width="1.3"/>
-              <path d="M34 52L45 55M32 59L43 62" stroke="${pal.accent}" stroke-width="1.2" opacity="0.75"/>
-              <!-- Trigger Guard & Trigger -->
-              <path d="M51 45C51 54 63 54 64 45" stroke="#5b646e" stroke-width="2" fill="none"/>
-              <path d="M56 45L55 50" stroke="${pal.accent}" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Upper Slide & Barrel -->
-              <path d="M33 32H112L116 37V44H34Z" fill="url(#pGrad_${index})" stroke="#39414a" stroke-width="1.2"/>
-              <path d="M40 37H108" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-              <rect x="108" y="34" width="9" height="7" rx="1.5" fill="#23282e"/>
-            </svg>
+      // 2.5D Drift Car state (decoupled velocity and heading)
+      const car = {
+        x: 300,
+        y: 220,
+        vx: 0,
+        vy: 0,
+        angle: -Math.PI / 2,
+        w: 34,
+        h: 18,
+        prevRearL: null,
+        prevRearR: null
+      };
+
+      // Mode 1: Uziladigan Yer (0.9s primed crumble, 0.4s broken gap, rebuild)
+      const TILE_SIZE = 54;
+      let gridCols = 0;
+      let gridRows = 0;
+      let gridOffsetX = 0;
+      let gridOffsetY = 0;
+      let tiles = [];
+
+      function buildGrid() {
+        const topReserve = 52;
+        const padX = 12;
+        const padBottom = 12;
+        const usableW = Math.max(TILE_SIZE * 3, viewW - padX * 2);
+        const usableH = Math.max(TILE_SIZE * 3, viewH - topReserve - padBottom);
+
+        gridCols = Math.max(3, Math.floor(usableW / TILE_SIZE));
+        gridRows = Math.max(3, Math.floor(usableH / TILE_SIZE));
+        gridOffsetX = Math.floor((viewW - gridCols * TILE_SIZE) / 2);
+        gridOffsetY = topReserve + Math.floor((usableH - gridRows * TILE_SIZE) / 2);
+
+        tiles = [];
+        for (let r = 0; r < gridRows; r++) {
+          for (let c = 0; c < gridCols; c++) {
+            tiles.push({
+              c,
+              r,
+              x: gridOffsetX + c * TILE_SIZE,
+              y: gridOffsetY + r * TILE_SIZE,
+              state: 'solid', // 'solid' | 'primed' | 'broken'
+              timer: 0
+            });
+          }
+        }
+      }
+
+      function getTileAt(px, py) {
+        const c = Math.floor((px - gridOffsetX) / TILE_SIZE);
+        const r = Math.floor((py - gridOffsetY) / TILE_SIZE);
+        if (c < 0 || c >= gridCols || r < 0 || r >= gridRows) return null;
+        return tiles[r * gridCols + c] || null;
+      }
+
+      // Mode 2: Rangga Kirish (large shuffling color zones + bot callout)
+      const COLOR_DEFS = [
+        { key: 'QIZIL', fill: '#E53935' },
+        { key: "KO'K", fill: '#1E88E5' },
+        { key: 'YASHIL', fill: '#2E7D32' },
+        { key: 'SARIQ', fill: '#FDD835' },
+        { key: 'BINAFSHA', fill: '#8E24AA' },
+        { key: "TO'Q SARIQ", fill: '#FB8C00' },
+        { key: 'MOVIY', fill: '#00ACC1' },
+        { key: 'QORA', fill: '#111111' }
+      ];
+
+      let colorZones = [];
+      let targetColor = COLOR_DEFS[0];
+      let rangRound = 1;
+      let rangTimer = 4.5;
+      let rangShuffleCooldown = 1.35;
+
+      function layoutColorZones(reshuffleOrder = true) {
+        const topReserve = 50;
+        const pad = 8;
+        const areaX = pad;
+        const areaY = topReserve;
+        const areaW = Math.max(120, viewW - pad * 2);
+        const areaH = Math.max(120, viewH - topReserve - pad);
+
+        const cols = areaW >= areaH ? 4 : 2;
+        const rows = Math.ceil(COLOR_DEFS.length / cols);
+        const cellW = areaW / cols;
+        const cellH = areaH / rows;
+
+        if (reshuffleOrder || colorZones.length !== COLOR_DEFS.length) {
+          const indices = COLOR_DEFS.map((_, i) => i);
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+          }
+          colorZones = indices.map((defIdx, slotIdx) => {
+            const c = slotIdx % cols;
+            const r = Math.floor(slotIdx / cols);
+            return {
+              def: COLOR_DEFS[defIdx],
+              x: areaX + c * cellW,
+              y: areaY + r * cellH,
+              w: cellW,
+              h: cellH
+            };
+          });
+        } else {
+          colorZones.forEach((z, slotIdx) => {
+            const c = slotIdx % cols;
+            const r = Math.floor(slotIdx / cols);
+            z.x = areaX + c * cellW;
+            z.y = areaY + r * cellH;
+            z.w = cellW;
+            z.h = cellH;
+          });
+        }
+      }
+
+      function pickNextTargetColor() {
+        const candidates = COLOR_DEFS.filter((d) => d.key !== targetColor.key);
+        targetColor = candidates[Math.floor(Math.random() * candidates.length)] || COLOR_DEFS[0];
+        playCueTone(720, 0.08);
+      }
+
+      function isCarInsideTargetColor() {
+        const r = 11;
+        const pts = [
+          [car.x, car.y],
+          [car.x - r, car.y - r],
+          [car.x + r, car.y - r],
+          [car.x - r, car.y + r],
+          [car.x + r, car.y + r]
+        ];
+        return pts.every(([px, py]) => {
+          const hit = colorZones.find((z) => px >= z.x && px <= z.x + z.w && py >= z.y && py <= z.y + z.h);
+          return hit && hit.def.key === targetColor.key;
+        });
+      }
+
+      // Mode 3: Navbatdagi Nuqta (sequential sharp/behind checkpoints + tightening timer)
+      let checkpoint = { x: 200, y: 200, radius: 34 };
+      let checkpointCount = 0;
+      let checkpointTimer = 5.0;
+
+      function spawnNextCheckpoint() {
+        const topReserve = 62;
+        const margin = 46;
+        const minX = margin;
+        const maxX = Math.max(minX + 40, viewW - margin);
+        const minY = topReserve + margin;
+        const maxY = Math.max(minY + 40, viewH - margin);
+
+        // Favor behind or sharp-angled positions relative to current travel/heading
+        const backAngle = car.angle + Math.PI + (Math.random() - 0.5) * 1.45;
+        const dist = Math.min(viewW, viewH) * (0.34 + Math.random() * 0.26);
+
+        let nx = car.x + Math.cos(backAngle) * dist;
+        let ny = car.y + Math.sin(backAngle) * dist;
+
+        if (nx < minX || nx > maxX || ny < minY || ny > maxY || Math.hypot(nx - car.x, ny - car.y) < 90) {
+          nx = minX + Math.random() * (maxX - minX);
+          ny = minY + Math.random() * (maxY - minY);
+        }
+
+        checkpoint.x = nx;
+        checkpoint.y = ny;
+        checkpoint.radius = Math.max(24, 36 - Math.min(10, checkpointCount * 0.4));
+        checkpointTimer = Math.max(1.75, 4.8 - checkpointCount * 0.14);
+      }
+
+      // Mode 4: Qochish / Ta'qib (black hunter bots scaling in speed and count)
+      let hunters = [];
+
+      function createHunter(index) {
+        const topReserve = 56;
+        const side = index % 4;
+        let hx = viewW * 0.5;
+        let hy = topReserve + 20;
+        if (side === 0) { hx = 24; hy = topReserve + 24; }
+        else if (side === 1) { hx = viewW - 24; hy = topReserve + 24; }
+        else if (side === 2) { hx = 24; hy = viewH - 24; }
+        else { hx = viewW - 24; hy = viewH - 24; }
+
+        return {
+          x: hx,
+          y: hy,
+          vx: 0,
+          vy: 0,
+          size: 24,
+          baseSpeed: 128 + index * 14
+        };
+      }
+
+      function clampCarInsideArena() {
+        const topReserve = 52;
+        const pad = 16;
+        car.x = Math.max(pad, Math.min(viewW - pad, car.x));
+        car.y = Math.max(topReserve + pad, Math.min(viewH - pad, car.y));
+      }
+
+      function clearSkids() {
+        skidCtx.clearRect(0, 0, viewW, viewH);
+        car.prevRearL = null;
+        car.prevRearR = null;
+      }
+
+      function triggerGameOver(reasonText) {
+        if (isGameOver) return;
+        isGameOver = true;
+        playCueTone(180, 0.22);
+        gameoverStatsEl.textContent = `${MODE_LABELS[currentMode]} • ${reasonText} • ${runTime.toFixed(1)}s`;
+        gameoverOverlay.classList.add('visible');
+      }
+
+      function resetMode(modeKey) {
+        currentMode = modeKey;
+        isGameOver = false;
+        runTime = 0;
+        flickBoostTimer = 0;
+        gameoverOverlay.classList.remove('visible');
+        clearSkids();
+
+        modeButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === currentMode);
+        });
+
+        car.x = viewW * 0.5;
+        car.y = Math.max(90, viewH * 0.55);
+        car.vx = 0;
+        car.vy = 0;
+        car.angle = -Math.PI / 2;
+
+        if (currentMode === 'yer') {
+          buildGrid();
+        } else if (currentMode === 'rang') {
+          rangRound = 1;
+          rangTimer = 4.6;
+          rangShuffleCooldown = 1.25;
+          layoutColorZones(true);
+          targetColor = COLOR_DEFS[Math.floor(Math.random() * COLOR_DEFS.length)];
+          // Place car safely inside target color zone at start
+          const matchZone = colorZones.find((z) => z.def.key === targetColor.key);
+          if (matchZone) {
+            car.x = matchZone.x + matchZone.w * 0.5;
+            car.y = matchZone.y + matchZone.h * 0.5;
+          }
+          playCueTone(720, 0.08);
+        } else if (currentMode === 'nuqta') {
+          checkpointCount = 0;
+          spawnNextCheckpoint();
+        } else if (currentMode === 'taqib') {
+          hunters = [createHunter(0)];
+        }
+
+        updateTopHud();
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          resetMode(btn.dataset.mode);
+        });
+      });
+
+      restartBtn.addEventListener('click', () => {
+        resetMode(currentMode);
+      });
+
+      function updateTopHud() {
+        if (currentMode === 'yer') {
+          const brokenCount = tiles.filter((t) => t.state === 'broken').length;
+          hudStripEl.innerHTML = `
+            <div class="hud-chip">${runTime.toFixed(1)}s</div>
+            <div class="hud-chip">UZILGAN: ${brokenCount}</div>
+          `;
+        } else if (currentMode === 'rang') {
+          hudStripEl.innerHTML = `
+            <div class="hud-chip callout"><span class="color-dot" style="background:${targetColor.fill}"></span>${targetColor.key}</div>
+            <div class="hud-chip">${rangTimer.toFixed(1)}s</div>
+            <div class="hud-chip">R:${rangRound}</div>
+          `;
+        } else if (currentMode === 'nuqta') {
+          hudStripEl.innerHTML = `
+            <div class="hud-chip">NUQTA: ${checkpointCount}</div>
+            <div class="hud-chip">${checkpointTimer.toFixed(1)}s</div>
+          `;
+        } else if (currentMode === 'taqib') {
+          hudStripEl.innerHTML = `
+            <div class="hud-chip">${runTime.toFixed(1)}s</div>
+            <div class="hud-chip">OVCHI: ${hunters.length}</div>
           `;
         }
-
-        const barrelLen = isSniper ? 126 : 118;
-        return `
-          <svg viewBox="0 0 140 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="rGrad_${index}" x1="14" y1="24" x2="124" y2="62" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="${pal.secondary}"/>
-                <stop offset="45%" stop-color="${pal.primary}"/>
-                <stop offset="85%" stop-color="${pal.accent}"/>
-                <stop offset="100%" stop-color="${pal.secondary}"/>
-              </linearGradient>
-              <radialGradient id="rGlow_${index}" cx="55%" cy="48%" r="58%">
-                <stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="140" height="92" rx="10" fill="url(#rGlow_${index})"/>
-            <ellipse cx="70" cy="80" rx="46" ry="4.5" fill="rgba(0,0,0,0.65)"/>
-            <!-- Stock -->
-            <path d="M12 36L28 38L34 52L14 55Z" fill="${pal.secondary}" stroke="${pal.primary}" stroke-width="1.3"/>
-            <!-- Grip -->
-            <path d="M48 48L42 70L55 72L61 48Z" fill="${pal.secondary}" stroke="#4b535c" stroke-width="1.2"/>
-            <!-- Curved Magazine -->
-            <path d="M65 48L72 71L85 68L78 48Z" fill="url(#rGrad_${index})" stroke="#2e343b" stroke-width="1.2"/>
-            <!-- Receiver & Handguard -->
-            <path d="M32 35H94L102 38H${barrelLen}V44H98L92 48H35Z" fill="url(#rGrad_${index})" stroke="#424a54" stroke-width="1.2"/>
-            <path d="M38 40H96" stroke="rgba(255,255,255,0.32)" stroke-width="1.3"/>
-            <!-- Scope / Sight Rail -->
-            <path d="M56 35V29H84V35" stroke="#6c7682" stroke-width="1.8" fill="none"/>
-            <rect x="60" y="25" width="20" height="5" rx="1.5" fill="#1d2228" stroke="${pal.accent}" stroke-width="1"/>
-            <!-- Muzzle -->
-            <rect x="${barrelLen - 2}" y="37" width="8" height="8" rx="1.5" fill="#2c323a"/>
-          </svg>
-        `;
       }
 
-      // 30 distinct real CS2 items: 1 knife + 2 distinct gloves placed first (positions 1..3),
-      // followed by 27 unique weapon skins (positions 4..30).
-      const FALLBACK_CS2_ITEMS = [
-        { id: "k01", name: "Karambit | Doppler", category: "Covert • Pichoq", price: 14500, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_knife_karambit_am_doppler_ruby_light_large.png" },
-        { id: "g01", name: "Sport Gloves | Vice", category: "Extraordinary • Qo'lqop", price: 18000, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/studded_sport_gloves_sp_sport_vice_light_large.png" },
-        { id: "g02", name: "Specialist Gloves | Crimson Kimono", category: "Extraordinary • Qo'lqop", price: 16200, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/specialist_gloves_sp_specialist_kimono_crimson_light_large.png" },
-        { id: "w01", name: "AK-47 | Redline", category: "Covert • Miltiq", price: 1200, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ak47_cu_ak47_cobra_light_large.png" },
-        { id: "w02", name: "M4A4 | Neo-Noir", category: "Covert • Miltiq", price: 1650, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_m4a1_gs_m4a1_neonoir_light_large.png" },
-        { id: "w03", name: "M4A1-S | Printstream", category: "Covert • Miltiq", price: 6200, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_m4a1_silencer_am_m4a1s_printstream_light_large.png" },
-        { id: "w04", name: "AWP | Atheris", category: "Restricted • Snayper", price: 850, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_awp_gs_awp_atheris_light_large.png" },
-        { id: "w05", name: "SSG 08 | Dragonfire", category: "Covert • Snayper", price: 1050, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ssg08_gs_ssg08_dragonfire_light_large.png" },
-        { id: "w06", name: "SCAR-20 | Cyrex", category: "Covert • Snayper", price: 740, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_scar20_cu_scar20_cyrex_light_large.png" },
-        { id: "w07", name: "G3SG1 | Flux", category: "Classified • Snayper", price: 610, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_g3sg1_cu_g3sg1_flux_light_large.png" },
-        { id: "w08", name: "Desert Eagle | Printstream", category: "Covert • To'pponcha", price: 2800, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_deagle_am_deagle_printstream_light_large.png" },
-        { id: "w09", name: "USP-S | Kill Confirmed", category: "Covert • To'pponcha", price: 3100, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_usp_silencer_cu_usp_kill_confirmed_light_large.png" },
-        { id: "w10", name: "Glock-18 | Vogue", category: "Classified • To'pponcha", price: 640, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_glock_gs_glock18_vogue_light_large.png" },
-        { id: "w11", name: "P250 | See Ya Later", category: "Classified • To'pponcha", price: 460, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_p250_cu_p250_see_ya_later_light_large.png" },
-        { id: "w12", name: "Five-SeveN | Angry Mob", category: "Classified • To'pponcha", price: 540, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_fiveseven_cu_fiveseven_angry_mob_light_large.png" },
-        { id: "w13", name: "Tec-9 | Fuel Injector", category: "Classified • To'pponcha", price: 580, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_tec9_cu_tec9_fuel_injector_light_large.png" },
-        { id: "w14", name: "CZ75-Auto | Victoria", category: "Covert • To'pponcha", price: 670, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_cz75a_cu_cz75_victoria_light_large.png" },
-        { id: "w15", name: "MP9 | Starlight Protector", category: "Classified • SMG", price: 780, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_mp9_gs_mp9_starlight_protector_light_large.png" },
-        { id: "w16", name: "MAC-10 | Neon Rider", category: "Covert • SMG", price: 690, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_mac10_cu_mac10_neon_rider_light_large.png" },
-        { id: "w17", name: "P90 | Asiimov", category: "Covert • SMG", price: 920, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_p90_cu_p90_asiimov_light_large.png" },
-        { id: "w18", name: "UMP-45 | Primal Saber", category: "Classified • SMG", price: 590, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_ump45_cu_ump45_primal_saber_light_large.png" },
-        { id: "w19", name: "MP7 | Bloodsport", category: "Classified • SMG", price: 630, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_mp7_cu_mp7_bloodsport_light_large.png" },
-        { id: "w20", name: "PP-Bizon | Osiris", category: "Restricted • SMG", price: 390, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_bizon_gs_bizon_osiris_light_large.png" },
-        { id: "w21", name: "FAMAS | Commemoration", category: "Covert • Miltiq", price: 820, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_famas_gs_famas_commemoration_light_large.png" },
-        { id: "w22", name: "Galil AR | Chatterbox", category: "Covert • Miltiq", price: 940, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_galilar_cu_galil_chatterbox_light_large.png" },
-        { id: "w23", name: "AUG | Akihabara Accept", category: "Covert • Miltiq", price: 5400, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_aug_cu_aug_akihabara_accept_light_large.png" },
-        { id: "w24", name: "SG 553 | Integrale", category: "Classified • Miltiq", price: 1120, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_sg556_am_sg553_integrale_light_large.png" },
-        { id: "w25", name: "XM1014 | Incinegator", category: "Classified • Miltiq", price: 490, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_xm1014_cu_xm1014_incinegator_light_large.png" },
-        { id: "w26", name: "MAG-7 | Justice", category: "Classified • Miltiq", price: 430, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_mag7_cu_mag7_justice_light_large.png" },
-        { id: "w27", name: "Negev | Power Loader", category: "Classified • Miltiq", price: 510, image: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/econ/default_generated/weapon_negev_cu_negev_power_loader_light_large.png" }
-      ];
-
-      function getFallbackSvgForItem(item) {
-        if (!item) return "";
-        if (ITEM_ARTWORK_SVGS[item.id]) return ITEM_ARTWORK_SVGS[item.id];
-        const idx = Math.max(0, FALLBACK_CS2_ITEMS.findIndex((f) => f.id === item.id));
-        return buildWeaponArtworkSvg(item, idx);
-      }
-
-      // Renders real ByMykel CSGO-API skin image when available and automatically falls back
-      // to rich, realistic multi-layered SVG artwork (never blank or broken image icons).
-      function renderItemArtwork(container, item) {
-        if (!container || !item) return;
-        container.innerHTML = "";
-
-        const fallbackHolder = document.createElement("div");
-        fallbackHolder.style.width = "100%";
-        fallbackHolder.style.height = "100%";
-        fallbackHolder.style.display = "flex";
-        fallbackHolder.style.alignItems = "center";
-        fallbackHolder.style.justifyContent = "center";
-        fallbackHolder.innerHTML = getFallbackSvgForItem(item);
-        container.appendChild(fallbackHolder);
-
-        const targetUrl = item.apiImage || item.image;
-        if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
-          return;
+      // 2.5D Drift Physics & Skid Marks
+      function stepCarPhysics(dt) {
+        const ctrl = getControlVector();
+        if (flickBoostTimer > 0) {
+          flickBoostTimer = Math.max(0, flickBoostTimer - dt);
         }
 
-        const img = document.createElement("img");
-        img.alt = item.name;
-        img.loading = "eager";
-        img.style.display = "none";
+        const speed = Math.hypot(car.vx, car.vy);
+        const targetAngle = ctrl.mag > 0.08 ? Math.atan2(ctrl.y, ctrl.x) : car.angle;
 
-        img.onload = function () {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-            fallbackHolder.style.display = "none";
-            img.style.display = "block";
+        // Shortest angular difference for aggressive snap-flick turning
+        let diff = targetAngle - car.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+
+        const turnRate = flickBoostTimer > 0 ? 15.5 : 10.5;
+        const maxStep = turnRate * dt;
+        if (ctrl.mag > 0.08) {
+          if (Math.abs(diff) <= maxStep) {
+            car.angle = targetAngle;
+          } else {
+            car.angle += Math.sign(diff) * maxStep;
           }
+        }
+
+        // Decoupled drift acceleration: heading snaps fast while velocity carries momentum laterally
+        const fwdX = Math.cos(car.angle);
+        const fwdY = Math.sin(car.angle);
+        const thrust = ctrl.mag * (flickBoostTimer > 0 ? 860 : 680);
+
+        car.vx += fwdX * thrust * dt;
+        car.vy += fwdY * thrust * dt;
+
+        // Lateral grip vs drift slip so car slides realistically and leaves skid marks
+        const rightX = -fwdY;
+        const rightY = fwdX;
+        const fwdVel = car.vx * fwdX + car.vy * fwdY;
+        const latVel = car.vx * rightX + car.vy * rightY;
+
+        const lateralGrip = Math.exp(-3.4 * dt);
+        const forwardDrag = Math.exp(-1.55 * dt);
+
+        const nextFwd = fwdVel * forwardDrag;
+        const nextLat = latVel * lateralGrip;
+
+        car.vx = fwdX * nextFwd + rightX * nextLat;
+        car.vy = fwdY * nextFwd + rightY * nextLat;
+
+        const maxSpeed = 370;
+        const newSpeed = Math.hypot(car.vx, car.vy);
+        if (newSpeed > maxSpeed) {
+          car.vx = (car.vx / newSpeed) * maxSpeed;
+          car.vy = (car.vy / newSpeed) * maxSpeed;
+        }
+
+        car.x += car.vx * dt;
+        car.y += car.vy * dt;
+        clampCarInsideArena();
+
+        // Persistent tire skid marks when drifting or moving briskly
+        const slipRatio = newSpeed > 40 ? Math.abs(nextLat) / newSpeed : 0;
+        const shouldSkid = newSpeed > 75 && (slipRatio > 0.16 || Math.abs(diff) > 0.35 || flickBoostTimer > 0);
+
+        const rearOffset = -car.w * 0.36;
+        const trackHalf = car.h * 0.42;
+        const rearCenterX = car.x + fwdX * rearOffset;
+        const rearCenterY = car.y + fwdY * rearOffset;
+        const rearL = {
+          x: rearCenterX - rightX * trackHalf,
+          y: rearCenterY - rightY * trackHalf
+        };
+        const rearR = {
+          x: rearCenterX + rightX * trackHalf,
+          y: rearCenterY + rightY * trackHalf
         };
 
-        img.onerror = function () {
-          img.style.display = "none";
-          fallbackHolder.style.display = "flex";
-        };
+        if (shouldSkid && car.prevRearL && car.prevRearR) {
+          skidCtx.save();
+          skidCtx.strokeStyle = 'rgba(0, 0, 0, 0.34)';
+          skidCtx.lineWidth = 2.4;
+          skidCtx.lineCap = 'round';
 
-        img.src = targetUrl;
-        container.appendChild(img);
-      }
+          skidCtx.beginPath();
+          skidCtx.moveTo(car.prevRearL.x, car.prevRearL.y);
+          skidCtx.lineTo(rearL.x, rearL.y);
+          skidCtx.stroke();
 
-      // ==========================================
-      // 2. TELEGRAM & USER IDENTITY HELPERS
-      // ==========================================
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-
-      function extractTelegramIdentity() {
-        const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-        if (tgUser && typeof tgUser === "object") {
-          const first = typeof tgUser.first_name === "string" ? tgUser.first_name.trim() : "";
-          const last = typeof tgUser.last_name === "string" ? tgUser.last_name.trim() : "";
-          const fullName = [first, last].filter(Boolean).join(" ").trim();
-          const usernameRaw = typeof tgUser.username === "string" ? tgUser.username.trim().replace(/^@+/, "") : "";
-          const idPart = tgUser.id ? String(tgUser.id) : "";
-          const uid = (usernameRaw || idPart || "guest").toLowerCase();
-          const photoUrl = typeof tgUser.photo_url === "string" && /^https?:\/\//i.test(tgUser.photo_url.trim())
-            ? tgUser.photo_url.trim()
-            : "";
-          return {
-            uid,
-            username: usernameRaw ? "@" + usernameRaw.toLowerCase() : (idPart ? "@user_" + idPart : "@guest"),
-            displayName: fullName || (usernameRaw ? "@" + usernameRaw : "Foydalanuvchi"),
-            photoUrl
-          };
+          skidCtx.beginPath();
+          skidCtx.moveTo(car.prevRearR.x, car.prevRearR.y);
+          skidCtx.lineTo(rearR.x, rearR.y);
+          skidCtx.stroke();
+          skidCtx.restore();
         }
 
-        let sessionId = "";
-        try {
-          sessionId = window.sessionStorage.getItem(STORAGE_PREFIX + "SESSION_UID") || "";
-          if (!sessionId) {
-            sessionId = "sess_" + Math.random().toString(36).slice(2, 9);
-            window.sessionStorage.setItem(STORAGE_PREFIX + "SESSION_UID", sessionId);
-          }
-        } catch (_) {
-          sessionId = "guest_session";
-        }
-        return {
-          uid: sessionId.toLowerCase(),
-          username: "@guest",
-          displayName: "Foydalanuvchi",
-          photoUrl: ""
-        };
+        car.prevRearL = rearL;
+        car.prevRearR = rearR;
       }
 
-      const currentUser = extractTelegramIdentity();
-
-      function isTrzelanaUser() {
-        const cleanUser = currentUser.username.replace(/^@+/, "").toLowerCase();
-        return cleanUser === "trzelana" || currentUser.uid === "trzelana";
-      }
-
-      function getInitialBalanceForUser() {
-        return isTrzelanaUser() ? 100000 : 0;
-      }
-
-      function userStorageKey(suffix) {
-        return STORAGE_PREFIX + "USER_" + encodeURIComponent(currentUser.uid) + "_" + suffix;
-      }
-
-      function formatNum(n) {
-        const num = Math.max(0, Math.floor(Number(n) || 0));
-        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-      }
-
-      function calculateSomFromDiamonds(diamonds) {
-        const d = Math.max(0, Math.floor(Number(diamonds) || 0));
-        return Math.round((d * TOPUP_BASE_SOM) / TOPUP_BASE_DIAMONDS);
-      }
-
-      function getInitials(name) {
-        const parts = String(name || "DU").replace(/^@+/, "").trim().split(/\s+/);
-        if (parts.length >= 2) {
-          return (parts[0][0] + parts[1][0]).toUpperCase();
-        }
-        return (parts[0] || "DU").slice(0, 2).toUpperCase();
-      }
-
-      // ==========================================
-      // 3. STATE & CROSS-TAB BROADCAST SYNC
-      // ==========================================
-      const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
-
-      function readStoredState() {
-        const verified = window.localStorage.getItem(userStorageKey("VERIFIED")) === "1";
-        const rawBal = window.localStorage.getItem(userStorageKey("BALANCE"));
-        let balance = getInitialBalanceForUser();
-        if (rawBal !== null && Number.isFinite(Number(rawBal))) {
-          balance = Math.max(0, Math.floor(Number(rawBal)));
-        }
-
-        let inventory = [];
-        try {
-          const rawInv = window.localStorage.getItem(userStorageKey("INVENTORY"));
-          if (rawInv) {
-            const parsed = JSON.parse(rawInv);
-            if (Array.isArray(parsed)) {
-              inventory = parsed.filter((item) => item && item.invId && item.name);
-            }
-          }
-        } catch (_) {
-          inventory = [];
-        }
-
-        return { verified, balance, inventory };
-      }
-
-      const initialState = readStoredState();
-      let isVerified = initialState.verified;
-      let balance = initialState.balance;
-      let inventory = initialState.inventory;
-      let shopCatalog = FALLBACK_CS2_ITEMS.slice(0, 30);
-
-      function saveUserState(broadcast) {
-        try {
-          window.localStorage.setItem(userStorageKey("VERIFIED"), isVerified ? "1" : "0");
-          window.localStorage.setItem(userStorageKey("BALANCE"), String(Math.max(0, Math.floor(balance))));
-          window.localStorage.setItem(userStorageKey("INVENTORY"), JSON.stringify(inventory));
-        } catch (err) {
-          console.error("Storage error:", err);
-        }
-
-        renderBalances();
-        renderInventory();
-        renderUpgraderState();
-        renderShopCatalog();
-
-        if (broadcast !== false) {
-          const payload = {
-            type: "USER_STATE_SYNC",
-            uid: currentUser.uid,
-            balance,
-            inventory,
-            verified: isVerified,
-            ts: Date.now()
-          };
-          if (channel) {
-            try { channel.postMessage(payload); } catch (_) {}
-          }
-        }
-      }
-
-      // ==========================================
-      // 4. DOM REFERENCES & STATUS BANNER
-      // ==========================================
-      const splashScreen = document.getElementById("splashScreen");
-      const verifyScreen = document.getElementById("verifyScreen");
-      const appShell = document.getElementById("appShell");
-      const statusBanner = document.getElementById("statusBanner");
-      const phoneVerifyForm = document.getElementById("phoneVerifyForm");
-      const phoneInput = document.getElementById("phoneInput");
-      const verifyError = document.getElementById("verifyError");
-
-      const topUserName = document.getElementById("topUserName");
-      const homeBalanceVal = document.getElementById("homeBalanceVal");
-      const crashBalBadge = document.getElementById("crashBalBadge");
-      const minesBalBadge = document.getElementById("minesBalBadge");
-      const upgraderBalBadge = document.getElementById("upgraderBalBadge");
-      const shopBalBadge = document.getElementById("shopBalBadge");
-      const profileBalanceVal = document.getElementById("profileBalanceVal");
-      const profileSkinsCountVal = document.getElementById("profileSkinsCountVal");
-
-      let bannerTimer = null;
-      function showTemporaryBanner(message) {
-        if (!statusBanner) return;
-        statusBanner.textContent = message || "Muvaffaqiyatli o'tdi";
-        statusBanner.classList.add("visible");
-        if (bannerTimer) clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(() => {
-          statusBanner.classList.remove("visible");
-        }, 3000);
-      }
-
-      function renderBalances() {
-        const formatted = formatNum(balance);
-        if (homeBalanceVal) homeBalanceVal.textContent = formatted;
-        if (crashBalBadge) crashBalBadge.textContent = formatted;
-        if (minesBalBadge) minesBalBadge.textContent = formatted;
-        if (upgraderBalBadge) upgraderBalBadge.textContent = formatted;
-        if (shopBalBadge) shopBalBadge.textContent = formatted;
-        if (profileBalanceVal) profileBalanceVal.textContent = formatted;
-        if (profileSkinsCountVal) profileSkinsCountVal.textContent = String(inventory.length);
-      }
-
-      // ==========================================
-      // 5. SPLASH & ONE-TIME PHONE VERIFICATION
-      // ==========================================
-      function enterMainApp() {
-        if (verifyScreen) verifyScreen.classList.remove("active");
-        if (appShell) appShell.classList.add("active");
-        renderBalances();
-        renderInventory();
-        renderUpgraderState();
-        renderShopCatalog();
-        resizeCrashCanvas();
-      }
-
-      function showVerificationGate() {
-        if (appShell) appShell.classList.remove("active");
-        if (verifyScreen) verifyScreen.classList.add("active");
-      }
-
-      if (phoneInput) {
-        phoneInput.addEventListener("input", () => {
-          const digits = phoneInput.value.replace(/\D/g, "").slice(0, 9);
-          let out = "";
-          if (digits.length > 0) out += digits.slice(0, 2);
-          if (digits.length > 2) out += " " + digits.slice(2, 5);
-          if (digits.length > 5) out += " " + digits.slice(5, 7);
-          if (digits.length > 7) out += " " + digits.slice(7, 9);
-          phoneInput.value = out;
-          if (verifyError) verifyError.textContent = "";
-        });
-      }
-
-      if (phoneVerifyForm) {
-        phoneVerifyForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const digits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
-          if (digits.length !== 9) {
-            if (verifyError) {
-              verifyError.textContent = "9 ta raqamdan iborat telefon raqamini kiriting.";
-            }
-            return;
-          }
-          isVerified = true;
-          saveUserState(true);
-          showTemporaryBanner("Muvaffaqiyatli o'tdi");
-          enterMainApp();
-        });
-      }
-
-      window.addEventListener("load", () => {
-        try {
-          if (tg) {
-            tg.ready();
-            tg.expand();
-          }
-        } catch (_) {}
-
-        setTimeout(() => {
-          if (splashScreen) splashScreen.classList.add("hidden");
-          if (isVerified) {
-            enterMainApp();
-          } else {
-            showVerificationGate();
-          }
-        }, 650);
-      });
-
-      // ==========================================
-      // 6. BOTTOM NAVIGATION & STAGE ROUTING
-      // ==========================================
-      const navTabs = document.querySelectorAll(".nav-tab");
-      const tabPanels = {
-        home: document.getElementById("panel-home"),
-        games: document.getElementById("panel-games"),
-        inventory: document.getElementById("panel-inventory"),
-        profile: document.getElementById("panel-profile")
-      };
-
-      function switchTab(tabName) {
-        if (!tabPanels[tabName]) return;
-        navTabs.forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-        });
-        Object.keys(tabPanels).forEach((key) => {
-          tabPanels[key].classList.toggle("active", key === tabName);
-        });
-        if (tabName === "games") {
-          resizeCrashCanvas();
-          renderShopCatalog();
-        }
-        if (tabName === "inventory") {
-          renderInventory();
-        }
-        if (tabName === "profile") {
-          renderProfile();
-        }
-      }
-
-      navTabs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          switchTab(btn.getAttribute("data-tab"));
-        });
-      });
-
-      const gamesMenuView = document.getElementById("gamesMenuView");
-      const stageMap = {
-        crash: document.getElementById("stage-crash"),
-        mines: document.getElementById("stage-mines"),
-        upgrader: document.getElementById("stage-upgrader"),
-        shop: document.getElementById("stage-shop")
-      };
-
-      function openGameStage(stageName) {
-        if (!stageMap[stageName]) return;
-        if (gamesMenuView) gamesMenuView.style.display = "none";
-        Object.keys(stageMap).forEach((k) => {
-          if (stageMap[k]) stageMap[k].classList.toggle("open", k === stageName);
-        });
-        if (stageName === "crash") {
-          resizeCrashCanvas();
-          renderCrashLiveBets();
-        }
-        if (stageName === "mines") {
-          updateMinesLiveStats();
-        }
-        if (stageName === "upgrader") {
-          renderUpgraderState();
-        }
-        if (stageName === "shop") {
-          renderShopCatalog();
-        }
-      }
-
-      function backToGamesMenu() {
-        Object.keys(stageMap).forEach((k) => {
-          if (stageMap[k]) stageMap[k].classList.remove("open");
-        });
-        if (gamesMenuView) gamesMenuView.style.display = "block";
-      }
-
-      document.querySelectorAll("[data-open-stage]").forEach((tile) => {
-        tile.addEventListener("click", () => {
-          openGameStage(tile.getAttribute("data-open-stage"));
-        });
-      });
-
-      document.querySelectorAll("[data-back-menu]").forEach((btn) => {
-        btn.addEventListener("click", backToGamesMenu);
-      });
-
-      // ==========================================
-      // 7. BOSH SAHIFA: TOP-UP & WITHDRAW LOGIC
-      // ==========================================
-      const toggleTopupBtn = document.getElementById("toggleTopupBtn");
-      const toggleWithdrawBtn = document.getElementById("toggleWithdrawBtn");
-      const topupPanel = document.getElementById("topupPanel");
-      const withdrawPanel = document.getElementById("withdrawPanel");
-      const topupDiamondsInput = document.getElementById("topupDiamondsInput");
-      const calcDiamondsLabel = document.getElementById("calcDiamondsLabel");
-      const calcSomValue = document.getElementById("calcSomValue");
-      const showCardReceiptBtn = document.getElementById("showCardReceiptBtn");
-      const cardReceiptPanel = document.getElementById("cardReceiptPanel");
-      const receiptAmountText = document.getElementById("receiptAmountText");
-      const confirmFakePaymentBtn = document.getElementById("confirmFakePaymentBtn");
-      const fakePaymentAlert = document.getElementById("fakePaymentAlert");
-      const presetChips = document.querySelectorAll(".preset-chip");
-
-      function updateTopupCalculation() {
-        const diamonds = Math.max(1, Math.floor(Number(topupDiamondsInput ? topupDiamondsInput.value : 15) || 15));
-        const som = calculateSomFromDiamonds(diamonds);
-        if (calcDiamondsLabel) calcDiamondsLabel.textContent = formatNum(diamonds) + " almaz";
-        if (calcSomValue) calcSomValue.textContent = formatNum(som) + " so'm";
-        if (receiptAmountText) {
-          receiptAmountText.textContent = "O'tkazma summasi: " + formatNum(som) + " so'm (" + formatNum(diamonds) + " almaz)";
-        }
-        presetChips.forEach((chip) => {
-          const chipVal = Number(chip.getAttribute("data-diamonds"));
-          chip.classList.toggle("active", chipVal === diamonds);
-        });
-      }
-
-      if (toggleTopupBtn) {
-        toggleTopupBtn.addEventListener("click", () => {
-          if (withdrawPanel) withdrawPanel.classList.remove("open");
-          if (topupPanel) topupPanel.classList.toggle("open");
-          updateTopupCalculation();
-        });
-      }
-
-      if (toggleWithdrawBtn) {
-        toggleWithdrawBtn.addEventListener("click", () => {
-          if (topupPanel) topupPanel.classList.remove("open");
-          if (withdrawPanel) withdrawPanel.classList.toggle("open");
-        });
-      }
-
-      if (topupDiamondsInput) {
-        topupDiamondsInput.addEventListener("input", () => {
-          if (fakePaymentAlert) fakePaymentAlert.classList.remove("open");
-          updateTopupCalculation();
-        });
-      }
-
-      presetChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const val = Number(chip.getAttribute("data-diamonds")) || 15;
-          if (topupDiamondsInput) topupDiamondsInput.value = String(val);
-          if (fakePaymentAlert) fakePaymentAlert.classList.remove("open");
-          updateTopupCalculation();
-        });
-      });
-
-      if (showCardReceiptBtn) {
-        showCardReceiptBtn.addEventListener("click", () => {
-          updateTopupCalculation();
-          if (fakePaymentAlert) fakePaymentAlert.classList.remove("open");
-          if (cardReceiptPanel) cardReceiptPanel.classList.add("open");
-        });
-      }
-
-      if (confirmFakePaymentBtn) {
-        confirmFakePaymentBtn.addEventListener("click", () => {
-          updateTopupCalculation();
-          if (fakePaymentAlert) {
-            fakePaymentAlert.textContent = "Siz soxta to'lov qildingiz bizning mablag'imizga haqiqiy pul tushmadi.";
-            fakePaymentAlert.classList.add("open");
-          }
-        });
-      }
-
-      // ==========================================
-      // 8. STAKE & BALANCE GATING HELPER
-      // ==========================================
-      function validateStakeAmount(rawStake, gateEl) {
-        const stake = Math.floor(Number(rawStake) || 0);
-        if (balance <= 0) {
-          if (gateEl) {
-            gateEl.textContent = "Balansingizda 0 almaz mavjud. O'yin uchun balans yetarli emas.";
-            gateEl.style.display = "block";
-          }
-          return null;
-        }
-        if (stake < MIN_STAKE || stake > MAX_STAKE) {
-          if (gateEl) {
-            gateEl.textContent = "Stavka 10 dan 100 000 gacha bo'lishi kerak.";
-            gateEl.style.display = "block";
-          }
-          return null;
-        }
-        if (stake > balance) {
-          if (gateEl) {
-            gateEl.textContent = "Balans yetarli emas (mavjud: " + formatNum(balance) + " almaz).";
-            gateEl.style.display = "block";
-          }
-          return null;
-        }
-        if (gateEl) {
-          gateEl.textContent = "";
-          gateEl.style.display = "none";
-        }
-        return stake;
-      }
-
-      // ==========================================
-      // 9. MINALAR GAME LOGIC (5x5 CLASSIC)
-      // ==========================================
-      const minesStakeInput = document.getElementById("minesStakeInput");
-      const minesCountSelect = document.getElementById("minesCountSelect");
-      const minesStartBtn = document.getElementById("minesStartBtn");
-      const minesCashoutBtn = document.getElementById("minesCashoutBtn");
-      const minesGateMsg = document.getElementById("minesGateMsg");
-      const minesStatusMsg = document.getElementById("minesStatusMsg");
-      const minesBoard = document.getElementById("minesBoard");
-      const minesMultVal = document.getElementById("minesMultVal");
-      const minesPotentialVal = document.getElementById("minesPotentialVal");
-
-      let minesActive = false;
-      let minesStake = 0;
-      let minesCount = 3;
-      let minePositions = new Set();
-      let revealedSafe = new Set();
-      let explodedTile = -1;
-
-      function computeMinesMultiplier(safeCount, totalMines) {
-        if (safeCount <= 0) return 1;
-        let mult = 1;
-        const totalCells = 25;
-        for (let i = 0; i < safeCount; i++) {
-          const remainingCells = totalCells - i;
-          const remainingSafe = totalCells - totalMines - i;
-          mult *= remainingCells / Math.max(1, remainingSafe);
-        }
-        return Number((mult * 0.96).toFixed(2));
-      }
-
-      function updateMinesLiveStats() {
-        const activeMult = minesActive && revealedSafe.size > 0
-          ? computeMinesMultiplier(revealedSafe.size, minesCount)
-          : 1.0;
-        const activePayout = minesActive && revealedSafe.size > 0
-          ? Math.floor(minesStake * activeMult)
-          : 0;
-
-        if (minesMultVal) minesMultVal.textContent = activeMult.toFixed(2) + "x";
-        if (minesPotentialVal) minesPotentialVal.textContent = formatNum(activePayout) + " almaz";
-
-        if (minesCashoutBtn) {
-          minesCashoutBtn.disabled = !minesActive || revealedSafe.size === 0;
-          minesCashoutBtn.textContent = revealedSafe.size > 0
-            ? "Pulni yechish (" + formatNum(activePayout) + ")"
-            : "Pulni yechish";
-        }
-        if (minesStartBtn) {
-          minesStartBtn.disabled = minesActive;
-        }
-      }
-
-      function renderMinesBoard() {
-        if (!minesBoard) return;
-        minesBoard.innerHTML = "";
-        for (let idx = 0; idx < 25; idx++) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mine-tile";
-          const isSafe = revealedSafe.has(idx);
-          const isBoom = explodedTile === idx || (!minesActive && explodedTile !== -1 && minePositions.has(idx));
-
-          if (isBoom) {
-            btn.classList.add("boom");
-            btn.textContent = "💣";
-          } else if (isSafe) {
-            btn.classList.add("safe");
-            btn.textContent = "💎";
-          } else {
-            btn.textContent = "•";
-          }
-
-          btn.disabled = !minesActive || isSafe || isBoom;
-          btn.addEventListener("click", () => handleMineTileClick(idx));
-          minesBoard.appendChild(btn);
-        }
-        updateMinesLiveStats();
-      }
-
-      function handleMineTileClick(idx) {
-        if (!minesActive || revealedSafe.has(idx)) return;
-        if (minePositions.has(idx)) {
-          minesActive = false;
-          explodedTile = idx;
-          if (minesStatusMsg) {
-            minesStatusMsg.textContent = "Portladi! Minaga tushdingiz, stavka kuyib ketdi.";
-            minesStatusMsg.style.display = "block";
-          }
-          renderMinesBoard();
-          return;
-        }
-
-        revealedSafe.add(idx);
-        const mult = computeMinesMultiplier(revealedSafe.size, minesCount);
-        const payout = Math.floor(minesStake * mult);
-
-        if (minesStatusMsg) {
-          minesStatusMsg.textContent = "Xavfsiz! " + revealedSafe.size + " ta katak ochildi (" + mult.toFixed(2) + "x → " + formatNum(payout) + " almaz)";
-          minesStatusMsg.style.display = "block";
-        }
-
-        if (revealedSafe.size >= 25 - minesCount) {
-          cashoutMines();
-        } else {
-          renderMinesBoard();
-        }
-      }
-
-      function cashoutMines() {
-        if (!minesActive || revealedSafe.size === 0) return;
-        const mult = computeMinesMultiplier(revealedSafe.size, minesCount);
-        const payout = Math.floor(minesStake * mult);
-        minesActive = false;
-        balance += payout;
-        saveUserState(true);
-        if (minesStatusMsg) {
-          minesStatusMsg.textContent = "Pul yechildi: +" + formatNum(payout) + " almaz (" + mult.toFixed(2) + "x)";
-          minesStatusMsg.style.display = "block";
-        }
-        renderMinesBoard();
-      }
-
-      document.querySelectorAll("[data-mines-quick]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (minesActive) return;
-          const val = Number(btn.getAttribute("data-mines-quick")) || 100;
-          if (minesStakeInput) minesStakeInput.value = String(val);
-        });
-      });
-
-      if (minesStartBtn) {
-        minesStartBtn.addEventListener("click", () => {
-          const validStake = validateStakeAmount(minesStakeInput ? minesStakeInput.value : 0, minesGateMsg);
-          if (validStake === null) return;
-
-          balance -= validStake;
-          saveUserState(true);
-
-          minesStake = validStake;
-          minesCount = Math.max(1, Math.min(24, Number(minesCountSelect ? minesCountSelect.value : 3) || 3));
-          minePositions = new Set();
-          while (minePositions.size < minesCount) {
-            minePositions.add(Math.floor(Math.random() * 25));
-          }
-          revealedSafe = new Set();
-          explodedTile = -1;
-          minesActive = true;
-
-          if (minesStatusMsg) {
-            minesStatusMsg.textContent = "Raund boshlandi (" + minesCount + " ta mina). Katak tanlang.";
-            minesStatusMsg.style.display = "block";
-          }
-          renderMinesBoard();
-        });
-      }
-
-      if (minesCashoutBtn) {
-        minesCashoutBtn.addEventListener("click", cashoutMines);
-      }
-
-      renderMinesBoard();
-
-      // ==========================================
-      // 10. CRASH GAME (900.00x CAP + GRAPH + SYNCED BETS)
-      // ==========================================
-      const crashCanvas = document.getElementById("crashCanvas");
-      const crashMultText = document.getElementById("crashMultText");
-      const crashPhaseText = document.getElementById("crashPhaseText");
-      const crashHistoryStrip = document.getElementById("crashHistoryStrip");
-      const crashStakeInput = document.getElementById("crashStakeInput");
-      const crashAutoInput = document.getElementById("crashAutoInput");
-      const crashPlaceBetBtn = document.getElementById("crashPlaceBetBtn");
-      const crashCashoutBtn = document.getElementById("crashCashoutBtn");
-      const crashGateMsg = document.getElementById("crashGateMsg");
-      const crashStatusMsg = document.getElementById("crashStatusMsg");
-      const crashLiveBetsList = document.getElementById("crashLiveBetsList");
-
-      const BOT_PLAYERS = [
-        "@azizbek_cs",
-        "@nodir_uz",
-        "@sardor_pro",
-        "@jasur_77",
-        "@dilshod_x"
-      ];
-
-      let crashRoundId = 1;
-      let crashPhase = "BETTING";
-      let crashMultiplier = 1.0;
-      let crashPoint = 3.25;
-      let crashPhaseStart = Date.now();
-      let crashTrajectory = [{ t: 0, m: 1.0 }];
-      let crashHistory = [1.84, 3.42, 1.28, 7.65, 2.19];
-      let myCrashBet = null;
-      let liveCrashBets = [];
-
-      function renderCrashHistory() {
-        if (!crashHistoryStrip) return;
-        crashHistoryStrip.innerHTML = "";
-        crashHistory.slice(0, 8).forEach((val) => {
-          const pill = document.createElement("span");
-          pill.className = "crash-hist-pill" + (val < 1.5 ? " low" : "");
-          pill.textContent = Number(val).toFixed(2) + "x";
-          crashHistoryStrip.appendChild(pill);
-        });
-      }
-
-      function generateCrashPoint() {
-        const roll = Math.random();
-        if (roll < 0.04) return 1.08;
-        if (roll < 0.992) {
-          const raw = 1 / Math.max(0.015, Math.random());
-          return Number(Math.min(18.5, Math.max(1.2, raw)).toFixed(2));
-        }
-        const high = 25 + Math.random() * (CRASH_MAX_MULT - 25);
-        return Number(Math.min(CRASH_MAX_MULT, high).toFixed(2));
-      }
-
-      function seedBotBetsForRound() {
-        const list = [];
-        const count = 3 + Math.floor(Math.random() * 3);
-        for (let i = 0; i < count; i++) {
-          const handle = BOT_PLAYERS[i % BOT_PLAYERS.length];
-          const stake = [50, 100, 250, 500, 1200][Math.floor(Math.random() * 5)];
-          const targetCashout = Number((1.3 + Math.random() * 4.5).toFixed(2));
-          list.push({
-            id: "bot_" + crashRoundId + "_" + i,
-            uid: "bot_" + i,
-            label: handle,
-            stake,
-            targetCashout,
-            cashedOutAt: null,
-            isBot: true
-          });
-        }
-        return list;
-      }
-
-      function broadcastCrashBets() {
-        try {
-          const compact = liveCrashBets
-            .filter((b) => !b.isBot)
-            .map((b) => ({
-              id: b.id,
-              uid: b.uid,
-              label: b.label,
-              stake: b.stake,
-              targetCashout: b.targetCashout,
-              cashedOutAt: b.cashedOutAt,
-              roundId: crashRoundId
-            }));
-          window.localStorage.setItem(
-            CRASH_SHARED_KEY,
-            JSON.stringify({ roundId: crashRoundId, bets: compact, ts: Date.now() })
-          );
-          if (channel) {
-            channel.postMessage({
-              type: "CRASH_BETS_SYNC",
-              roundId: crashRoundId,
-              bets: compact
-            });
-          }
-        } catch (_) {}
-      }
-
-      function mergeExternalCrashBets(roundId, externalList) {
-        if (roundId !== crashRoundId || !Array.isArray(externalList)) return;
-        const bots = liveCrashBets.filter((b) => b.isBot);
-        const byId = new Map();
-        liveCrashBets.filter((b) => !b.isBot).forEach((b) => byId.set(b.id, b));
-        externalList.forEach((ext) => {
-          if (!ext || !ext.id) return;
-          byId.set(ext.id, Object.assign({}, byId.get(ext.id) || {}, ext, { isBot: false }));
-        });
-        liveCrashBets = bots.concat(Array.from(byId.values()));
-        renderCrashLiveBets();
-      }
-
-      function renderCrashLiveBets() {
-        if (!crashLiveBetsList) return;
-        crashLiveBetsList.innerHTML = "";
-        if (liveCrashBets.length === 0) {
-          const empty = document.createElement("div");
-          empty.style.fontSize = "12px";
-          empty.style.color = "var(--text-muted)";
-          empty.textContent = "Hozircha stavkalar yo'q";
-          crashLiveBetsList.appendChild(empty);
-          return;
-        }
-
-        liveCrashBets.forEach((bet) => {
-          const row = document.createElement("div");
-          row.className = "live-bet-row";
-
-          const left = document.createElement("span");
-          left.style.fontWeight = "700";
-          left.textContent = bet.label + " — " + formatNum(bet.stake);
-
-          const right = document.createElement("span");
-          right.style.fontWeight = "800";
-          if (bet.cashedOutAt) {
-            right.style.color = "var(--accent)";
-            right.textContent = bet.cashedOutAt.toFixed(2) + "x";
-          } else if (crashPhase === "CRASHED") {
-            right.style.color = "#ff8a95";
-            right.textContent = "Portladi";
-          } else {
-            right.style.color = "var(--text-muted)";
-            right.textContent = "Uchishda";
-          }
-
-          row.appendChild(left);
-          row.appendChild(right);
-          crashLiveBetsList.appendChild(row);
-        });
-      }
-
-      function startCrashBettingPhase() {
-        crashPhase = "BETTING";
-        crashMultiplier = 1.0;
-        crashPoint = generateCrashPoint();
-        crashPhaseStart = Date.now();
-        crashTrajectory = [{ t: 0, m: 1.0 }];
-        myCrashBet = null;
-        liveCrashBets = seedBotBetsForRound();
-        if (crashMultText) {
-          crashMultText.textContent = "1.00x";
-          crashMultText.classList.remove("crashed");
-        }
-        if (crashPhaseText) crashPhaseText.textContent = "Kutilmoqda";
-        if (crashPlaceBetBtn) crashPlaceBetBtn.disabled = false;
-        if (crashCashoutBtn) crashCashoutBtn.disabled = true;
-        renderCrashHistory();
-        renderCrashLiveBets();
-        broadcastCrashBets();
-      }
-
-      function startCrashRunningPhase() {
-        crashPhase = "RUNNING";
-        crashMultiplier = 1.0;
-        crashPhaseStart = Date.now();
-        crashTrajectory = [{ t: 0, m: 1.0 }];
-        if (crashPlaceBetBtn) crashPlaceBetBtn.disabled = true;
-        if (crashCashoutBtn) crashCashoutBtn.disabled = !myCrashBet || myCrashBet.cashedOut;
-        if (crashPhaseText) crashPhaseText.textContent = "Uchish • Maks 900.00x";
-      }
-
-      function triggerCrashExplosion() {
-        crashPhase = "CRASHED";
-        crashMultiplier = Math.min(CRASH_MAX_MULT, crashPoint);
-        crashPhaseStart = Date.now();
-        crashHistory.unshift(crashMultiplier);
-        if (crashHistory.length > 10) crashHistory.pop();
-
-        if (crashMultText) {
-          crashMultText.textContent = crashMultiplier.toFixed(2) + "x";
-          crashMultText.classList.add("crashed");
-        }
-        if (crashPhaseText) crashPhaseText.textContent = "Portladi (" + crashMultiplier.toFixed(2) + "x)";
-        if (crashPlaceBetBtn) crashPlaceBetBtn.disabled = true;
-        if (crashCashoutBtn) crashCashoutBtn.disabled = true;
-
-        if (myCrashBet && !myCrashBet.cashedOut && crashStatusMsg) {
-          crashStatusMsg.textContent = "Portladi! " + crashMultiplier.toFixed(2) + "x da to'xtadi, stavka kuyib ketdi.";
-          crashStatusMsg.style.display = "block";
-        }
-        myCrashBet = null;
-        renderCrashHistory();
-        renderCrashLiveBets();
-      }
-
-      function cashoutMyCrashBet() {
-        if (crashPhase !== "RUNNING" || !myCrashBet || myCrashBet.cashedOut) return;
-        const multNow = Number(Math.min(CRASH_MAX_MULT, crashMultiplier).toFixed(2));
-        const payout = Math.floor(myCrashBet.stake * multNow);
-        myCrashBet.cashedOut = true;
-        myCrashBet.payoutMult = multNow;
-
-        balance += payout;
-        saveUserState(true);
-
-        const ownEntry = liveCrashBets.find((b) => b.id === myCrashBet.id);
-        if (ownEntry) ownEntry.cashedOutAt = multNow;
-
-        if (crashCashoutBtn) crashCashoutBtn.disabled = true;
-        if (crashStatusMsg) {
-          crashStatusMsg.textContent = "Yechib olindi: +" + formatNum(payout) + " almaz (" + multNow.toFixed(2) + "x)";
-          crashStatusMsg.style.display = "block";
-        }
-        renderCrashLiveBets();
-        broadcastCrashBets();
-      }
-
-      document.querySelectorAll("[data-crash-quick]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (myCrashBet || crashPhase !== "BETTING") return;
-          const val = Number(btn.getAttribute("data-crash-quick")) || 100;
-          if (crashStakeInput) crashStakeInput.value = String(val);
-        });
-      });
-
-      if (crashPlaceBetBtn) {
-        crashPlaceBetBtn.addEventListener("click", () => {
-          if (crashPhase !== "BETTING") {
-            if (crashGateMsg) {
-              crashGateMsg.textContent = "Stavka faqat Kutilmoqda bosqichida qabul qilinadi.";
-              crashGateMsg.style.display = "block";
-            }
-            return;
-          }
-          if (myCrashBet) return;
-
-          const validStake = validateStakeAmount(crashStakeInput ? crashStakeInput.value : 0, crashGateMsg);
-          if (validStake === null) return;
-
-          const autoVal = Math.max(1.05, Math.min(CRASH_MAX_MULT, Number(crashAutoInput ? crashAutoInput.value : 2.0) || 2.0));
-          balance -= validStake;
-          saveUserState(true);
-
-          const betId = "bet_" + currentUser.uid + "_" + crashRoundId + "_" + Date.now();
-          const displayLabel = currentUser.username !== "@guest" ? currentUser.username : currentUser.displayName;
-          myCrashBet = {
-            id: betId,
-            uid: currentUser.uid,
-            stake: validStake,
-            autoCashout: autoVal,
-            cashedOut: false,
-            payoutMult: null
-          };
-
-          liveCrashBets.push({
-            id: betId,
-            uid: currentUser.uid,
-            label: displayLabel,
-            stake: validStake,
-            targetCashout: autoVal,
-            cashedOutAt: null,
-            isBot: false
-          });
-
-          if (crashPlaceBetBtn) crashPlaceBetBtn.disabled = true;
-          if (crashStatusMsg) {
-            crashStatusMsg.textContent = "Stavka qabul qilindi: " + formatNum(validStake) + " almaz (Avto: " + autoVal.toFixed(2) + "x)";
-            crashStatusMsg.style.display = "block";
-          }
-
-          renderCrashLiveBets();
-          broadcastCrashBets();
-        });
-      }
-
-      if (crashCashoutBtn) {
-        crashCashoutBtn.addEventListener("click", cashoutMyCrashBet);
-      }
-
-      function resizeCrashCanvas() {
-        if (!crashCanvas || !crashCanvas.parentElement) return;
-        const rect = crashCanvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        crashCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        crashCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      }
-
-      function drawCrashCurve() {
-        if (!crashCanvas) return;
-        const ctx = crashCanvas.getContext("2d");
-        if (!ctx) return;
-        const w = crashCanvas.width;
-        const h = crashCanvas.height;
-        const dpr = window.devicePixelRatio || 1;
-        ctx.clearRect(0, 0, w, h);
-
-        // Subtle grid lines
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
-        ctx.lineWidth = Math.max(1, dpr);
-        for (let i = 1; i <= 4; i++) {
-          const gy = (h / 5) * i;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.06, gy);
-          ctx.lineTo(w * 0.94, gy);
-          ctx.stroke();
-        }
-
-        const padL = w * 0.07;
-        const padR = w * 0.92;
-        const padB = h * 0.86;
-        const padT = h * 0.16;
-
-        const maxMultSpan = Math.max(2.2, crashMultiplier * 1.15);
-        const maxTimeSpan = Math.max(3.0, (crashTrajectory.length > 0 ? crashTrajectory[crashTrajectory.length - 1].t : 1) * 1.08);
-
-        const points = crashTrajectory.map((pt) => {
-          const nx = Math.min(1, pt.t / maxTimeSpan);
-          const ny = Math.min(1, Math.max(0, (pt.m - 1) / (maxMultSpan - 1)));
-          return {
-            x: padL + nx * (padR - padL),
-            y: padB - ny * (padB - padT)
-          };
-        });
-
-        if (points.length === 0) {
-          points.push({ x: padL, y: padB });
-        }
-
-        const isBoom = crashPhase === "CRASHED";
-        const strokeColor = isBoom ? "#ff4558" : "#19e66b";
-        const fillGrad = ctx.createLinearGradient(0, padT, 0, padB);
-        if (isBoom) {
-          fillGrad.addColorStop(0, "rgba(255, 69, 88, 0.24)");
-          fillGrad.addColorStop(1, "rgba(255, 69, 88, 0.0)");
-        } else {
-          fillGrad.addColorStop(0, "rgba(25, 230, 107, 0.26)");
-          fillGrad.addColorStop(1, "rgba(25, 230, 107, 0.0)");
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(points[0].x, padB);
-        points.forEach((p) => ctx.lineTo(p.x, p.y));
-        ctx.lineTo(points[points.length - 1].x, padB);
-        ctx.closePath();
-        ctx.fillStyle = fillGrad;
-        ctx.fill();
-
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = Math.max(2.5, dpr * 2.8);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.beginPath();
-        points.forEach((p, idx) => {
-          if (idx === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
-        ctx.stroke();
-
-        // Rocket / tip marker
-        const tip = points[points.length - 1];
-        ctx.save();
-        ctx.translate(tip.x, tip.y);
-        ctx.rotate(-0.55);
-
-        if (!isBoom) {
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.moveTo(10 * dpr, 0);
-          ctx.lineTo(-6 * dpr, -5 * dpr);
-          ctx.lineTo(-4 * dpr, 0);
-          ctx.lineTo(-6 * dpr, 5 * dpr);
-          ctx.closePath();
-          ctx.fill();
-        } else {
-          ctx.fillStyle = "#ff4558";
-          ctx.beginPath();
-          ctx.arc(0, 0, 6 * dpr, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      startCrashBettingPhase();
-      setInterval(() => {
-        const elapsedSec = (Date.now() - crashPhaseStart) / 1000;
-
-        if (crashPhase === "BETTING") {
-          const left = Math.max(0, (4.0 - elapsedSec)).toFixed(1);
-          if (crashPhaseText) crashPhaseText.textContent = "Kutilmoqda • " + left + "s";
-          if (elapsedSec >= 4.0) {
-            startCrashRunningPhase();
-          }
-        } else if (crashPhase === "RUNNING") {
-          const nextMult = Number(Math.min(CRASH_MAX_MULT, Math.pow(1.09, elapsedSec * 4.2)).toFixed(2));
-          crashMultiplier = nextMult;
-          crashTrajectory.push({ t: elapsedSec, m: crashMultiplier });
-          if (crashTrajectory.length > 140) crashTrajectory.shift();
-
-          if (crashMultText) {
-            crashMultText.textContent = crashMultiplier.toFixed(2) + "x";
-          }
-
-          liveCrashBets.forEach((b) => {
-            if (b.isBot && !b.cashedOutAt && crashMultiplier >= b.targetCashout) {
-              b.cashedOutAt = b.targetCashout;
-            }
-          });
-
-          if (myCrashBet && !myCrashBet.cashedOut && crashMultiplier >= myCrashBet.autoCashout) {
-            crashMultiplier = myCrashBet.autoCashout;
-            cashoutMyCrashBet();
-          }
-
-          renderCrashLiveBets();
-
-          if (crashMultiplier >= crashPoint || crashMultiplier >= CRASH_MAX_MULT) {
-            triggerCrashExplosion();
-          }
-        } else if (crashPhase === "CRASHED") {
-          if (elapsedSec >= 2.8) {
-            crashRoundId += 1;
-            startCrashBettingPhase();
-          }
-        }
-
-        drawCrashCurve();
-      }, 60);
-
-      // ==========================================
-      // 11. UPGRADER LOGIC (STRICTLY SKIN-GATED)
-      // ==========================================
-      const upgraderZeroLockCard = document.getElementById("upgraderZeroLockCard");
-      const upgraderPlayCard = document.getElementById("upgraderPlayCard");
-      const upgraderGoShopBtn = document.getElementById("upgraderGoShopBtn");
-      const upgraderSkinSelect = document.getElementById("upgraderSkinSelect");
-      const upgraderMultSelect = document.getElementById("upgraderMultSelect");
-      const upgraderWheel = document.getElementById("upgraderWheel");
-      const upgraderChanceText = document.getElementById("upgraderChanceText");
-      const upgraderSpinBtn = document.getElementById("upgraderSpinBtn");
-      const upgraderResultMsg = document.getElementById("upgraderResultMsg");
-
-      let upgraderSpinning = false;
-      let wheelRotation = 0;
-
-      function getUpgraderChance() {
-        const mult = Number(upgraderMultSelect ? upgraderMultSelect.value : 2.0) || 2.0;
-        const rawChance = (0.90 / mult) * 100;
-        return Math.max(8, Math.min(75, Number(rawChance.toFixed(1))));
-      }
-
-      function renderUpgraderState() {
-        const hasSkins = Array.isArray(inventory) && inventory.length > 0;
-        if (!hasSkins) {
-          if (upgraderZeroLockCard) upgraderZeroLockCard.style.display = "block";
-          if (upgraderPlayCard) upgraderPlayCard.style.display = "none";
-          return;
-        }
-
-        if (upgraderZeroLockCard) upgraderZeroLockCard.style.display = "none";
-        if (upgraderPlayCard) upgraderPlayCard.style.display = "block";
-
-        if (upgraderSkinSelect) {
-          const prevVal = upgraderSkinSelect.value;
-          upgraderSkinSelect.innerHTML = "";
-          inventory.forEach((skin) => {
-            const opt = document.createElement("option");
-            opt.value = skin.invId;
-            opt.textContent = skin.name + " (" + formatNum(skin.price) + " almaz)";
-            upgraderSkinSelect.appendChild(opt);
-          });
-          if (prevVal && inventory.some((s) => s.invId === prevVal)) {
-            upgraderSkinSelect.value = prevVal;
-          }
-        }
-
-        const chance = getUpgraderChance();
-        const deg = Math.round((chance / 100) * 360);
-        if (upgraderChanceText) upgraderChanceText.textContent = chance.toFixed(1) + "%";
-        if (upgraderWheel) {
-          upgraderWheel.style.background =
-            "conic-gradient(var(--accent) 0deg " + deg + "deg, rgba(255, 255, 255, 0.08) " + deg + "deg 360deg)";
-        }
-      }
-
-      if (upgraderGoShopBtn) {
-        upgraderGoShopBtn.addEventListener("click", () => {
-          openGameStage("shop");
-        });
-      }
-
-      if (upgraderMultSelect) {
-        upgraderMultSelect.addEventListener("change", renderUpgraderState);
-      }
-
-      if (upgraderSpinBtn) {
-        upgraderSpinBtn.addEventListener("click", () => {
-          if (upgraderSpinning) return;
-          if (!Array.isArray(inventory) || inventory.length === 0) {
-            renderUpgraderState();
-            return;
-          }
-
-          const selectedId = upgraderSkinSelect ? upgraderSkinSelect.value : inventory[0].invId;
-          const skinIndex = inventory.findIndex((s) => s.invId === selectedId);
-          if (skinIndex === -1) return;
-
-          const chosenSkin = inventory[skinIndex];
-          const mult = Number(upgraderMultSelect ? upgraderMultSelect.value : 2.0) || 2.0;
-          const chance = getUpgraderChance();
-          const won = Math.random() * 100 < chance;
-
-          upgraderSpinning = true;
-          upgraderSpinBtn.disabled = true;
-          if (upgraderResultMsg) {
-            upgraderResultMsg.textContent = "Upgrade aylanmoqda...";
-            upgraderResultMsg.style.display = "block";
-          }
-
-          wheelRotation += 720 + Math.floor(Math.random() * 360);
-          if (upgraderWheel) {
-            upgraderWheel.style.transform = "rotate(" + wheelRotation + "deg)";
-          }
-
-          setTimeout(() => {
-            if (won) {
-              const upgradedPrice = Math.max(chosenSkin.price + 100, Math.round(chosenSkin.price * mult));
-              inventory[skinIndex] = Object.assign({}, chosenSkin, {
-                name: chosenSkin.name + " [" + mult.toFixed(1) + "x]",
-                price: upgradedPrice
-              });
-              saveUserState(true);
-              if (upgraderResultMsg) {
-                upgraderResultMsg.textContent = "Muvaffaqiyat! " + inventory[skinIndex].name + " inventarga qo'shildi.";
+      // Mode Update Logic
+      function stepMode(dt) {
+        runTime += dt;
+
+        if (currentMode === 'yer') {
+          // 0.9s primed -> 0.4s broken -> rebuild
+          for (let i = 0; i < tiles.length; i++) {
+            const t = tiles[i];
+            if (t.state === 'primed') {
+              t.timer -= dt;
+              if (t.timer <= 0) {
+                t.state = 'broken';
+                t.timer = 0.4;
               }
+            } else if (t.state === 'broken') {
+              t.timer -= dt;
+              if (t.timer <= 0) {
+                t.state = 'solid';
+                t.timer = 0;
+              }
+            }
+          }
+
+          const currentTile = getTileAt(car.x, car.y);
+          if (currentTile) {
+            if (currentTile.state === 'broken') {
+              triggerGameOver('UZILGAN YER');
+              return;
+            }
+            if (currentTile.state === 'solid') {
+              currentTile.state = 'primed';
+              currentTile.timer = 0.9;
+            }
+          }
+        } else if (currentMode === 'rang') {
+          rangTimer -= dt;
+          rangShuffleCooldown -= dt;
+
+          if (rangShuffleCooldown <= 0) {
+            layoutColorZones(true);
+            rangShuffleCooldown = Math.max(0.65, 1.35 - rangRound * 0.04);
+          }
+
+          if (rangTimer <= 0) {
+            if (isCarInsideTargetColor()) {
+              rangRound += 1;
+              rangTimer = Math.max(1.85, 4.6 - rangRound * 0.14);
+              layoutColorZones(true);
+              pickNextTargetColor();
             } else {
-              inventory.splice(skinIndex, 1);
-              saveUserState(true);
-              if (upgraderResultMsg) {
-                upgraderResultMsg.textContent = "Muvaffaqiyatsiz! " + chosenSkin.name + " inventardan olib tashlandi.";
-              }
+              triggerGameOver('RANGGA KIRMADI');
+              return;
             }
-
-            upgraderSpinning = false;
-            upgraderSpinBtn.disabled = false;
-            renderUpgraderState();
-          }, 1750);
-        });
-      }
-
-      // ==========================================
-      // 12. DO'KON (ALL 30 CS2 SKINS VISIBLE + BYMYKEL API)
-      // ==========================================
-      const shopGrid = document.getElementById("shopGrid");
-      const shopGateMsg = document.getElementById("shopGateMsg");
-
-      function renderShopCatalog() {
-        if (!shopGrid) return;
-        shopGrid.innerHTML = "";
-
-        const visibleThirty = shopCatalog.slice(0, 30);
-        visibleThirty.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "shop-item-card";
-
-          const thumbWrap = document.createElement("div");
-          thumbWrap.className = "skin-thumb-box";
-          renderItemArtwork(thumbWrap, item);
-
-          const metaBox = document.createElement("div");
-          const catEl = document.createElement("div");
-          catEl.className = "skin-cat-tag";
-          catEl.textContent = item.category;
-
-          const nameEl = document.createElement("div");
-          nameEl.className = "skin-title";
-          nameEl.textContent = item.name;
-
-          const priceEl = document.createElement("div");
-          priceEl.className = "skin-price-line";
-          priceEl.textContent = formatNum(item.price) + " almaz";
-
-          metaBox.appendChild(catEl);
-          metaBox.appendChild(nameEl);
-          metaBox.appendChild(priceEl);
-
-          const buyBtn = document.createElement("button");
-          buyBtn.type = "button";
-          buyBtn.className = "btn-primary";
-          buyBtn.style.padding = "10px 12px";
-          buyBtn.style.fontSize = "12.5px";
-          buyBtn.textContent = "Sotib olish";
-          buyBtn.addEventListener("click", () => purchaseShopItem(item));
-
-          card.appendChild(thumbWrap);
-          card.appendChild(metaBox);
-          card.appendChild(buyBtn);
-          shopGrid.appendChild(card);
-        });
-      }
-
-      function purchaseShopItem(item) {
-        if (!item) return;
-        if (balance <= 0 || balance < item.price) {
-          if (shopGateMsg) {
-            shopGateMsg.textContent = "Balans yetarli emas: \"" + item.name + "\" uchun " + formatNum(item.price) + " almaz kerak (balans: " + formatNum(balance) + " almaz).";
-            shopGateMsg.style.display = "block";
           }
-          return;
-        }
-
-        if (shopGateMsg) {
-          shopGateMsg.textContent = "";
-          shopGateMsg.style.display = "none";
-        }
-
-        balance -= item.price;
-        const ownedEntry = {
-          invId: "skin_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-          id: item.id,
-          name: item.name,
-          category: item.category,
-          price: item.price,
-          image: item.image
-        };
-        inventory.unshift(ownedEntry);
-        saveUserState(true);
-        showTemporaryBanner("Sotib olindi: " + item.name);
-      }
-
-      async function syncByMykelImages() {
-        try {
-          const resp = await fetch(BYMYKEL_SKINS_URL);
-          if (!resp.ok) return;
-          const apiSkins = await resp.json();
-          if (!Array.isArray(apiSkins) || apiSkins.length === 0) return;
-
-          const byName = new Map();
-          apiSkins.forEach((entry) => {
-            if (!entry || !entry.name || !entry.image) return;
-            const cleanName = String(entry.name).toLowerCase().trim();
-            const cleanImg = String(entry.image).trim();
-            if (!byName.has(cleanName)) {
-              byName.set(cleanName, cleanImg);
-            }
-            const starStripped = cleanName.replace(/^★\s*/i, "").trim();
-            if (starStripped && !byName.has(starStripped)) {
-              byName.set(starStripped, cleanImg);
-            }
-          });
-
-          shopCatalog = shopCatalog.map((item) => {
-            const key = item.name.toLowerCase().trim();
-            const starKey = "★ " + key;
-            const matchedUrl = byName.get(key) || byName.get(starKey) || item.image;
-            return Object.assign({}, item, {
-              apiImage: matchedUrl,
-              image: matchedUrl
-            });
-          });
-          renderShopCatalog();
-          renderInventory();
-        } catch (_) {
-          // Keep rich fallback artwork and default URLs when offline or blocked
-        }
-      }
-
-      syncByMykelImages();
-
-      // ==========================================
-      // 13. INVENTAR LOGIC
-      // ==========================================
-      const inventoryEmptyTop = document.getElementById("inventoryEmptyTop");
-      const inventoryBlocksList = document.getElementById("inventoryBlocksList");
-
-      function renderInventory() {
-        if (!inventoryBlocksList) return;
-        const hasSkins = Array.isArray(inventory) && inventory.length > 0;
-
-        if (inventoryEmptyTop) {
-          inventoryEmptyTop.style.display = hasSkins ? "none" : "block";
-          inventoryEmptyTop.textContent = "Skinlaringiz yo'q";
-        }
-
-        inventoryBlocksList.innerHTML = "";
-        if (!hasSkins) return;
-
-        inventory.forEach((skin) => {
-          const block = document.createElement("div");
-          block.className = "inv-block";
-
-          const skinCard = document.createElement("div");
-          skinCard.className = "inv-skin-card";
-
-          const thumb = document.createElement("div");
-          thumb.className = "inv-skin-thumb";
-          renderItemArtwork(thumb, skin);
-
-          const info = document.createElement("div");
-          info.style.flex = "1";
-          info.style.minWidth = "0";
-
-          const titleEl = document.createElement("div");
-          titleEl.className = "skin-title";
-          titleEl.textContent = skin.name;
-
-          const valEl = document.createElement("div");
-          valEl.className = "skin-price-line";
-          valEl.style.marginTop = "4px";
-          valEl.textContent = formatNum(skin.price) + " almaz";
-
-          info.appendChild(titleEl);
-          info.appendChild(valEl);
-
-          skinCard.appendChild(thumb);
-          skinCard.appendChild(info);
-
-          const actionsRow = document.createElement("div");
-          actionsRow.className = "inv-actions-row";
-
-          const steamBtn = document.createElement("button");
-          steamBtn.type = "button";
-          steamBtn.className = "btn-secondary";
-          steamBtn.textContent = "Steam Yechish";
-          steamBtn.addEventListener("click", () => {
-            showTemporaryBanner("Steam Trade so'rovi tayyorlandi: " + skin.name);
-          });
-
-          const sellBtn = document.createElement("button");
-          sellBtn.type = "button";
-          sellBtn.className = "btn-danger-soft";
-          sellBtn.textContent = "Sotib yuborish";
-          sellBtn.addEventListener("click", () => {
-            const idx = inventory.findIndex((s) => s.invId === skin.invId);
-            if (idx === -1) return;
-            const sellValue = Math.max(0, Math.floor(Number(skin.price) || 0));
-            inventory.splice(idx, 1);
-            balance += sellValue;
-            saveUserState(true);
-            showTemporaryBanner("Sotildi: +" + formatNum(sellValue) + " almaz");
-          });
-
-          actionsRow.appendChild(steamBtn);
-          actionsRow.appendChild(sellBtn);
-
-          block.appendChild(skinCard);
-          block.appendChild(actionsRow);
-          inventoryBlocksList.appendChild(block);
-        });
-      }
-
-      // ==========================================
-      // 14. PROFIL LOGIC (TELEGRAM {name} & {photo})
-      // ==========================================
-      const profileAvatarImg = document.getElementById("profileAvatarImg");
-      const profileAvatarFallback = document.getElementById("profileAvatarFallback");
-      const profileFullName = document.getElementById("profileFullName");
-      const profileUsernameLine = document.getElementById("profileUsernameLine");
-
-      function renderProfile() {
-        if (topUserName) {
-          topUserName.textContent = currentUser.displayName;
-        }
-        if (profileFullName) {
-          profileFullName.textContent = currentUser.displayName;
-        }
-        if (profileUsernameLine) {
-          profileUsernameLine.textContent = currentUser.username;
-        }
-        if (profileAvatarFallback) {
-          profileAvatarFallback.textContent = getInitials(currentUser.displayName);
-        }
-
-        if (profileAvatarImg) {
-          if (currentUser.photoUrl) {
-            profileAvatarImg.onload = function () {
-              profileAvatarImg.classList.add("ready");
-              if (profileAvatarFallback) profileAvatarFallback.style.display = "none";
-            };
-            profileAvatarImg.onerror = function () {
-              profileAvatarImg.classList.remove("ready");
-              if (profileAvatarFallback) profileAvatarFallback.style.display = "flex";
-            };
-            profileAvatarImg.src = currentUser.photoUrl;
-          } else {
-            profileAvatarImg.classList.remove("ready");
-            if (profileAvatarFallback) profileAvatarFallback.style.display = "flex";
+        } else if (currentMode === 'nuqta') {
+          checkpointTimer -= dt;
+          const dist = Math.hypot(car.x - checkpoint.x, car.y - checkpoint.y);
+          if (dist <= checkpoint.radius + 14) {
+            checkpointCount += 1;
+            playCueTone(880, 0.06);
+            spawnNextCheckpoint();
+          } else if (checkpointTimer <= 0) {
+            triggerGameOver('VAQT TUGADI');
+            return;
           }
-        }
-      }
-
-      // ==========================================
-      // 15. CROSS-TAB / STORAGE SYNCHRONIZATION
-      // ==========================================
-      if (channel) {
-        channel.onmessage = (event) => {
-          const data = event && event.data ? event.data : null;
-          if (!data || typeof data !== "object") return;
-
-          if (data.type === "USER_STATE_SYNC" && data.uid === currentUser.uid) {
-            if (typeof data.balance === "number") balance = Math.max(0, Math.floor(data.balance));
-            if (Array.isArray(data.inventory)) inventory = data.inventory;
-            if (typeof data.verified === "boolean") isVerified = data.verified;
-            renderBalances();
-            renderInventory();
-            renderUpgraderState();
-          } else if (data.type === "CRASH_BETS_SYNC") {
-            mergeExternalCrashBets(data.roundId, data.bets);
+        } else if (currentMode === 'taqib') {
+          const desiredCount = Math.min(6, 1 + Math.floor(runTime / 11));
+          while (hunters.length < desiredCount) {
+            hunters.push(createHunter(hunters.length));
           }
-        };
-      }
 
-      window.addEventListener("storage", (e) => {
-        if (!e || !e.key) return;
-        if (e.key === CRASH_SHARED_KEY && e.newValue) {
-          try {
-            const parsed = JSON.parse(e.newValue);
-            mergeExternalCrashBets(parsed.roundId, parsed.bets);
-          } catch (_) {}
-          return;
-        }
+          const speedScale = 1 + Math.min(1.1, runTime * 0.032);
+          for (let i = 0; i < hunters.length; i++) {
+            const h = hunters[i];
+            const dx = car.x - h.x;
+            const dy = car.y - h.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const spd = h.baseSpeed * speedScale;
+            const desiredVx = (dx / dist) * spd;
+            const desiredVy = (dy / dist) * spd;
 
-        if (
-          e.key === userStorageKey("BALANCE") ||
-          e.key === userStorageKey("INVENTORY") ||
-          e.key === userStorageKey("VERIFIED")
-        ) {
-          const refreshed = readStoredState();
-          isVerified = refreshed.verified;
-          balance = refreshed.balance;
-          inventory = refreshed.inventory;
-          renderBalances();
-          renderInventory();
-          renderUpgraderState();
-        }
-      });
+            // Slight lag so drift jukes can outmaneuver hunters
+            const steer = Math.min(1, (3.4 + i * 0.25) * dt);
+            h.vx += (desiredVx - h.vx) * steer;
+            h.vy += (desiredVy - h.vy) * steer;
+            h.x += h.vx * dt;
+            h.y += h.vy * dt;
 
-      window.addEventListener("resize", resizeCrashCanvas);
-
-      renderProfile();
-      renderBalances();
-      updateTopupCalculation();
-      renderShopCatalog();
-    })();
-  </script>
-</body>
-</html>
-```
+            if (Math.hypot(car.x - h.x, car.y - h.y) < h.size * 0.55 + 11
