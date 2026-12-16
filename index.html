@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ACAZES</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ably/2.30.0/ably.min.js"></script>
+  <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -328,7 +328,7 @@
     }
 
     /* =========================================================================
-       5. PROFILE SETUP SCREEN (Required Photo + 6-12 Char @username)
+       5. PROFILE SETUP SCREEN (Required Photo + @username)
        ========================================================================= */
     .profile-setup-wrap {
       width: 100%;
@@ -1277,7 +1277,7 @@
     }
 
     /* =========================================================================
-       7. SILENT EDIT MODAL ON PROFILIM (Max 2 Username + 2 Photo Edits / 7 Days)
+       7. SILENT EDIT MODAL ON PROFILIM (Max 1 Username + 1 Photo Edit / 7 Days)
        ========================================================================= */
     .edit-modal-backdrop {
       position: fixed;
@@ -1581,7 +1581,7 @@
   </section>
 
   <!-- =========================================================================
-       PROFILE SETUP SCREEN (Required Photo + 6-12 Char @username)
+       PROFILE SETUP SCREEN (Required Photo + @username)
        ========================================================================= -->
   <section id="profileScreen" class="app-screen" aria-label="Profile Setup">
     <div class="profile-setup-wrap">
@@ -1732,7 +1732,7 @@
 
     </div>
 
-    <!-- SILENT EDIT MODAL FOR PROFILIM (Max 2 Username + 2 Photo Edits / 7 Days) -->
+    <!-- SILENT EDIT MODAL FOR PROFILIM (Max 1 Username + 1 Photo Edit / 7 Days) -->
     <div id="editModalBackdrop" class="edit-modal-backdrop" aria-hidden="true">
       <div id="editModalCard" class="edit-modal-card" role="dialog" aria-modal="true">
         <button id="editModalCloseBtn" type="button" class="edit-modal-close-btn" aria-label="Close">
@@ -1807,16 +1807,22 @@
       "use strict";
 
       /* =======================================================================
+         PUSHER CONFIGURATION (KEY & CLUSTER FROM DASHBOARD)
+         ======================================================================= */
+      var PUSHER_APP_KEY = "a76c335126199fac9f48";
+      var PUSHER_APP_CLUSTER = "ap2";
+      var PUSHER_MAIN_CHANNEL = "acazes-main-channel";
+
+      /* =======================================================================
          CONSTANTS & STORAGE KEYS
          ======================================================================= */
-      var ABLY_API_KEY = "cMzFsA.evSffA:TThUZwZzXcga3vFkuVPb-LRdA4T7yOhVXXGdQc0QZZc";
-      var ABLY_PRESENCE_CHANNEL_NAME = "acazes:presence:lobby";
-      var ABLY_DM_CHANNEL_NAME = "acazes:dm:messages";
-
       var DOB_YEAR_MIN = 1900;
       var DOB_YEAR_MAX = 2011;
       var USERNAME_MIN_LEN = 6;
       var USERNAME_MAX_LEN = 12;
+      var ACAZES_OWNER_HANDLE = "acazes";
+      var ACAZES_OWNER_MIN_LEN = 1;
+      var ACAZES_OWNER_MAX_LEN = 8;
 
       var REALTIME_CHANNEL_V2 = "acazes_realtime_v2";
       var PEERS_STORAGE_V2 = "acazes_peers_v2";
@@ -1824,11 +1830,12 @@
       var EDIT_QUOTA_STORAGE_KEY = "acazes_edit_quota_v1";
       var PERSISTENT_SESSION_STORAGE_KEY = "acazes_persistent_session_id_v1";
       var SUPPORT_AVATAR_STORAGE_KEY = "acazes_support_avatar_v1";
+      var ONBOARDING_LOCK_STORAGE_KEY = "acazes_onboarding_locked_v1";
       var SUPPORT_SYNC_INTERVAL_MS = 8000;
 
       var HEARTBEAT_INTERVAL_MS = 2500;
       var REMOTE_PEER_TTL_MS = 12000;
-      var WEEKLY_EDIT_LIMIT = 2;
+      var WEEKLY_EDIT_LIMIT = 1;
       var ROLLING_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
       /* =======================================================================
@@ -1861,11 +1868,10 @@
       var activeChatPeerSessionId = "";
       var activeChatPeerUsername = "";
 
-      // Ably Realtime instances & live presence cache
-      var ablyClient = null;
-      var ablyPresenceChannel = null;
-      var ablyDmChannel = null;
-      var remoteAblyPeers = {};
+      // Pusher Realtime instances & peer map
+      var pusherClient = null;
+      var pusherMainChannel = null;
+      var remotePusherPeers = {};
 
       var draftEditPhoto = "";
       var draftEditUsername = "";
@@ -1874,6 +1880,7 @@
         currentScreen: "splashScreen",
         activeTab: "tanishuv",
         gender: "male",
+        genderDobLocked: false,
         dob: {
           year: null,
           month: null,
@@ -1939,7 +1946,7 @@
       };
 
       /* =======================================================================
-         STORAGE & STRICT SELF-EXCLUSION HELPERS
+         STORAGE, USERNAME RULES & STRICT SELF-EXCLUSION HELPERS
          ======================================================================= */
       function safeSaveSession(key, value) {
         try {
@@ -1958,20 +1965,135 @@
         }
       }
 
+      function safeReadPersistent(key) {
+        try {
+          if (window.localStorage) {
+            var val = window.localStorage.getItem(key);
+            if (val !== null && val !== undefined) {
+              return val;
+            }
+          }
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        try {
+          if (window.sessionStorage) {
+            var sVal = window.sessionStorage.getItem(key);
+            if (sVal !== null && sVal !== undefined) {
+              return sVal;
+            }
+          }
+        } catch (err2) {
+          // Ignore storage restrictions
+        }
+        return "";
+      }
+
+      function isAcastesOwnerAccount() {
+        var currentHandle = sanitizeUsername(appState.profile.username).toLowerCase();
+        var savedHandle = sanitizeUsername(safeReadPersistent("acazes_username")).toLowerCase();
+        return currentHandle === ACAZES_OWNER_HANDLE || savedHandle === ACAZES_OWNER_HANDLE;
+      }
+
+      function getUsernameMaxLengthForCurrentUser() {
+        return isAcastesOwnerAccount() ? ACAZES_OWNER_MAX_LEN : USERNAME_MAX_LEN;
+      }
+
       function sanitizeUsername(raw) {
+        var maxLen = getUsernameMaxLengthForCurrentUser();
         return String(raw || "")
           .replace(/^@+/, "")
           .replace(/[^a-zA-Z0-9_]/g, "")
-          .slice(0, USERNAME_MAX_LEN);
+          .slice(0, maxLen);
       }
 
       function isValidUsername(cleanHandle) {
-        return (
-          typeof cleanHandle === "string" &&
-          cleanHandle.length >= USERNAME_MIN_LEN &&
-          cleanHandle.length <= USERNAME_MAX_LEN &&
-          /^[a-zA-Z0-9_]+$/.test(cleanHandle)
+        if (typeof cleanHandle !== "string" || !/^[a-zA-Z0-9_]+$/.test(cleanHandle)) {
+          return false;
+        }
+        if (isAcastesOwnerAccount()) {
+          return cleanHandle.length >= ACAZES_OWNER_MIN_LEN && cleanHandle.length <= ACAZES_OWNER_MAX_LEN;
+        }
+        return cleanHandle.length >= USERNAME_MIN_LEN && cleanHandle.length <= USERNAME_MAX_LEN;
+      }
+
+      function lockGenderAndDobPermanently(genderVal, dobObj) {
+        appState.gender = genderVal === "female" ? "female" : "male";
+        appState.dob = {
+          year: dobObj.year,
+          month: dobObj.month,
+          day: dobObj.day
+        };
+        appState.genderDobLocked = true;
+        safeSaveSession("acazes_gender", appState.gender);
+        safeSaveSession("acazes_dob", JSON.stringify(appState.dob));
+        safeSaveSession(
+          ONBOARDING_LOCK_STORAGE_KEY,
+          JSON.stringify({
+            locked: true,
+            gender: appState.gender,
+            dob: appState.dob,
+            lockedAt: Date.now()
+          })
         );
+      }
+
+      function hydrateSavedOnboardingAndProfile() {
+        var savedGender = safeReadPersistent("acazes_gender");
+        if (savedGender === "female" || savedGender === "male") {
+          appState.gender = savedGender;
+        }
+        document.body.classList.remove("theme-male", "theme-female");
+        document.body.classList.add(appState.gender === "female" ? "theme-female" : "theme-male");
+
+        var rawDob = safeReadPersistent("acazes_dob");
+        if (rawDob) {
+          try {
+            var parsedDob = JSON.parse(rawDob);
+            if (parsedDob && parsedDob.year && parsedDob.month && parsedDob.day) {
+              appState.dob = {
+                year: parseInt(parsedDob.year, 10),
+                month: parseInt(parsedDob.month, 10),
+                day: parseInt(parsedDob.day, 10)
+              };
+            }
+          } catch (errDob) {
+            // Ignore parse error
+          }
+        }
+
+        var rawLock = safeReadPersistent(ONBOARDING_LOCK_STORAGE_KEY);
+        if (rawLock) {
+          try {
+            var parsedLock = JSON.parse(rawLock);
+            if (parsedLock && parsedLock.locked === true) {
+              appState.genderDobLocked = true;
+              if (parsedLock.gender === "female" || parsedLock.gender === "male") {
+                appState.gender = parsedLock.gender;
+                document.body.classList.remove("theme-male", "theme-female");
+                document.body.classList.add(appState.gender === "female" ? "theme-female" : "theme-male");
+              }
+              if (parsedLock.dob && parsedLock.dob.year && parsedLock.dob.month && parsedLock.dob.day) {
+                appState.dob = {
+                  year: parseInt(parsedLock.dob.year, 10),
+                  month: parseInt(parsedLock.dob.month, 10),
+                  day: parseInt(parsedLock.dob.day, 10)
+                };
+              }
+            }
+          } catch (errLock) {
+            // Ignore parse error
+          }
+        }
+
+        var savedHandle = sanitizeUsername(safeReadPersistent("acazes_username"));
+        var savedPhoto = safeReadPersistent("acazes_photo");
+        if (savedHandle) {
+          appState.profile.username = savedHandle;
+        }
+        if (savedPhoto && isSafeAvatarUrl(savedPhoto)) {
+          appState.profile.photoDataUrl = savedPhoto;
+        }
       }
 
       function getMySessionId() {
@@ -2230,6 +2352,15 @@
       }
 
       function showScreen(targetId) {
+        if (
+          appState.genderDobLocked &&
+          (targetId === "genderScreen" || targetId === "dobScreen")
+        ) {
+          targetId = isValidUsername(sanitizeUsername(appState.profile.username)) && appState.profile.photoDataUrl
+            ? "mainHubScreen"
+            : "profileScreen";
+        }
+
         var allScreens = [
           els.splashScreen,
           els.genderScreen,
@@ -2321,178 +2452,98 @@
       }
 
       /* =======================================================================
-         ABLY REALTIME CONNECTION (PRESENCE + DIRECT MESSAGES)
+         PUSHER CHANNELS REALTIME (PRESENCE HEARTBEAT + DM EVENTS)
          ======================================================================= */
-      function normalizePeerEntry(rawPeer, fallbackTs) {
-        if (!rawPeer || typeof rawPeer !== "object") return null;
-        var cleanHandle = sanitizeUsername(rawPeer.username || rawPeer.peerUsername || "");
-        if (!isValidUsername(cleanHandle)) return null;
-
-        var sess = String(rawPeer.sessionId || "").trim();
-        var peerId = String(rawPeer.peerId || (sess ? "uid_" + sess : "user_" + cleanHandle.toLowerCase())).trim();
-
-        return {
-          peerId: peerId,
-          sessionId: sess,
-          gender: rawPeer.gender === "female" ? "female" : "male",
-          username: cleanHandle,
-          photoDataUrl: typeof rawPeer.photoDataUrl === "string" ? rawPeer.photoDataUrl : "",
-          online: true,
-          lastSeen: typeof rawPeer.lastSeen === "number" ? rawPeer.lastSeen : fallbackTs || Date.now()
-        };
-      }
-
-      function syncAblyPresenceSnapshot(members) {
+      function pruneStalePusherPeers() {
         var now = Date.now();
-        var nextRemote = {};
-
-        if (Array.isArray(members)) {
-          members.forEach(function (member) {
-            var memberData = member && member.data && typeof member.data === "object" ? member.data : null;
-            var candidate = memberData
-              ? Object.assign({}, memberData, {
-                  sessionId: memberData.sessionId || member.clientId || "",
-                  peerId: memberData.peerId || (member.clientId ? "uid_" + member.clientId : "")
-                })
-              : {
-                  sessionId: member && member.clientId ? String(member.clientId) : "",
-                  username: member && member.clientId ? String(member.clientId) : ""
-                };
-
-            var normalized = normalizePeerEntry(candidate, now);
-            if (!normalized || isSelfIdentity(normalized)) return;
-            normalized.lastSeen = now;
-            nextRemote[normalized.peerId] = normalized;
-          });
-        }
-
-        remoteAblyPeers = nextRemote;
-
-        if (appState.activeTab === "tanishuv") {
-          renderTanishuvLiveState();
-        }
-        if (activeChatPeerKey) {
-          syncActiveChatHeader();
-        }
-        if (appState.activeTab === "lichka") {
-          renderLichkaThreadsList();
-        }
-      }
-
-      function refreshAblyPresenceNow() {
-        if (!ablyPresenceChannel || !ablyPresenceChannel.presence) return;
-        try {
-          var res = ablyPresenceChannel.presence.get();
-          if (res && typeof res.then === "function") {
-            res
-              .then(function (members) {
-                syncAblyPresenceSnapshot(members);
-              })
-              .catch(function () {
-                // Silent fallback
-              });
-          } else if (Array.isArray(res)) {
-            syncAblyPresenceSnapshot(res);
+        var changed = false;
+        Object.keys(remotePusherPeers).forEach(function (key) {
+          var peer = remotePusherPeers[key];
+          if (!peer || typeof peer.lastSeen !== "number" || now - peer.lastSeen > REMOTE_PEER_TTL_MS) {
+            delete remotePusherPeers[key];
+            changed = true;
           }
-        } catch (err) {
-          // Silent fallback
-        }
+        });
+        return changed;
       }
 
-      function enterOrUpdateAblyPresence() {
-        if (!isSelfSessionActive() || !ablyPresenceChannel || !ablyPresenceChannel.presence) return;
-        var payload = buildSelfPresencePayload();
-        try {
-          var enterRes = ablyPresenceChannel.presence.enter(payload);
-          if (enterRes && typeof enterRes.catch === "function") {
-            enterRes.catch(function () {
-              // Silent fallback
-            });
-          }
-          refreshAblyPresenceNow();
-        } catch (err) {
-          // Silent fallback
-        }
-      }
+      function initPusherRealtimeIfReady() {
+        if (!PUSHER_APP_KEY || !PUSHER_APP_CLUSTER) return;
+        if (typeof window.Pusher !== "function") return;
 
-      function leaveAblyPresence() {
-        if (!ablyPresenceChannel || !ablyPresenceChannel.presence) return;
-        try {
-          var leaveRes = ablyPresenceChannel.presence.leave(buildSelfPresencePayload());
-          if (leaveRes && typeof leaveRes.catch === "function") {
-            leaveRes.catch(function () {
-              // Silent fallback
-            });
-          }
-        } catch (err) {
-          // Silent fallback
-        }
-      }
-
-      function initAblyRealtimeIfReady() {
-        if (!isSelfSessionActive()) return;
-        if (!ABLY_API_KEY) return;
-
-        var AblyGlobal = window.AblyPubSub || window.Ably;
-        if (!AblyGlobal || typeof AblyGlobal.Realtime !== "function") return;
-
-        if (ablyClient) {
-          enterOrUpdateAblyPresence();
+        if (pusherClient) {
           return;
         }
 
         try {
-          ablyClient = new AblyGlobal.Realtime({
-            key: ABLY_API_KEY,
-            clientId: getMySessionId()
+          pusherClient = new window.Pusher(PUSHER_APP_KEY, {
+            cluster: PUSHER_APP_CLUSTER
           });
 
-          if (ablyClient.connection && typeof ablyClient.connection.on === "function") {
-            ablyClient.connection.on("connected", function () {
-              enterOrUpdateAblyPresence();
-            });
-          }
+          pusherMainChannel = pusherClient.subscribe(PUSHER_MAIN_CHANNEL);
 
-          ablyPresenceChannel = ablyClient.channels.get(ABLY_PRESENCE_CHANNEL_NAME);
-          if (ablyPresenceChannel && ablyPresenceChannel.presence && typeof ablyPresenceChannel.presence.subscribe === "function") {
-            ablyPresenceChannel.presence.subscribe(function () {
-              refreshAblyPresenceNow();
-            });
-          }
+          pusherMainChannel.bind("peer-heartbeat", function (data) {
+            if (!data || !data.peer) return;
+            var incoming = data.peer;
+            if (isSelfIdentity(incoming)) return;
+            var cleanHandle = sanitizeUsername(incoming.username);
+            if (!cleanHandle) return;
 
-          ablyDmChannel = ablyClient.channels.get(ABLY_DM_CHANNEL_NAME);
-          if (ablyDmChannel && typeof ablyDmChannel.subscribe === "function") {
-            ablyDmChannel.subscribe(function (ablyMsg) {
-              var msgData = ablyMsg && ablyMsg.data ? ablyMsg.data : null;
-              if (!msgData) return;
-              if (msgData.type === "direct_message" && msgData.message) {
-                handleIncomingChatMessage(msgData.message);
-              } else if (msgData.id && msgData.text) {
-                handleIncomingChatMessage(msgData);
-              }
-            });
-          }
+            var pKey = incoming.peerId || ("uid_" + (incoming.sessionId || cleanHandle.toLowerCase()));
+            remotePusherPeers[pKey] = {
+              peerId: pKey,
+              sessionId: incoming.sessionId || "",
+              gender: incoming.gender === "female" ? "female" : "male",
+              username: cleanHandle,
+              photoDataUrl: incoming.photoDataUrl || "",
+              online: true,
+              lastSeen: Date.now()
+            };
 
-          enterOrUpdateAblyPresence();
-        } catch (err) {
-          // Keep local / WS / BroadcastChannel fallback working silently
-        }
-      }
-
-      function publishMessageToAbly(msgObj) {
-        if (!msgObj || !ablyDmChannel || typeof ablyDmChannel.publish !== "function") return;
-        try {
-          var pubRes = ablyDmChannel.publish("dm", {
-            type: "direct_message",
-            message: msgObj
+            if (appState.activeTab === "tanishuv") {
+              renderTanishuvLiveState();
+            }
+            if (activeChatPeerKey === pKey) {
+              syncActiveChatHeader();
+            }
+            if (appState.activeTab === "lichka") {
+              renderLichkaThreadsList();
+            }
           });
-          if (pubRes && typeof pubRes.catch === "function") {
-            pubRes.catch(function () {
-              // Silent fallback
-            });
-          }
+
+          pusherMainChannel.bind("peer-leave", function (data) {
+            if (!data) return;
+            var leaveKey = data.peerId || (data.sessionId ? "uid_" + data.sessionId : "");
+            if (leaveKey && remotePusherPeers[leaveKey]) {
+              delete remotePusherPeers[leaveKey];
+            } else if (data.sessionId) {
+              Object.keys(remotePusherPeers).forEach(function (k) {
+                if (remotePusherPeers[k] && remotePusherPeers[k].sessionId === data.sessionId) {
+                  delete remotePusherPeers[k];
+                }
+              });
+            }
+            if (appState.activeTab === "tanishuv") {
+              renderTanishuvLiveState();
+            }
+            if (activeChatPeerKey) {
+              syncActiveChatHeader();
+            }
+            if (appState.activeTab === "lichka") {
+              renderLichkaThreadsList();
+            }
+          });
+
+          pusherMainChannel.bind("direct-message", function (data) {
+            if (!data) return;
+            if (data.message) {
+              handleIncomingChatMessage(data.message);
+            } else if (data.id && data.text) {
+              handleIncomingChatMessage(data);
+            }
+          });
         } catch (err) {
-          // Silent fallback
+          // Keep local / WS / BroadcastChannel fallback active silently
         }
       }
 
@@ -2542,7 +2593,7 @@
               mutated = true;
               return;
             }
-            if (!isValidUsername(entry.username)) {
+            if (!sanitizeUsername(entry.username)) {
               mutated = true;
               return;
             }
@@ -2570,8 +2621,7 @@
 
       function publishSelfHeartbeat() {
         if (!isSelfSessionActive()) return;
-        initAblyRealtimeIfReady();
-        enterOrUpdateAblyPresence();
+        initPusherRealtimeIfReady();
 
         var payload = buildSelfPresencePayload();
         var map = readLivePeerMapV2();
@@ -2596,8 +2646,6 @@
       }
 
       function removeSelfPresence() {
-        leaveAblyPresence();
-
         var myPeer = getMyPeerKey();
         var mySess = getMySessionId();
         var map = readLivePeerMapV2();
@@ -2624,6 +2672,7 @@
       }
 
       function getAllActiveRealUsers() {
+        pruneStalePusherPeers();
         var now = Date.now();
         var map = readLivePeerMapV2();
         var activeByKey = {};
@@ -2632,43 +2681,46 @@
           var p = map[k];
           if (!p) return;
           if (typeof p.lastSeen === "number" && now - p.lastSeen > REMOTE_PEER_TTL_MS) return;
-          if (!isValidUsername(p.username)) return;
-          var key = p.peerId || p.sessionId || sanitizeUsername(p.username).toLowerCase();
+          var cleanU = sanitizeUsername(p.username);
+          if (!cleanU) return;
+          var key = p.peerId || p.sessionId || cleanU.toLowerCase();
           activeByKey[key] = {
             peerId: p.peerId || key,
             sessionId: p.sessionId || "",
             gender: p.gender === "female" ? "female" : "male",
-            username: sanitizeUsername(p.username),
+            username: cleanU,
             photoDataUrl: p.photoDataUrl || "",
             online: true,
             lastSeen: p.lastSeen
           };
         });
 
-        Object.keys(remoteAblyPeers).forEach(function (ablyKey) {
-          var ap = remoteAblyPeers[ablyKey];
-          if (!ap || isSelfIdentity(ap) || !isValidUsername(ap.username)) return;
-          var aKey = ap.peerId || ablyKey;
-          activeByKey[aKey] = {
-            peerId: aKey,
-            sessionId: ap.sessionId || "",
-            gender: ap.gender === "female" ? "female" : "male",
-            username: sanitizeUsername(ap.username),
-            photoDataUrl: ap.photoDataUrl || "",
+        Object.keys(remotePusherPeers).forEach(function (pKey) {
+          var pp = remotePusherPeers[pKey];
+          var cleanU = sanitizeUsername(pp && pp.username);
+          if (!pp || isSelfIdentity(pp) || !cleanU) return;
+          var key = pp.peerId || pKey;
+          activeByKey[key] = {
+            peerId: key,
+            sessionId: pp.sessionId || "",
+            gender: pp.gender === "female" ? "female" : "male",
+            username: cleanU,
+            photoDataUrl: pp.photoDataUrl || "",
             online: true,
-            lastSeen: typeof ap.lastSeen === "number" ? ap.lastSeen : now
+            lastSeen: typeof pp.lastSeen === "number" ? pp.lastSeen : now
           };
         });
 
         if (Array.isArray(remoteWsPeers)) {
           remoteWsPeers.forEach(function (peer) {
-            if (!peer || !isValidUsername(peer.username)) return;
-            var wsKey = peer.peerId || peer.sessionId || sanitizeUsername(peer.username).toLowerCase();
+            var cleanU = sanitizeUsername(peer && peer.username);
+            if (!peer || !cleanU) return;
+            var wsKey = peer.peerId || peer.sessionId || cleanU.toLowerCase();
             activeByKey[wsKey] = {
               peerId: peer.peerId || wsKey,
               sessionId: peer.sessionId || "",
               gender: peer.gender === "female" ? "female" : "male",
-              username: sanitizeUsername(peer.username),
+              username: cleanU,
               photoDataUrl: peer.photoDataUrl || "",
               online: true,
               lastSeen: typeof peer.lastSeen === "number" ? peer.lastSeen : now
@@ -3092,8 +3144,6 @@
         renderActiveChatMessages();
         renderLichkaThreadsList();
 
-        publishMessageToAbly(msgObj);
-
         var packet = { type: "direct_message", message: msgObj };
         if (realtimeChannelV2) {
           try {
@@ -3255,7 +3305,7 @@
           var incoming = data.peer;
           if (isSelfIdentity(incoming)) return;
           var cleanHandle = sanitizeUsername(incoming.username);
-          if (!isValidUsername(cleanHandle)) return;
+          if (!cleanHandle) return;
 
           var peerKey = incoming.peerId || ("uid_" + (incoming.sessionId || cleanHandle.toLowerCase()));
           var map = readLivePeerMapV2();
@@ -3317,7 +3367,7 @@
       }
 
       function startRealTimePresence() {
-        initAblyRealtimeIfReady();
+        initPusherRealtimeIfReady();
 
         if ("BroadcastChannel" in window) {
           try {
@@ -3351,7 +3401,7 @@
                 if (!data) return;
                 if (Array.isArray(data.peers)) {
                   remoteWsPeers = data.peers.filter(function (p) {
-                    return p && !isSelfIdentity(p) && isValidUsername(p.username);
+                    return p && !isSelfIdentity(p) && sanitizeUsername(p.username);
                   });
                   if (appState.activeTab === "tanishuv") {
                     renderTanishuvLiveState();
@@ -3441,7 +3491,6 @@
         }
         heartbeatTimerId = window.setInterval(function () {
           publishSelfHeartbeat();
-          refreshAblyPresenceNow();
           if (appState.activeTab === "tanishuv") {
             renderTanishuvLiveState();
           }
@@ -3459,7 +3508,7 @@
       }
 
       /* =======================================================================
-         ROLLING 7-DAY WEEKLY EDIT QUOTA (SILENT 2 EDITS / FIELD / 7 DAYS)
+         ROLLING 7-DAY WEEKLY EDIT QUOTA (SILENT 1 EDIT / FIELD / 7 DAYS)
          ======================================================================= */
       function readPrunedEditHistory(now) {
         var cutoff = (typeof now === "number" ? now : Date.now()) - ROLLING_WEEK_MS;
@@ -3523,10 +3572,12 @@
 
       function openEditProfileModal() {
         if (!els.editModalBackdrop) return;
+        var maxLen = getUsernameMaxLengthForCurrentUser();
         draftEditUsername = sanitizeUsername(appState.profile.username);
         draftEditPhoto = appState.profile.photoDataUrl || "";
 
         if (els.editUsernameInput) {
+          els.editUsernameInput.setAttribute("maxlength", String(maxLen));
           els.editUsernameInput.value = draftEditUsername;
         }
         if (els.editPhotoImg) {
@@ -3604,11 +3655,21 @@
       }
 
       /* =======================================================================
-         SPLASH SEQUENCE
+         SPLASH SEQUENCE (SKIPS GENDER & DOB IF ALREADY CONFIRMED ONCE)
          ======================================================================= */
       function runSplashSequence() {
         var durationMs = 1500;
         var startTs = null;
+
+        function getNextScreenAfterSplash() {
+          if (appState.genderDobLocked) {
+            if (isValidUsername(sanitizeUsername(appState.profile.username)) && appState.profile.photoDataUrl) {
+              return "mainHubScreen";
+            }
+            return "profileScreen";
+          }
+          return "genderScreen";
+        }
 
         function step(timestamp) {
           if (!startTs) startTs = timestamp;
@@ -3620,7 +3681,13 @@
           if (elapsed < durationMs) {
             window.requestAnimationFrame(step);
           } else {
-            showScreen("genderScreen");
+            var nextScr = getNextScreenAfterSplash();
+            showScreen(nextScr);
+            if (nextScr === "mainHubScreen") {
+              syncProfileUI();
+              setActiveBottomTab("tanishuv");
+              startRealTimePresence();
+            }
           }
         }
 
@@ -3632,11 +3699,27 @@
          ======================================================================= */
       function bindEvents() {
         els.selectMaleBtn.addEventListener("click", function () {
+          if (appState.genderDobLocked) {
+            showScreen(
+              isValidUsername(sanitizeUsername(appState.profile.username)) && appState.profile.photoDataUrl
+                ? "mainHubScreen"
+                : "profileScreen"
+            );
+            return;
+          }
           applyGenderTheme("male");
           showScreen("dobScreen");
         });
 
         els.selectFemaleBtn.addEventListener("click", function () {
+          if (appState.genderDobLocked) {
+            showScreen(
+              isValidUsername(sanitizeUsername(appState.profile.username)) && appState.profile.photoDataUrl
+                ? "mainHubScreen"
+                : "profileScreen"
+            );
+            return;
+          }
           applyGenderTheme("female");
           showScreen("dobScreen");
         });
@@ -3653,10 +3736,17 @@
         });
 
         els.dobConfirmBtn.addEventListener("click", function () {
+          if (appState.genderDobLocked) {
+            showScreen(
+              isValidUsername(sanitizeUsername(appState.profile.username)) && appState.profile.photoDataUrl
+                ? "mainHubScreen"
+                : "profileScreen"
+            );
+            return;
+          }
           var validDob = validateDobInputs();
           if (!validDob) return;
-          appState.dob = validDob;
-          safeSaveSession("acazes_dob", JSON.stringify(validDob));
+          lockGenderAndDobPermanently(appState.gender, validDob);
           showScreen("profileScreen");
         });
 
@@ -3694,6 +3784,9 @@
           appState.profile.username = cleanHandle;
           safeSaveSession("acazes_username", "@" + cleanHandle);
           safeSaveSession("acazes_photo", appState.profile.photoDataUrl);
+          if (!appState.genderDobLocked && appState.dob && appState.dob.year) {
+            lockGenderAndDobPermanently(appState.gender, appState.dob);
+          }
 
           syncProfileUI();
           showScreen("mainHubScreen");
@@ -3788,6 +3881,7 @@
       /* =======================================================================
          INITIALIZATION
          ======================================================================= */
+      hydrateSavedOnboardingAndProfile();
       syncSupportAcazesAvatar();
       bindEvents();
       runSplashSequence();
