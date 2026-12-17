@@ -5,7 +5,12 @@ bot = telebot.TeleBot(TOKEN)
 
 @bot.message_handler(commands=["start"])
 def start(message):
-    bot.reply_to(message, "Salom! Chat bot ishga tushdi.")
+    name = message.from_user.first_name or "Do'st"
+    text = (
+        f"🥳 {name} Assalomu alekum\n"
+        "Siz bu bot orqali o'z profilingizni kuchaytirib oling 💖"
+    )
+    bot.reply_to(message, text)
 
 @bot.message_handler(func=lambda m: True)
 def echo_all(message):
