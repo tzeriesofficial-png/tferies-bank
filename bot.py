@@ -1,19 +1,18 @@
 import telebot
 
-TOKEN = "9065421064:AAGYoQQvqQ4fDgZZiYS--6tIRZ5t0xF9b0M"
-bot = telebot.TeleBot(TOKEN)
+BOT_TOKEN = "9065421064:AAGYoQQvqQ4fDgZZiYS--6tIRZ5t0xF9b0M"
+bot = telebot.TeleBot(BOT_TOKEN)
+
 
 @bot.message_handler(commands=["start"])
-def start(message):
-    name = message.from_user.first_name or "Do'st"
+def start_handler(message):
+    name = message.from_user.first_name or "Do'stim"
     text = (
-        f"🥳 {name} Assalomu alekum\n"
-        "Siz bu bot orqali o'z profilingizni kuchaytirib oling 💖"
+        f"<b>🥳 {name} Assalomu alekum\n"
+        f"Siz bu bot orqali o'z profilingizni kuchaytirib oling ✨💖</b>"
     )
-    bot.reply_to(message, text)
+    # reply_to ishlatilmagani uchun tepada "metka" (javob bloki) chiqmaydi
+    bot.send_message(message.chat.id, text, parse_mode="HTML")
 
-@bot.message_handler(func=lambda m: True)
-def echo_all(message):
-    bot.reply_to(message, f"Siz yozdingiz: {message.text}")
 
-bot.infinity_polling()
+bot.infinity_polling(skip_pending=True)
